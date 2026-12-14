@@ -1,0 +1,318 @@
+@import './tokens.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    scroll-behavior: auto;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    overflow-x: clip;
+    position: relative;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    letter-spacing: -0.032em;
+  }
+
+  ::selection {
+    background: hsla(48, 96%, 53%, 0.25);
+    color: #ffffff;
+  }
+}
+
+/* Sophisticated Subtle White-to-Yellow Typography Highlight */
+.text-gradient-brand {
+  background: var(--gradient-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.bg-gradient-brand {
+  background: var(--gradient-primary);
+  background-size: 160% 160%;
+}
+
+/* Nexvora-Inspired Matte Black & Charcoal Studio Glass (zero compositor blur overhead) */
+.glass-panel {
+  background: linear-gradient(165deg, hsla(240, 6%, 9%, 0.93), hsla(240, 8%, 4.5%, 0.96));
+  border: 1px solid hsla(0, 0%, 100%, 0.08);
+  box-shadow: inset 0 1px 0 hsla(0, 0%, 100%, 0.05), 0 22px 50px -20px rgba(0, 0, 0, 0.9);
+}
+
+.glass-panel-dark {
+  background: linear-gradient(165deg, hsla(240, 6%, 8%, 0.94), hsla(240, 9%, 4%, 0.97));
+  border: 1px solid hsla(0, 0%, 100%, 0.09);
+  box-shadow: inset 0 1px 0 hsla(0, 0%, 100%, 0.06), 0 24px 56px -18px rgba(0, 0, 0, 0.92);
+}
+
+/* Studio Matte Charcoal Card with Restrained Yellow Hover Sheen */
+.card-premium {
+  position: relative;
+  background: linear-gradient(168deg, hsla(240, 6%, 8.8%, 0.94), hsla(240, 8%, 4.8%, 0.97));
+  border: 1px solid hsla(0, 0%, 100%, 0.075);
+  box-shadow: inset 0 1px 0 hsla(0, 0%, 100%, 0.045), 0 22px 48px -22px rgba(0, 0, 0, 0.92);
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.36s ease;
+}
+
+.card-premium::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    hsla(48, 96%, 53%, 0.42),
+    hsla(0, 0%, 100%, 0.14),
+    hsla(240, 6%, 30%, 0.25)
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.38s ease;
+  pointer-events: none;
+}
+
+.card-premium:hover {
+  transform: translateY(-4px);
+  box-shadow: inset 0 1px 0 hsla(0, 0%, 100%, 0.07), 0 28px 60px -22px rgba(0, 0, 0, 0.95);
+}
+
+.card-premium:hover::before {
+  opacity: 1;
+}
+
+/* Refined Hairline Section Seam */
+.section-energy-seam {
+  position: relative;
+}
+
+.section-energy-seam::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    hsla(0, 0%, 100%, 0.08) 25%,
+    hsla(48, 96%, 53%, 0.35) 50%,
+    hsla(0, 0%, 100%, 0.08) 75%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+/* Signature Nexvora-Style Pill Buttons (Subtle Luminous Yellow & Matte Charcoal) */
+.btn-primary-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  border-radius: 9999px;
+  background: hsl(48 96% 53%);
+  color: #09090b;
+  font-weight: 700;
+  padding: 0.68rem 0.68rem 0.68rem 1.35rem;
+  box-shadow: 0 12px 32px -12px hsla(48, 96%, 53%, 0.34);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.btn-primary-pill:hover {
+  transform: translateY(-2px);
+  background: hsl(50 98% 60%);
+  box-shadow: 0 18px 38px -12px hsla(48, 96%, 53%, 0.48);
+}
+
+.btn-dark-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  border-radius: 9999px;
+  background: #121317;
+  border: 1px solid hsla(0, 0%, 100%, 0.12);
+  color: #f4f4f5;
+  font-weight: 600;
+  padding: 0.68rem 0.68rem 0.68rem 1.35rem;
+  box-shadow: inset 0 1px 0 hsla(0, 0%, 100%, 0.05);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.btn-dark-pill:hover {
+  background: #18191f;
+  border-color: hsla(48, 96%, 53%, 0.42);
+  transform: translateY(-2px);
+}
+
+.btn-outline-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  border-radius: 9999px;
+  background: hsla(240, 7%, 8%, 0.92);
+  color: #e4e4e7;
+  border: 1px solid hsla(0, 0%, 100%, 0.12);
+  font-weight: 600;
+  padding: 0.7rem 1.3rem;
+  transition: border-color 0.25s ease, background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.btn-outline-pill:hover {
+  border-color: hsla(48, 96%, 53%, 0.48);
+  background: hsla(240, 7%, 12%, 0.92);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+/* Nav link animated underline */
+.nav-link-underline {
+  position: relative;
+}
+
+.nav-link-underline::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1.5px;
+  border-radius: 999px;
+  background: hsl(48 96% 53%);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-link-underline:hover::after,
+.nav-link-underline[data-active='true']::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Focus rings */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Keyframes */
+@keyframes gradientFlow {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes pulseOrb {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.4;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 0.65;
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 6.5s ease-in-out infinite;
+}
+
+.animate-pulse-orb {
+  animation: pulseOrb 8.5s ease-in-out infinite;
+}
+
+@keyframes specialtyFade {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-specialty-fade {
+  animation: specialtyFade 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes preloaderSweep {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0%);
+  }
+}
+
+.animate-preloader-sweep {
+  animation: preloaderSweep 0.42s ease-out forwards;
+}
+
+.cv-section {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 700px;
+}
+
+/* Sleek Dark Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #060709;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #23242b;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #facc15;
+}
+
+/* Reduced motion safety */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

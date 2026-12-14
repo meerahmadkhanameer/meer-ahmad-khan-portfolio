@@ -1,0 +1,178 @@
+import { useEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { Briefcase, Calendar, Edit3, MapPin, ShieldCheck } from 'lucide-react';
+import { EXPERIENCE } from '@/data/profile';
+import { Reveal } from '@/components/ui/Reveal';
+
+gsap.registerPlugin(ScrollTrigger);
+
+export function ExperienceSection() {
+  const timelineRef = useRef<HTMLDivElement | null>(null);
+  const progressRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const prefersReduced = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
+    if (prefersReduced || !timelineRef.current || !progressRef.current) return;
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        progressRef.current,
+        { scaleY: 0 },
+        {
+          scaleY: 1,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: timelineRef.current,
+            start: 'top 75%',
+            end: 'bottom 65%',
+            scrub: 0.4,
+          },
+        }
+      );
+    }, timelineRef);
+
+    return () => ctx.revert();
+  }, []);
+
+  return (
+    <section
+      id="experience"
+      className="section-energy-seam relative bg-[#050507]/26 py-20 lg:py-28"
+    >
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <Reveal>
+          <div className="max-w-2xl">
+            <span className="font-mono text-xs font-semibold tracking-[0.18em] text-yellow-400 uppercase">
+              04 · Professional Experience
+            </span>
+            <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+              Leadership &amp; engineering{' '}
+              <span className="text-gradient-brand">timeline</span>.
+            </h2>
+            <p className="mt-4 text-base text-gray-300">
+              Grounded in verified Credly records, with an editable template slot
+              ready for your private LinkedIn employment dates and past roles.
+            </p>
+          </div>
+        </Reveal>
+
+        <div ref={timelineRef} className="relative mt-12 pl-7 sm:pl-10">
+          {/* Background Rail */}
+          <div className="absolute bottom-2 left-2.5 top-2 w-0.5 bg-gray-800 sm:left-3.5" />
+          {/* Animated Scroll Progress Rail */}
+          <div
+            ref={progressRef}
+            className="absolute bottom-2 left-2.5 top-2 w-0.5 origin-top bg-yellow-400 sm:left-3.5"
+          />
+
+          <div className="space-y-8">
+            {EXPERIENCE.map((item, idx) => (
+              <Reveal key={item.id} delay={idx * 0.08}>
+                <article
+                  className={`card-premium relative rounded-3xl p-6 sm:p-8 ${
+                    item.needsReview ? 'border-dashed border-white/20' : ''
+                  }`}
+                >
+                  {/* Timeline Node */}
+                  <span
+                    className={`absolute -left-[25px] top-8 flex h-4 w-4 items-center justify-center rounded-full ring-4 ring-[#060709] sm:-left-[33px] ${
+                      item.needsReview ? 'bg-gray-400' : 'bg-yellow-400'
+                    }`}
+                  />
+
+                  <div className="flex flex-wrap items-start justify-between gap-4">
+                    <div>
+                      <div className="flex flex-wrap items-center gap-2.5">
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-[#09090b] px-3 py-1 font-mono text-[11px] font-semibold text-white">
+                          <Briefcase className="h-3 w-3 text-yellow-400" />
+                          {item.company}
+                        </span>
+                        <span
+                          className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-mono text-[11px] font-semibold ${
+                            item.needsReview
+                              ? 'border border-white/15 bg-white/5 text-gray-300'
+                              : 'border border-yellow-400/25 bg-yellow-400/10 text-yellow-300'
+                          }`}
+                        >
+                          {item.needsReview ? (
+                            <Edit3 className="h-3 w-3" />
+                          ) : (
+                            <ShieldCheck className="h-3 w-3" />
+                          )}
+                          {item.statusTag}
+                        </span>
+                      </div>
+
+                      <h3 className="mt-3 font-display text-xl font-bold text-white sm:text-2xl">
+                        {item.position}
+                      </h3>
+                    </div>
+
+                    <div className="flex flex-col items-start gap-1 text-xs font-medium text-gray-400 sm:items-end">
+                      <span className="inline-flex items-center gap-1.5">
+                        <Calendar className="h-3.5 w-3.5 text-yellow-400" />
+                        {item.duration}
+                      </span>
+                      <span className="inline-flex items-center gap-1.5">
+                        <MapPin className="h-3.5 w-3.5 text-yellow-400" />
+                        {item.location}
+                      </span>
+                    </div>
+                  </div>
+
+                  <p className="mt-4 text-sm leading-relaxed text-gray-300 sm:text-[15px]">
+                    {item.summary}
+                  </p>
+
+                  <div className="mt-6 grid gap-6 md:grid-cols-2">
+                    <div>
+                      <h4 className="font-mono text-[11px] font-semibold tracking-wider text-gray-400 uppercase">
+                        Key Responsibilities
+                      </h4>
+                      <ul className="mt-2.5 space-y-2 text-sm text-gray-300">
+                        {item.responsibilities.map((resp) => (
+                          <li key={resp} className="flex items-start gap-2">
+                            <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-yellow-400" />
+                            <span>{resp}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div>
+                      <h4 className="font-mono text-[11px] font-semibold tracking-wider text-gray-400 uppercase">
+                        Verified Highlights
+                      </h4>
+                      <ul className="mt-2.5 space-y-2 text-sm text-gray-300">
+                        {item.achievements.map((ach) => (
+                          <li key={ach} className="flex items-start gap-2">
+                            <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-white/60" />
+                            <span>{ach}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+
+                  <div className="mt-6 flex flex-wrap gap-2 border-t border-white/10 pt-4">
+                    {item.technologies.map((tech) => (
+                      <span
+                        key={tech}
+                        className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 font-mono text-xs text-gray-300"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                </article>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

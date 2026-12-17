@@ -93,9 +93,7 @@ export function HeroSection() {
   return (
     <section
       id="home"
-      className={`relative overflow-hidden bg-transparent pt-24 pb-16 text-white sm:pt-28 lg:min-h-[92vh] lg:pt-32 lg:pb-20 ${
-        pureBackdropView ? 'cursor-grab active:cursor-grabbing' : ''
-      }`}
+      className="relative overflow-hidden bg-transparent pt-24 pb-16 text-white sm:pt-28 lg:min-h-[92vh] lg:pt-32 lg:pb-20"
     >
       {/* Real-Time Space-Grade WebGL Earth, Clouds, City Lights, Shooting Stars & Global Network */}
       {mountWebGL && (
@@ -142,7 +140,7 @@ export function HeroSection() {
           ) : (
             <>
               <EyeOff className="h-3.5 w-3.5 text-yellow-400" />
-              <span>Interactive 3D Earth</span>
+              <span>Real-Space Earth View</span>
             </>
           )}
         </button>
@@ -280,7 +278,7 @@ export function HeroSection() {
           <div
             ref={earthFrameRef}
             id="hero-earth-frame"
-            className="relative mx-auto aspect-[4/3.8] w-full max-w-[355px] cursor-grab active:cursor-grabbing touch-pan-y sm:aspect-[4/3.4] sm:max-w-[520px] lg:aspect-[4/4.3] lg:max-w-[500px]"
+            className="relative mx-auto aspect-[4/3.8] w-full max-w-[355px] sm:aspect-[4/3.4] sm:max-w-[520px] lg:aspect-[4/4.3] lg:max-w-[500px]"
           >
             {/* Subtle Corner Telemetry Brackets (leaves the center completely open for the real 3D Earth!) */}
             <div className="pointer-events-none absolute inset-0 rounded-3xl border border-white/[0.06]">
@@ -301,7 +299,7 @@ export function HeroSection() {
                     nextcollab.deploy(&apos;global&apos;)
                   </p>
                   <p className="truncate text-[9px] text-gray-400 sm:text-[11px]">
-                    3D Geodesic Earth · Drag to Orbit
+                    Real-Space Earth · Network Active
                   </p>
                 </div>
               </div>

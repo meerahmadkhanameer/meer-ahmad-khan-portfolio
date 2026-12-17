@@ -278,7 +278,7 @@ export function HeroSection() {
           <div
             ref={earthFrameRef}
             id="hero-earth-frame"
-            className="relative mx-auto aspect-[4/3.8] w-full max-w-[355px] sm:aspect-[4/3.4] sm:max-w-[520px] lg:aspect-[4/4.3] lg:max-w-[500px]"
+            className="relative mx-auto aspect-[4/3.8] w-full max-w-[362px] sm:aspect-[4/3.5] sm:max-w-[530px] lg:aspect-square lg:max-w-[520px]"
           >
             {/* Subtle Corner Telemetry Brackets (leaves the center completely open for the real 3D Earth!) */}
             <div className="pointer-events-none absolute inset-0 rounded-3xl border border-white/[0.06]">

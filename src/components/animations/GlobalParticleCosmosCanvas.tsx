@@ -2,14 +2,12 @@ import { useEffect, useRef } from 'react';
 
 interface Star {
   x: number;
-  y: number;
   baseY: number;
   zDepth: number;
   speed: number;
   phase: number;
   size: number;
   spriteIdx: number;
-  spike: boolean;
 }
 
 interface GalaxyInstance {
@@ -20,6 +18,18 @@ interface GalaxyInstance {
   angle: number;
   spin: number;
   size: number;
+}
+
+interface NebulaInstance {
+  canvas: HTMLCanvasElement;
+  baseX: number;
+  baseY: number;
+  parallax: number;
+  driftX: number;
+  driftPhase: number;
+  width: number;
+  height: number;
+  alpha: number;
 }
 
 function createStarSprite(color: string, radius: number, withSpikes: boolean): HTMLCanvasElement {
@@ -43,14 +53,103 @@ function createStarSprite(color: string, radius: number, withSpikes: boolean): H
 
   if (withSpikes) {
     ctx.strokeStyle = color;
-    ctx.globalAlpha = 0.45;
-    ctx.lineWidth = 0.8;
+    ctx.globalAlpha = 0.52;
+    ctx.lineWidth = 0.85;
     ctx.beginPath();
-    ctx.moveTo(1, half);
-    ctx.lineTo(size - 1, half);
-    ctx.moveTo(half, 1);
-    ctx.lineTo(half, size - 1);
+    ctx.moveTo(0.5, half);
+    ctx.lineTo(size - 0.5, half);
+    ctx.moveTo(half, 0.5);
+    ctx.lineTo(half, size - 0.5);
     ctx.stroke();
+  }
+
+  return c;
+}
+
+/**
+ * Bakes thousands of tiny deep-field stars once per viewport size so parallax scrolling
+ * renders 2,000+ realistic pinpoint stars in 2 fast tiled blits.
+ */
+function createDeepStarLayer(
+  width: number,
+  height: number,
+  count: number,
+  minRadius: number,
+  maxRadius: number
+): HTMLCanvasElement {
+  const c = document.createElement('canvas');
+  c.width = Math.max(width, 1);
+  c.height = Math.max(height, 1);
+  const ctx = c.getContext('2d');
+  if (!ctx) return c;
+
+  const palette = [
+    '255, 255, 255',
+    '224, 242, 254',
+    '191, 219, 254',
+    '254, 240, 138',
+    '226, 232, 240',
+  ];
+
+  for (let i = 0; i < count; i++) {
+    const x = Math.random() * width;
+    const y = Math.random() * height;
+    const r = minRadius + Math.pow(Math.random(), 2.2) * (maxRadius - minRadius);
+    const alpha = 0.22 + Math.random() * 0.72;
+    const col = palette[i % 11 === 0 ? 3 : i % 3 === 0 ? 1 : i % 5 === 0 ? 2 : 0];
+
+    if (r > 0.95) {
+      const glow = ctx.createRadialGradient(x, y, 0, x, y, r * 2.6);
+      glow.addColorStop(0, `rgba(${col}, ${alpha})`);
+      glow.addColorStop(0.35, `rgba(${col}, ${alpha * 0.38})`);
+      glow.addColorStop(1, `rgba(${col}, 0)`);
+      ctx.fillStyle = glow;
+      ctx.beginPath();
+      ctx.arc(x, y, r * 2.6, 0, Math.PI * 2);
+      ctx.fill();
+    } else {
+      ctx.fillStyle = `rgba(${col}, ${alpha})`;
+      ctx.fillRect(x, y, r * 1.4, r * 1.4);
+    }
+  }
+
+  return c;
+}
+
+function createNebulaCloudStamp(
+  w: number,
+  h: number,
+  primaryRgb: string,
+  accentRgb: string
+): HTMLCanvasElement {
+  const c = document.createElement('canvas');
+  c.width = w;
+  c.height = h;
+  const ctx = c.getContext('2d');
+  if (!ctx) return c;
+
+  // Soft billowing cosmic dust lobes + embedded faint star nursery grain
+  for (let i = 0; i < 14; i++) {
+    const cx = w * (0.22 + Math.random() * 0.56);
+    const cy = h * (0.24 + Math.random() * 0.52);
+    const r = Math.min(w, h) * (0.18 + Math.random() * 0.26);
+    const isAccent = i % 3 === 0;
+    const col = isAccent ? accentRgb : primaryRgb;
+    const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
+    grad.addColorStop(0, `rgba(${col}, ${isAccent ? 0.14 : 0.18})`);
+    grad.addColorStop(0.45, `rgba(${col}, ${isAccent ? 0.055 : 0.075})`);
+    grad.addColorStop(1, `rgba(${col}, 0)`);
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.ellipse(cx, cy, r * 1.25, r * 0.78, Math.random() * Math.PI, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  for (let i = 0; i < 95; i++) {
+    const sx = w * (0.15 + Math.random() * 0.7);
+    const sy = h * (0.18 + Math.random() * 0.64);
+    ctx.fillStyle = `rgba(${i % 4 === 0 ? accentRgb : '226, 232, 240'}, ${0.08 + Math.random() * 0.24})`;
+    ctx.fillRect(sx, sy, 1, 1);
   }
 
   return c;
@@ -73,27 +172,28 @@ function createGalaxyStamp(
   const cx = dim / 2;
   const cy = dim / 2;
 
-  const coreGrad = ctx.createRadialGradient(cx, cy, 0, cx, cy, radius * 0.32);
+  const coreGrad = ctx.createRadialGradient(cx, cy, 0, cx, cy, radius * 0.36);
   coreGrad.addColorStop(0, coreColor);
+  coreGrad.addColorStop(0.45, armColor);
   coreGrad.addColorStop(1, 'rgba(0,0,0,0)');
-  ctx.globalAlpha = 0.25;
+  ctx.globalAlpha = 0.26;
   ctx.fillStyle = coreGrad;
   ctx.beginPath();
-  ctx.arc(cx, cy, radius * 0.32, 0, Math.PI * 2);
+  ctx.arc(cx, cy, radius * 0.36, 0, Math.PI * 2);
   ctx.fill();
 
   for (let i = 0; i < stars; i++) {
-    const rNorm = Math.pow(Math.random(), 1.65);
+    const rNorm = Math.pow(Math.random(), 1.6);
     const r = rNorm * radius;
     const armAngle = ((i % arms) / arms) * Math.PI * 2;
-    const angle = armAngle + r * 0.14 + (Math.random() - 0.5) * (0.4 + rNorm * 0.6);
+    const angle = armAngle + r * 0.13 + (Math.random() - 0.5) * (0.38 + rNorm * 0.62);
     const x = cx + Math.cos(angle) * r;
-    const y = cy + Math.sin(angle) * r * 0.58;
+    const y = cy + Math.sin(angle) * r * 0.54;
 
-    ctx.globalAlpha = (1 - rNorm * 0.68) * (0.3 + Math.random() * 0.4);
-    ctx.fillStyle = rNorm < 0.28 ? coreColor : armColor;
+    ctx.globalAlpha = (1 - rNorm * 0.7) * (0.28 + Math.random() * 0.45);
+    ctx.fillStyle = rNorm < 0.26 ? coreColor : armColor;
     ctx.beginPath();
-    ctx.arc(x, y, rNorm < 0.18 ? 1.3 : 0.8, 0, Math.PI * 2);
+    ctx.arc(x, y, rNorm < 0.16 ? 1.25 : 0.75, 0, Math.PI * 2);
     ctx.fill();
   }
 
@@ -101,9 +201,11 @@ function createGalaxyStamp(
 }
 
 /**
- * Lightweight Deep Outer-Space Starfield, Nebula & Distant Galaxies:
- * Uses pre-rendered offscreen sprites + cached nebula backdrop for <1.5ms frame times
- * and zero WebGL context contention or synchronous GLSL stalls.
+ * Full-Viewport Multi-Depth Outer Space Canvas:
+ * - Pre-baked thousands of deep background micro-stars across dual parallax depths
+ * - Procedural billowing cosmic nebula clouds & distant rotating spiral galaxies
+ * - 400+ individually twinkling foreground stars with subtle warm yellow/cyan highlights
+ * - Continuous across every scroll position above and below the Hero Earth.
  */
 export function GlobalParticleCosmosCanvas() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -122,15 +224,18 @@ export function GlobalParticleCosmosCanvas() {
     let height = window.innerHeight;
     let isMobile = width < 768;
     let dpr = isMobile ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
-    let maxScroll = Math.max(
-      document.documentElement.scrollHeight - height,
-      1
-    );
+    let maxScroll = Math.max(document.documentElement.scrollHeight - height, 1);
     let cachedScrollY = window.scrollY;
 
+    let farStarLayer = createDeepStarLayer(width, height, isMobile ? 480 : 1450, 0.42, 0.95);
+    let midStarLayer = createDeepStarLayer(width, height, isMobile ? 220 : 620, 0.65, 1.25);
+
     const syncSize = () => {
-      width = window.innerWidth;
-      height = window.innerHeight;
+      const nextW = window.innerWidth;
+      const nextH = window.innerHeight;
+      const sizeChanged = Math.abs(nextW - width) > 24 || Math.abs(nextH - height) > 24;
+      width = nextW;
+      height = nextH;
       isMobile = width < 768;
       dpr = isMobile ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
       canvas.width = Math.floor(width * dpr);
@@ -139,65 +244,123 @@ export function GlobalParticleCosmosCanvas() {
       canvas.style.height = `${height}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       maxScroll = Math.max(document.documentElement.scrollHeight - height, 1);
+
+      if (sizeChanged) {
+        farStarLayer = createDeepStarLayer(width, height, isMobile ? 480 : 1450, 0.42, 0.95);
+        midStarLayer = createDeepStarLayer(width, height, isMobile ? 220 : 620, 0.65, 1.25);
+      }
     };
     syncSize();
 
     const starSprites = [
-      createStarSprite('rgba(255,255,255,0.9)', 3.2, false),
-      createStarSprite('rgba(219,234,254,0.85)', 3.4, false),
-      createStarSprite('rgba(254,240,138,0.88)', 3.6, false),
-      createStarSprite('rgba(255,255,255,0.95)', 6.5, true),
-      createStarSprite('rgba(253,224,71,0.92)', 6.2, true),
+      createStarSprite('rgba(255,255,255,0.92)', 3.1, false),
+      createStarSprite('rgba(186,230,253,0.88)', 3.4, false),
+      createStarSprite('rgba(254,240,138,0.90)', 3.5, false),
+      createStarSprite('rgba(255,255,255,0.96)', 6.6, true),
+      createStarSprite('rgba(250,204,21,0.94)', 6.4, true),
+    ];
+
+    const nebulae: NebulaInstance[] = [
+      {
+        canvas: createNebulaCloudStamp(540, 380, '30, 58, 138', '250, 204, 21'),
+        baseX: 0.78,
+        baseY: 0.16,
+        parallax: 0.14,
+        driftX: 16,
+        driftPhase: 0.2,
+        width: 580,
+        height: 410,
+        alpha: 0.52,
+      },
+      {
+        canvas: createNebulaCloudStamp(520, 360, '15, 23, 42', '56, 189, 248'),
+        baseX: 0.18,
+        baseY: 0.44,
+        parallax: 0.22,
+        driftX: -14,
+        driftPhase: 1.8,
+        width: 560,
+        height: 390,
+        alpha: 0.55,
+      },
+      {
+        canvas: createNebulaCloudStamp(540, 380, '24, 34, 58', '250, 204, 21'),
+        baseX: 0.72,
+        baseY: 0.74,
+        parallax: 0.26,
+        driftX: 18,
+        driftPhase: 3.1,
+        width: 580,
+        height: 400,
+        alpha: 0.48,
+      },
+      {
+        canvas: createNebulaCloudStamp(500, 340, '30, 41, 59', '186, 230, 253'),
+        baseX: 0.24,
+        baseY: 0.94,
+        parallax: 0.18,
+        driftX: -12,
+        driftPhase: 4.5,
+        width: 520,
+        height: 360,
+        alpha: 0.44,
+      },
     ];
 
     const galaxies: GalaxyInstance[] = [
       {
-        canvas: createGalaxyStamp(75, 68, 2, 'rgba(254,240,138,0.9)', 'rgba(203,213,225,0.85)'),
-        baseX: 0.16,
-        baseY: 0.24,
-        parallax: 0.22,
+        canvas: createGalaxyStamp(88, 72, 2, 'rgba(254,240,138,0.92)', 'rgba(147,197,253,0.85)'),
+        baseX: 0.14,
+        baseY: 0.20,
+        parallax: 0.20,
         angle: -0.35,
-        spin: 0.00025,
-        size: 162,
+        spin: 0.00024,
+        size: 168,
       },
       {
-        canvas: createGalaxyStamp(70, 58, 2, 'rgba(255,255,255,0.9)', 'rgba(250,204,21,0.85)'),
-        baseX: 0.84,
-        baseY: 0.64,
-        parallax: 0.34,
-        angle: 0.45,
+        canvas: createGalaxyStamp(78, 62, 2, 'rgba(255,255,255,0.92)', 'rgba(250,204,21,0.84)'),
+        baseX: 0.86,
+        baseY: 0.48,
+        parallax: 0.30,
+        angle: 0.42,
         spin: -0.0002,
-        size: 136,
+        size: 144,
       },
       {
-        canvas: createGalaxyStamp(65, 62, 3, 'rgba(254,243,199,0.9)', 'rgba(148,163,184,0.8)'),
-        baseX: 0.22,
-        baseY: 0.88,
-        parallax: 0.28,
-        angle: 0.2,
+        canvas: createGalaxyStamp(75, 64, 3, 'rgba(224,242,254,0.92)', 'rgba(148,163,184,0.82)'),
+        baseX: 0.20,
+        baseY: 0.72,
+        parallax: 0.25,
+        angle: 0.18,
         spin: 0.00018,
-        size: 148,
+        size: 152,
+      },
+      {
+        canvas: createGalaxyStamp(72, 58, 2, 'rgba(254,243,199,0.90)', 'rgba(96,165,250,0.80)'),
+        baseX: 0.82,
+        baseY: 0.92,
+        parallax: 0.34,
+        angle: -0.22,
+        spin: -0.00022,
+        size: 140,
       },
     ];
 
-    const starCount = isMobile ? 160 : 540;
-    const stars: Star[] = Array.from({ length: starCount }, (_, i) => {
-      const layer = i % 10 === 0 ? 2 : i % 3 === 0 ? 1 : 0;
-      const spike = layer === 2 && Math.random() < 0.38;
+    const activeStarCount = isMobile ? 135 : 420;
+    const stars: Star[] = Array.from({ length: activeStarCount }, (_, i) => {
+      const layer = i % 9 === 0 ? 2 : i % 3 === 0 ? 1 : 0;
+      const spike = layer === 2 && Math.random() < 0.44;
       const spriteIdx = spike
-        ? Math.random() < 0.3 ? 4 : 3
-        : i % 6 === 0 ? 2 : i % 4 === 0 ? 1 : 0;
-      const y = Math.random() * height;
+        ? Math.random() < 0.38 ? 4 : 3
+        : i % 6 === 0 ? 2 : i % 3 === 0 ? 1 : 0;
       return {
         x: Math.random() * width,
-        y,
-        baseY: y,
-        zDepth: layer === 2 ? 0.55 : layer === 1 ? 0.28 : 0.12,
-        speed: 0.7 + Math.random() * 1.6,
+        baseY: Math.random() * height,
+        zDepth: layer === 2 ? 0.62 : layer === 1 ? 0.34 : 0.18,
+        speed: 0.75 + Math.random() * 1.75,
         phase: Math.random() * Math.PI * 2,
-        size: layer === 2 ? 9 + Math.random() * 5 : layer === 1 ? 4 + Math.random() * 2.5 : 2.2 + Math.random() * 1.8,
+        size: layer === 2 ? 8.5 + Math.random() * 5.2 : layer === 1 ? 3.8 + Math.random() * 2.4 : 2.1 + Math.random() * 1.6,
         spriteIdx,
-        spike,
       };
     });
 
@@ -212,8 +375,8 @@ export function GlobalParticleCosmosCanvas() {
     };
 
     const onPointerMove = (e: PointerEvent) => {
-      pointerX = (e.clientX / width - 0.5) * 18;
-      pointerY = (e.clientY / height - 0.5) * 12;
+      pointerX = (e.clientX / width - 0.5) * 20;
+      pointerY = (e.clientY / height - 0.5) * 14;
     };
 
     const docResizeObserver = new ResizeObserver(() => {
@@ -228,6 +391,13 @@ export function GlobalParticleCosmosCanvas() {
     let rafId = 0;
     let tick = 0;
     let lastDraw = 0;
+
+    const drawWrappedLayer = (layerCanvas: HTMLCanvasElement, yOffset: number, alpha: number) => {
+      const wrappedY = ((yOffset % height) + height) % height;
+      ctx.globalAlpha = alpha;
+      ctx.drawImage(layerCanvas, 0, wrappedY - height);
+      ctx.drawImage(layerCanvas, 0, wrappedY);
+    };
 
     const render = (now = performance.now()) => {
       rafId = 0;
@@ -247,14 +417,28 @@ export function GlobalParticleCosmosCanvas() {
 
       ctx.clearRect(0, 0, width, height);
 
-      // Distant Galaxies
+      // 1. Deep Far & Mid Starfield Layers (2,000+ baked pinpoint stars wrapping seamlessly with scroll parallax)
+      drawWrappedLayer(farStarLayer, -(cachedScrollY * 0.07 + tick * 1.4), 0.88);
+      drawWrappedLayer(midStarLayer, -(cachedScrollY * 0.16 + tick * 3.1), 0.92);
+
+      // 2. Organic Multi-Lobe Cosmic Nebula Clouds across top, middle & footer regions
+      for (let i = 0; i < nebulae.length; i++) {
+        const n = nebulae[i];
+        const nx = n.baseX * width + Math.sin(tick * 0.25 + n.driftPhase) * n.driftX - smoothPX * 0.3;
+        const ny = n.baseY * height - scrollNorm * height * n.parallax - smoothPY * 0.3;
+        if (ny < -n.height || ny > height + n.height) continue;
+        ctx.globalAlpha = n.alpha;
+        ctx.drawImage(n.canvas, nx - n.width * 0.5, ny - n.height * 0.5, n.width, n.height);
+      }
+
+      // 3. Distant Rotating Galaxies
       for (let i = 0; i < galaxies.length; i++) {
         const g = galaxies[i];
         if (!prefersReducedMotion) g.angle += g.spin;
-        const gx = g.baseX * width - smoothPX * 0.4;
-        const gy = g.baseY * height - scrollNorm * height * g.parallax - smoothPY * 0.4;
+        const gx = g.baseX * width - smoothPX * 0.42;
+        const gy = g.baseY * height - scrollNorm * height * g.parallax - smoothPY * 0.42;
         if (gy < -g.size || gy > height + g.size) continue;
-        ctx.globalAlpha = 0.72;
+        ctx.globalAlpha = 0.78;
         if (isMobile) {
           ctx.drawImage(g.canvas, gx - g.size / 2, gy - g.size / 2, g.size, g.size);
         } else {
@@ -266,16 +450,16 @@ export function GlobalParticleCosmosCanvas() {
         }
       }
 
-      // 3. Multi-Depth Twinkling Stars
+      // 4. Foreground Twinkling Stars & Diffraction Beacons with High-Parallax Motion
       for (let i = 0; i < stars.length; i++) {
         const s = stars[i];
         const twinkle = prefersReducedMotion
-          ? 0.78
-          : 0.42 + 0.58 * Math.sin(tick * s.speed + s.phase);
-        const sx =
-          ((s.x - smoothPX * s.zDepth) % width + width) % width;
+          ? 0.8
+          : 0.38 + 0.62 * Math.sin(tick * s.speed + s.phase);
+        const sx = ((s.x - smoothPX * s.zDepth) % width + width) % width;
         const sy =
-          ((s.baseY - cachedScrollY * s.zDepth * 0.32 - tick * (2.5 + s.zDepth * 6) - smoothPY * s.zDepth) % height +
+          ((s.baseY - cachedScrollY * s.zDepth * 0.36 - tick * (2.6 + s.zDepth * 6.5) - smoothPY * s.zDepth) %
+            height +
             height) %
           height;
 

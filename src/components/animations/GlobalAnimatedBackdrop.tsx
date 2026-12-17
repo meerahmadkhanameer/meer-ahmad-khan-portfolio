@@ -36,19 +36,19 @@ export function GlobalAnimatedBackdrop() {
     };
     syncCanvasSize();
 
-    const particleCount = width < 768 ? 28 : 54;
+    const particleCount = width < 768 ? 42 : 90;
     const particles = Array.from({ length: particleCount }, (_, idx) => ({
       x: Math.random() * width,
       y: Math.random() * height,
-      vx: (Math.random() - 0.5) * 0.16,
-      vy: -0.06 - Math.random() * 0.16,
-      r: 0.45 + (idx % 3) * 0.35,
-      depth: 0.35 + (idx % 4) * 0.25,
+      vx: (Math.random() - 0.5) * 0.22,
+      vy: -0.07 - Math.random() * 0.22,
+      r: 0.5 + (idx % 4) * 0.35,
+      depth: 0.35 + (idx % 5) * 0.25,
       phase: Math.random() * Math.PI * 2,
-      warmYellow: idx % 7 === 0,
+      warmYellow: idx % 5 === 0,
     }));
 
-    const meteorCount = width < 768 ? 3 : 6;
+    const meteorCount = width < 768 ? 4 : 8;
     const meteors = Array.from({ length: meteorCount }, (_, idx) => {
       const speedScale = 0.85 + (idx % 4) * 0.25;
       return {
@@ -199,10 +199,10 @@ export function GlobalAnimatedBackdrop() {
 
   return (
     <div
-      className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#050507] select-none"
+      className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#030407] select-none"
       style={{
         backgroundImage:
-          'radial-gradient(circle at 25% 28%, rgba(194, 152, 36, 0.075), transparent 46%), radial-gradient(circle at 72% 56%, rgba(112, 126, 148, 0.075), transparent 52%), radial-gradient(circle at 48% 42%, rgba(30, 34, 46, 0.24), transparent 48%), radial-gradient(circle at 82% 22%, rgba(250, 204, 21, 0.05), transparent 38%)',
+          'radial-gradient(circle at 22% 24%, rgba(250, 204, 21, 0.085), transparent 44%), radial-gradient(circle at 76% 48%, rgba(56, 189, 248, 0.06), transparent 50%), radial-gradient(circle at 48% 55%, rgba(22, 28, 42, 0.28), transparent 52%), radial-gradient(circle at 82% 84%, rgba(250, 204, 21, 0.075), transparent 42%)',
       }}
       aria-hidden="true"
     >

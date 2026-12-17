@@ -25,17 +25,14 @@ const EARTH_VERTEX_SHADER = /* glsl */ `
 `;
 
 /**
- * Orbital Geodesic Constellation & Photorealistic Night/Sunrise Earth Shader:
- * - Samples 2K real-world NASA Blue/Black Marble textures, ocean/terrain tangent-normal mask,
- *   and gossamer upper-rim cloud strata.
- * - Matches a high-orbit horizon view: deep cobalt oceans, dark slate landmasses, golden-white
- *   city light corridors (Europe, Mediterranean, Nile), blazing cyan-white upper-horizon limb,
- *   3D triangulated geodesic wireframe dome, and radiant 4-ray starburst nodes.
+ * Modern 3D Procedural + Masked Earth Shader:
+ * - Renders sculptural 3D relief shading, frosted arctic mountain ridges, turquoise-cobalt
+ *   coastal shelves, translucent sunlit upper clouds, and golden city-light corridors
+ *   using GLSL procedural bathymetry + continental mask gradients (not flat photo pasting).
  */
 const EARTH_FRAGMENT_SHADER = /* glsl */ `
   uniform float uTime;
   uniform float uTexMix;
-  uniform sampler2D uDayTex;
   uniform sampler2D uMaskTex;
   uniform sampler2D uLightsTex;
   uniform sampler2D uCloudTex;
@@ -45,18 +42,54 @@ const EARTH_FRAGMENT_SHADER = /* glsl */ `
   varying vec3 vViewDir;
   varying vec2 vUv;
 
+  float hash31(vec3 p) {
+    p = fract(p * vec3(443.897, 441.423, 437.195));
+    p += dot(p, p.yzx + 19.19);
+    return fract((p.x + p.y) * p.z);
+  }
+
+  float noise3D(vec3 p) {
+    vec3 i = floor(p);
+    vec3 f = fract(p);
+    f = f * f * (3.0 - 2.0 * f);
+    float n000 = hash31(i);
+    float n100 = hash31(i + vec3(1.0, 0.0, 0.0));
+    float n010 = hash31(i + vec3(0.0, 1.0, 0.0));
+    float n110 = hash31(i + vec3(1.0, 1.0, 0.0));
+    float n001 = hash31(i + vec3(0.0, 0.0, 1.0));
+    float n101 = hash31(i + vec3(1.0, 0.0, 1.0));
+    float n011 = hash31(i + vec3(0.0, 1.0, 1.0));
+    float n111 = hash31(i + vec3(1.0, 1.0, 1.0));
+    float nx00 = mix(n000, n100, f.x);
+    float nx10 = mix(n010, n110, f.x);
+    float nx01 = mix(n001, n101, f.x);
+    float nx11 = mix(n011, n111, f.x);
+    return mix(mix(nx00, nx10, f.y), mix(nx01, nx11, f.y), f.z);
+  }
+
+  float fbm3D(vec3 p) {
+    float v = 0.0;
+    float a = 0.5;
+    for (int i = 0; i < 4; i++) {
+      v += a * noise3D(p);
+      p = p * 2.06 + vec3(13.1, 7.7, 5.3);
+      a *= 0.5;
+    }
+    return v;
+  }
+
   void main() {
     vec3 nWorld = normalize(vNormalWorld);
     vec3 vDir = normalize(vViewDir);
     vec3 pObj = normalize(vPositionObj);
-    // Sun sits behind & above the upper northern limb for dramatic orbital sunrise rim
-    vec3 sunDir = normalize(vec3(0.05, 0.86, -0.50));
 
-    vec3 dayTex = texture2D(uDayTex, vUv).rgb;
+    // Sun illuminates the upper orbital horizon & western limb, creating dramatic day-to-night sweep
+    vec3 sunDir = normalize(vec3(-0.14, 0.84, -0.52));
+
     vec3 maskTex = texture2D(uMaskTex, vUv).rgb;
     float cityLights = texture2D(uLightsTex, vUv).r;
 
-    vec2 cloudUv = vec2(fract(vUv.x + uTime * 0.0018), vUv.y);
+    vec2 cloudUv = vec2(fract(vUv.x + uTime * 0.0017), vUv.y);
     float cloudDensity = texture2D(uCloudTex, cloudUv).r;
     float cloudShadow = texture2D(
       uCloudTex,
@@ -66,9 +99,11 @@ const EARTH_FRAGMENT_SHADER = /* glsl */ `
     float oceanMask = smoothstep(0.35, 0.85, maskTex.r);
     float landMask = 1.0 - oceanMask;
 
-    // Direct tangent-space mountain relief normals (G = dH/du, B = dH/dv centered at 0.5)
-    float dHdu = (maskTex.g - 0.5) * 2.0 * landMask * 1.45;
-    float dHdv = (maskTex.b - 0.5) * 2.0 * landMask * 1.45;
+    // 3D Procedural micro-relief blended with true planetary slope normals
+    float reliefDetail = fbm3D(pObj * 14.0);
+    float mountainMask = smoothstep(0.42, 0.82, abs(maskTex.g - 0.5) * 2.4 + abs(maskTex.b - 0.5) * 2.4 + reliefDetail * 0.35);
+    float dHdu = ((maskTex.g - 0.5) * 2.1 + (reliefDetail - 0.5) * 0.38) * landMask;
+    float dHdv = ((maskTex.b - 0.5) * 2.1 + (reliefDetail - 0.5) * 0.38) * landMask;
 
     vec3 upRef = abs(nWorld.y) < 0.99 ? vec3(0.0, 1.0, 0.0) : vec3(1.0, 0.0, 0.0);
     vec3 tangent = normalize(cross(upRef, nWorld));
@@ -77,56 +112,60 @@ const EARTH_FRAGMENT_SHADER = /* glsl */ `
 
     float ndotl = dot(nWorld, sunDir);
     float ndotlBump = max(dot(bumpedNormal, sunDir), 0.0);
+    float upperSun = smoothstep(-0.34, 0.46, ndotl);
 
-    // Crisp orbital night/twilight ocean vs landmass contrast matching coastal corridors
-    float upperHorizonLight = smoothstep(-0.32, 0.42, ndotl);
-    vec3 nightLand = vec3(0.016, 0.023, 0.044);
-    vec3 nightOcean = vec3(0.028, 0.088, 0.198);
-    vec3 twilightOcean = vec3(0.085, 0.30, 0.58);
-    vec3 dayTinted = mix(dayTex * vec3(0.45, 0.72, 1.05), dayTex, 0.45);
+    // Coastal shallow-shelf edge glow around real continents (modern cyber-planet aesthetic)
+    float coastRim = smoothstep(0.18, 0.52, maskTex.r) * (1.0 - smoothstep(0.52, 0.92, maskTex.r));
 
-    vec3 landCol = mix(nightLand, max(nightLand * 1.4, dayTinted * 0.85), upperHorizonLight * 0.82);
-    vec3 oceanCol = mix(nightOcean, twilightOcean, upperHorizonLight * 0.92);
-    vec3 fallbackBase = mix(vec3(0.02, 0.04, 0.09), vec3(0.06, 0.16, 0.32), oceanMask);
-    vec3 litSurface = mix(fallbackBase, mix(landCol, oceanCol, oceanMask), uTexMix);
+    // Modern multi-tone 3D ocean & alpine land shaders (no flat photographic colors)
+    vec3 abyssOcean = vec3(0.022, 0.068, 0.165);
+    vec3 sunlitOcean = mix(vec3(0.065, 0.28, 0.56), vec3(0.22, 0.62, 0.88), clamp(reliefDetail * 0.65 + 0.2, 0.0, 1.0));
+    vec3 oceanCol = mix(abyssOcean, sunlitOcean, upperSun * 0.94);
+    oceanCol += vec3(0.18, 0.68, 0.96) * coastRim * (0.18 + 0.55 * upperSun);
 
-    // Subtle mountain ridge bounce near northern twilight
-    litSurface += vec3(0.14, 0.34, 0.62) * pow(ndotlBump, 1.2) * landMask * upperHorizonLight * 0.35 * uTexMix;
+    vec3 nightLand = vec3(0.015, 0.032, 0.068);
+    vec3 ridgeLand = mix(vec3(0.08, 0.24, 0.42), vec3(0.58, 0.80, 0.94), mountainMask * 0.85);
+    float polarLat = smoothstep(0.76, 0.95, abs(pObj.y));
+    ridgeLand = mix(ridgeLand, vec3(0.78, 0.92, 1.0), polarLat * 0.72);
+    vec3 landCol = mix(nightLand, ridgeLand * (0.28 + 1.08 * pow(ndotlBump, 0.85)), upperSun * 0.92);
+    landCol += vec3(0.12, 0.54, 0.84) * coastRim * 0.24;
 
-    // Cloud shadow + luminous translucent upper-rim orbital cloud veil
-    litSurface *= 1.0 - cloudShadow * upperHorizonLight * 0.28 * uTexMix;
-    float cloudMask = smoothstep(0.22, 0.90, cloudDensity) * (0.28 + 0.72 * upperHorizonLight) * 0.72 * uTexMix;
-    vec3 cloudCol = mix(vec3(0.14, 0.30, 0.52), vec3(0.84, 0.95, 1.0), smoothstep(-0.18, 0.42, ndotl));
-    vec3 compositeSurface = mix(litSurface, cloudCol, cloudMask);
+    vec3 baseFallback = mix(vec3(0.02, 0.05, 0.12), vec3(0.06, 0.18, 0.36), oceanMask);
+    vec3 surface = mix(baseFallback, mix(landCol, oceanCol, oceanMask), uTexMix);
 
-    // Ocean specular sheen catching top orbital sunrise
+    // Subtle ocean specular gleam along curved northern sea surfaces
     vec3 halfVec = normalize(sunDir + vDir);
-    float specBase = pow(max(dot(nWorld, halfVec), 0.0), 42.0);
-    compositeSurface += vec3(0.55, 0.85, 1.0) * specBase * oceanMask * (1.0 - cloudDensity * 0.75) * 0.42 * uTexMix;
+    float specBase = pow(max(dot(nWorld, halfVec), 0.0), 38.0);
+    surface += vec3(0.58, 0.88, 1.0) * specBase * oceanMask * (1.0 - cloudDensity * 0.75) * 0.46 * uTexMix;
 
-    // Crisp NASA Black Marble City Lights across night/twilight landmasses (Europe, Nile, Med coasts)
-    float nightFactor = smoothstep(0.36, -0.18, ndotl);
-    float cityIntensity = pow(cityLights, 0.92) * landMask * nightFactor * (1.0 - cloudMask * 0.58) * uTexMix;
-    float twinkle = 0.92 + 0.08 * sin(uTime * 1.4 + pObj.x * 26.0 + pObj.z * 20.0);
-    vec3 warmAmber = vec3(1.0, 0.68, 0.28);
-    vec3 coreWhite = vec3(1.0, 0.95, 0.78);
-    vec3 cityCol = mix(warmAmber, coreWhite, smoothstep(0.28, 0.85, cityLights));
-    compositeSurface += cityCol * cityIntensity * twinkle * 1.85;
+    // Translucent orbital clouds illuminated across the upper horizon arc
+    surface *= 1.0 - cloudShadow * upperSun * 0.26 * uTexMix;
+    float cloudAlpha = smoothstep(0.24, 0.88, cloudDensity) * (0.24 + 0.76 * upperSun) * 0.72 * uTexMix;
+    vec3 cloudColor = mix(vec3(0.16, 0.36, 0.58), vec3(0.90, 0.97, 1.0), smoothstep(-0.18, 0.42, ndotl));
+    vec3 compositeSurface = mix(surface, cloudColor, cloudAlpha);
 
-    // Blazing Cyan-White Upper-Horizon Rayleigh Scattering Crescent
+    // Warm Golden-Amber City Light Webs across night & twilight regions
+    float nightFactor = smoothstep(0.38, -0.18, ndotl);
+    float cityGlow = pow(cityLights, 0.88) * landMask * nightFactor * (1.0 - cloudAlpha * 0.55) * uTexMix;
+    float shimmer = 0.92 + 0.08 * sin(uTime * 1.5 + pObj.x * 26.0 + pObj.z * 20.0);
+    vec3 goldenAmber = vec3(1.0, 0.66, 0.24);
+    vec3 hotCore = vec3(1.0, 0.95, 0.72);
+    vec3 cityCol = mix(goldenAmber, hotCore, smoothstep(0.26, 0.82, cityLights));
+    compositeSurface += cityCol * cityGlow * shimmer * 2.05;
+
+    // Sweeping Cyan-Ice Orbital Atmospheric Horizon Crescent
     float ndotv = clamp(dot(nWorld, vDir), 0.0, 1.0);
-    float limb = pow(1.0 - ndotv, 3.1);
-    float razorLimb = pow(1.0 - ndotv, 6.8);
-    float topWeight = smoothstep(-0.42, 0.78, nWorld.y) * smoothstep(-0.55, 0.52, ndotl);
-    float rimIntensity = 0.14 + 0.98 * topWeight;
+    float limb = pow(1.0 - ndotv, 2.9);
+    float razorLimb = pow(1.0 - ndotv, 6.2);
+    float topWeight = smoothstep(-0.46, 0.74, nWorld.y) * smoothstep(-0.52, 0.48, ndotl);
+    float rimWeight = 0.14 + 0.98 * topWeight;
 
-    vec3 deepCyan = vec3(0.16, 0.56, 0.96);
-    vec3 iceCyan = vec3(0.62, 0.91, 1.0);
-    vec3 whiteCore = vec3(0.95, 0.99, 1.0);
-    vec3 rimCol = mix(deepCyan, iceCyan, smoothstep(0.15, 0.65, limb));
-    rimCol = mix(rimCol, whiteCore, smoothstep(0.35, 0.9, razorLimb) * topWeight);
+    vec3 electricBlue = vec3(0.18, 0.62, 0.98);
+    vec3 arcticCyan = vec3(0.68, 0.93, 1.0);
+    vec3 rimCol = mix(electricBlue, arcticCyan, smoothstep(0.18, 0.72, limb));
+    rimCol = mix(rimCol, vec3(0.97, 0.99, 1.0), smoothstep(0.45, 0.92, razorLimb) * topWeight);
 
-    compositeSurface += rimCol * (limb * 0.72 + razorLimb * 1.05) * rimIntensity;
+    compositeSurface += rimCol * (limb * 0.76 + razorLimb * 0.95) * rimWeight;
 
     gl_FragColor = vec4(compositeSurface, 1.0);
   }
@@ -151,99 +190,94 @@ const ATMOSPHERE_FRAGMENT_SHADER = /* glsl */ `
   void main() {
     vec3 nWorld = normalize(vNormalWorld);
     vec3 vDir = normalize(vViewDir);
-    vec3 sunDir = normalize(vec3(0.05, 0.86, -0.50));
+    vec3 sunDir = normalize(vec3(-0.14, 0.84, -0.52));
 
     float ndotv = dot(nWorld, vDir);
-    float corona = pow(clamp(0.64 - ndotv, 0.0, 1.0), 4.1);
-    float topArc = smoothstep(-0.35, 0.78, nWorld.y) * smoothstep(-0.55, 0.52, dot(nWorld, sunDir));
-    float nightGlow = 0.10;
+    float corona = pow(clamp(0.64 - ndotv, 0.0, 1.0), 4.0);
+    float topArc = smoothstep(-0.38, 0.74, nWorld.y) * smoothstep(-0.55, 0.52, dot(nWorld, sunDir));
 
-    vec3 deepHalo = vec3(0.14, 0.52, 0.94);
-    vec3 brightHalo = vec3(0.68, 0.93, 1.0);
-    vec3 col = mix(deepHalo, brightHalo, clamp(corona * 1.35, 0.0, 1.0));
+    vec3 outerBlue = vec3(0.14, 0.56, 0.96);
+    vec3 brightCyan = vec3(0.64, 0.92, 1.0);
+    vec3 col = mix(outerBlue, brightCyan, clamp(corona * 1.3, 0.0, 1.0));
 
-    float alpha = corona * (nightGlow + 0.88 * topArc);
-    gl_FragColor = vec4(col, clamp(alpha, 0.0, 0.86));
+    float alpha = corona * (0.11 + 0.86 * topArc);
+    gl_FragColor = vec4(col, clamp(alpha, 0.0, 0.82));
   }
 `;
 
-const GEODESIC_VERTEX_SHADER = /* glsl */ `
+const FILAMENT_VERTEX_SHADER = /* glsl */ `
   attribute float aProgress;
   attribute float aSeed;
 
   varying float vProgress;
   varying float vSeed;
   varying float vDepthFade;
-  varying float vHorizonWeight;
-  varying float vTopBoost;
+  varying float vLimbBoost;
 
   void main() {
     vProgress = aProgress;
     vSeed = aSeed;
+
     vec4 worldPos = modelMatrix * vec4(position, 1.0);
-    vec3 worldNorm = normalize(mat3(modelMatrix) * normalize(position));
+    vec3 worldNorm = normalize(position);
+    vec3 rotNorm = normalize(mat3(modelMatrix) * worldNorm);
     vec3 viewDir = normalize(cameraPosition - worldPos.xyz);
 
     vec4 mvPos = viewMatrix * worldPos;
-    vDepthFade = smoothstep(10.8, 4.1, -mvPos.z);
-    // Emphasize silhouette dome vertices & upper hemisphere edges like satellite constellation mesh
-    vHorizonWeight = 0.35 + 0.65 * pow(clamp(1.0 - abs(dot(worldNorm, viewDir)), 0.0, 1.0), 0.85);
-    vTopBoost = smoothstep(-0.55, 0.85, worldNorm.y);
+    vDepthFade = smoothstep(11.0, 3.8, -mvPos.z);
+    vLimbBoost = 0.42 + 0.58 * pow(clamp(1.0 - abs(dot(rotNorm, viewDir)), 0.0, 1.0), 0.7);
     gl_Position = projectionMatrix * mvPos;
   }
 `;
 
-const GEODESIC_FRAGMENT_SHADER = /* glsl */ `
+const FILAMENT_FRAGMENT_SHADER = /* glsl */ `
   uniform float uTime;
   uniform float uBaseOpacity;
 
   varying float vProgress;
   varying float vSeed;
   varying float vDepthFade;
-  varying float vHorizonWeight;
-  varying float vTopBoost;
+  varying float vLimbBoost;
 
   void main() {
-    float wave = pow(0.5 + 0.5 * sin(vProgress * 6.28318 - uTime * 1.45 + vSeed * 18.0), 6.0);
-    vec3 meshSilver = vec3(0.70, 0.84, 0.96);
-    vec3 meshCyan = vec3(0.52, 0.86, 1.0);
-    vec3 col = mix(meshSilver, vec3(0.95, 0.99, 1.0), wave * 0.55 + vTopBoost * 0.25);
-    col = mix(col, meshCyan, 0.35);
+    float archFade = sin(vProgress * 3.14159265);
+    float pulse = pow(0.5 + 0.5 * sin(vProgress * 6.28318 - uTime * 1.85 + vSeed * 20.0), 7.0);
+    vec3 electricCyan = vec3(0.32, 0.82, 1.0);
+    vec3 hotWhiteCyan = vec3(0.92, 0.99, 1.0);
+    vec3 col = mix(electricCyan, hotWhiteCyan, pulse * 0.75);
 
-    float signalBoost = wave * 0.22 * step(0.52, vSeed);
-    float alpha = (uBaseOpacity * (0.45 + 0.55 * vHorizonWeight) * (0.58 + 0.42 * vTopBoost) + signalBoost) * vDepthFade;
-    gl_FragColor = vec4(col, clamp(alpha, 0.0, 0.85));
+    float alpha = (uBaseOpacity * (0.45 + 0.55 * vLimbBoost) + pulse * 0.42) * (0.45 + 0.55 * archFade) * vDepthFade;
+    gl_FragColor = vec4(col, clamp(alpha, 0.0, 0.92));
   }
 `;
 
-const NODE_VERTEX_SHADER = /* glsl */ `
+const BEACON_NODE_VERTEX = /* glsl */ `
   uniform float uTime;
   uniform float uPixelRatio;
 
   attribute float aPhase;
   attribute float aSize;
-  attribute float aBeacon;
+  attribute float aHero;
 
   varying float vPulse;
-  varying float vBeacon;
+  varying float vHero;
   varying float vDepthFade;
 
   void main() {
-    float selfPulse = 0.62 + 0.38 * sin(uTime * 1.7 + aPhase);
-    vPulse = clamp(selfPulse, 0.3, 1.0);
-    vBeacon = aBeacon;
+    vPulse = clamp(0.60 + 0.40 * sin(uTime * 1.85 + aPhase), 0.3, 1.0);
+    vHero = aHero;
 
     vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
-    vDepthFade = smoothstep(10.6, 4.3, -mvPosition.z);
+    vDepthFade = smoothstep(10.8, 4.0, -mvPosition.z);
 
-    gl_PointSize = aSize * uPixelRatio * (0.88 + vPulse * 0.30) * (15.5 / max(-mvPosition.z, 1.0));
+    gl_PointSize = aSize * uPixelRatio * (0.88 + vPulse * 0.32) * (16.2 / max(-mvPosition.z, 1.0));
     gl_Position = projectionMatrix * mvPosition;
   }
 `;
 
-const NODE_FRAGMENT_SHADER = /* glsl */ `
+const BEACON_NODE_FRAGMENT = /* glsl */ `
   varying float vPulse;
-  varying float vBeacon;
+  varying float vHero;
   varying float vDepthFade;
 
   void main() {
@@ -251,20 +285,18 @@ const NODE_FRAGMENT_SHADER = /* glsl */ `
     float dist = length(uv);
     if (dist > 0.5) discard;
 
-    float core = smoothstep(0.14, 0.0, dist);
+    float core = smoothstep(0.16, 0.0, dist);
     float halo = exp(-dist * 7.2) * (1.0 - smoothstep(0.32, 0.5, dist));
+    float flareH = exp(-abs(uv.y) * 24.0) * exp(-abs(uv.x) * 4.5);
+    float flareV = exp(-abs(uv.x) * 24.0) * exp(-abs(uv.y) * 4.5);
+    float spikes = (flareH + flareV) * smoothstep(0.5, 0.06, dist) * vHero;
 
-    // Optical 4-point diffraction starburst on hero satellite constellation beacons
-    float flareH = exp(-abs(uv.y) * 26.0) * exp(-abs(uv.x) * 4.5);
-    float flareV = exp(-abs(uv.x) * 26.0) * exp(-abs(uv.y) * 4.5);
-    float spikes = (flareH + flareV) * smoothstep(0.5, 0.05, dist) * vBeacon;
+    vec3 electricCyan = vec3(0.36, 0.86, 1.0);
+    vec3 pureCore = vec3(0.96, 0.99, 1.0);
+    vec3 col = mix(electricCyan, pureCore, clamp(core + spikes * 0.7, 0.0, 1.0));
 
-    vec3 cyanHalo = vec3(0.42, 0.84, 1.0);
-    vec3 pureCore = vec3(0.97, 0.99, 1.0);
-    vec3 col = mix(cyanHalo, pureCore, clamp(core + spikes * 0.65, 0.0, 1.0));
-
-    float strength = core * 0.95 + halo * (0.38 + 0.55 * vBeacon) + spikes * 0.72;
-    float alpha = strength * vPulse * (0.22 + 0.78 * vDepthFade);
+    float strength = core * 0.96 + halo * (0.42 + 0.52 * vHero) + spikes * 0.76;
+    float alpha = strength * vPulse * (0.24 + 0.76 * vDepthFade);
     gl_FragColor = vec4(col, clamp(alpha, 0.0, 1.0));
   }
 `;
@@ -292,7 +324,7 @@ const SHOOTING_STAR_FRAGMENT = /* glsl */ `
 
   void main() {
     float tailAlpha = pow(vTrail, 2.2);
-    vec3 col = mix(vec3(0.45, 0.56, 0.72), vHeadColor, pow(vTrail, 1.5));
+    vec3 col = mix(vec3(0.45, 0.58, 0.74), vHeadColor, pow(vTrail, 1.5));
     gl_FragColor = vec4(col, tailAlpha * vAlpha * 0.75);
   }
 `;
@@ -302,105 +334,83 @@ function hash01(seed: number): number {
   return x - Math.floor(x);
 }
 
-interface GeodesicLayerResult {
-  lines: THREE.LineSegments;
-  lineGeo: THREE.BufferGeometry;
-  lineMat: THREE.ShaderMaterial;
-  nodes: THREE.Points | null;
-  nodeGeo: THREE.BufferGeometry | null;
-  nodeMat: THREE.ShaderMaterial | null;
+function latLonToVec3(latDeg: number, lonDeg: number, radius: number): THREE.Vector3 {
+  const phi = (90 - latDeg) * (Math.PI / 180);
+  const theta = (lonDeg + 180) * (Math.PI / 180);
+  return new THREE.Vector3(
+    -radius * Math.sin(phi) * Math.cos(theta),
+    radius * Math.cos(phi),
+    radius * Math.sin(phi) * Math.sin(theta)
+  );
 }
 
 /**
- * Builds a closed 3D triangulated geodesic constellation shell around the Earth
- * with deduplicated triangle edges, organic radial facet variance, and optional
- * starburst optical nodes at geodesic intersections.
+ * Generates smooth spherical Fibonacci constellation points and connects nearest neighbors
+ * with true curved spherical great-circle splines so filaments hug the planet's horizon arc.
  */
-function createGeodesicConstellationLayer(
-  baseRadius: number,
-  detail: number,
-  seedOffset: number,
-  radialVariance: number,
+function buildCurvedSphericalNetwork(
+  points: THREE.Vector3[],
+  edgePairs: Array<[number, number]>,
+  segmentsPerArc: number,
+  arcLiftMultiplier: number,
   baseOpacity: number,
-  withNodes: boolean,
-  pixelRatio: number
-): GeodesicLayerResult {
-  const ico = new THREE.IcosahedronGeometry(baseRadius, detail);
-  const posAttr = ico.attributes.position as THREE.BufferAttribute;
+  pixelRatio: number,
+  nodeBaseSize: number,
+  heroRatio: number
+) {
+  const totalSegments = edgePairs.length * segmentsPerArc;
+  const linePos = new Float32Array(totalSegments * 6);
+  const lineProg = new Float32Array(totalSegments * 2);
+  const lineSeed = new Float32Array(totalSegments * 2);
 
-  const uniqueVerts: THREE.Vector3[] = [];
-  const vertIndexByKey = new Map<string, number>();
-  const vertSeeds: number[] = [];
+  let ptr = 0;
+  for (let e = 0; e < edgePairs.length; e++) {
+    const [idxA, idxB] = edgePairs[e];
+    const pA = points[idxA];
+    const pB = points[idxB];
+    const rA = pA.length();
+    const rB = pB.length();
+    const chord = pA.distanceTo(pB);
+    const midLift = Math.max(rA, rB) * (1.0 + Math.min(arcLiftMultiplier, chord * 0.015));
+    const seed = hash01(e * 11.7 + idxA * 3.1 + idxB * 5.3);
 
-  const getUniqueIdx = (x: number, y: number, z: number): number => {
-    const key = `${Math.round(x * 1000)}_${Math.round(y * 1000)}_${Math.round(z * 1000)}`;
-    const found = vertIndexByKey.get(key);
-    if (found !== undefined) return found;
+    let prev = pA.clone();
+    for (let s = 1; s <= segmentsPerArc; s++) {
+      const t = s / segmentsPerArc;
+      const arch = Math.sin(t * Math.PI);
+      const radius = rA * (1 - t) + rB * t + (midLift - Math.max(rA, rB)) * arch;
+      const cur = new THREE.Vector3().lerpVectors(pA, pB, t).normalize().multiplyScalar(radius);
 
-    const idx = uniqueVerts.length;
-    const h = hash01(idx + seedOffset * 97.3);
-    const radialMul = 1.0 + (h - 0.5) * radialVariance;
-    uniqueVerts.push(new THREE.Vector3(x * radialMul, y * radialMul, z * radialMul));
-    vertSeeds.push(h);
-    vertIndexByKey.set(key, idx);
-    return idx;
-  };
+      linePos[ptr * 3] = prev.x;
+      linePos[ptr * 3 + 1] = prev.y;
+      linePos[ptr * 3 + 2] = prev.z;
+      lineProg[ptr] = (s - 1) / segmentsPerArc;
+      lineSeed[ptr] = seed;
+      ptr++;
 
-  const edgeKeys = new Set<string>();
-  const edges: Array<[number, number, number]> = [];
-  const pushEdge = (a: number, b: number) => {
-    const lo = Math.min(a, b);
-    const hi = Math.max(a, b);
-    const key = `${lo}_${hi}`;
-    if (edgeKeys.has(key)) return;
-    edgeKeys.add(key);
-    edges.push([lo, hi, hash01(lo * 13.7 + hi * 7.3 + seedOffset)]);
-  };
+      linePos[ptr * 3] = cur.x;
+      linePos[ptr * 3 + 1] = cur.y;
+      linePos[ptr * 3 + 2] = cur.z;
+      lineProg[ptr] = t;
+      lineSeed[ptr] = seed;
+      ptr++;
 
-  for (let i = 0; i < posAttr.count; i += 3) {
-    const a = getUniqueIdx(posAttr.getX(i), posAttr.getY(i), posAttr.getZ(i));
-    const b = getUniqueIdx(posAttr.getX(i + 1), posAttr.getY(i + 1), posAttr.getZ(i + 1));
-    const c = getUniqueIdx(posAttr.getX(i + 2), posAttr.getY(i + 2), posAttr.getZ(i + 2));
-    pushEdge(a, b);
-    pushEdge(b, c);
-    pushEdge(c, a);
-  }
-  ico.dispose();
-
-  const linePositions = new Float32Array(edges.length * 6);
-  const lineProgress = new Float32Array(edges.length * 2);
-  const lineSeeds = new Float32Array(edges.length * 2);
-
-  for (let i = 0; i < edges.length; i++) {
-    const [aIdx, bIdx, edgeSeed] = edges[i];
-    const pA = uniqueVerts[aIdx];
-    const pB = uniqueVerts[bIdx];
-
-    linePositions[i * 6] = pA.x;
-    linePositions[i * 6 + 1] = pA.y;
-    linePositions[i * 6 + 2] = pA.z;
-    linePositions[i * 6 + 3] = pB.x;
-    linePositions[i * 6 + 4] = pB.y;
-    linePositions[i * 6 + 5] = pB.z;
-
-    lineProgress[i * 2] = 0.0;
-    lineProgress[i * 2 + 1] = 1.0;
-    lineSeeds[i * 2] = edgeSeed;
-    lineSeeds[i * 2 + 1] = edgeSeed;
+      prev = cur;
+    }
   }
 
   const lineGeo = new THREE.BufferGeometry();
-  lineGeo.setAttribute('position', new THREE.BufferAttribute(linePositions, 3));
-  lineGeo.setAttribute('aProgress', new THREE.BufferAttribute(lineProgress, 1));
-  lineGeo.setAttribute('aSeed', new THREE.BufferAttribute(lineSeeds, 1));
+  lineGeo.setAttribute('position', new THREE.BufferAttribute(linePos, 3));
+  lineGeo.setAttribute('aProgress', new THREE.BufferAttribute(lineProg, 1));
+  lineGeo.setAttribute('aSeed', new THREE.BufferAttribute(lineSeed, 1));
 
   const lineMat = new THREE.ShaderMaterial({
     uniforms: {
       uTime: { value: 0 },
       uBaseOpacity: { value: baseOpacity },
     },
-    vertexShader: GEODESIC_VERTEX_SHADER,
-    fragmentShader: GEODESIC_FRAGMENT_SHADER,
+    vertexShader: FILAMENT_VERTEX_SHADER,
+    fragmentShader: FILAMENT_FRAGMENT_SHADER,
     transparent: true,
     blending: THREE.AdditiveBlending,
     depthWrite: false,
@@ -408,55 +418,61 @@ function createGeodesicConstellationLayer(
 
   const lines = new THREE.LineSegments(lineGeo, lineMat);
 
-  let nodes: THREE.Points | null = null;
-  let nodeGeo: THREE.BufferGeometry | null = null;
-  let nodeMat: THREE.ShaderMaterial | null = null;
+  const nPos = new Float32Array(points.length * 3);
+  const nPhase = new Float32Array(points.length);
+  const nSize = new Float32Array(points.length);
+  const nHero = new Float32Array(points.length);
 
-  if (withNodes) {
-    const nPos = new Float32Array(uniqueVerts.length * 3);
-    const nPhase = new Float32Array(uniqueVerts.length);
-    const nSize = new Float32Array(uniqueVerts.length);
-    const nBeacon = new Float32Array(uniqueVerts.length);
-
-    for (let i = 0; i < uniqueVerts.length; i++) {
-      const p = uniqueVerts[i];
-      const h = vertSeeds[i];
-      const isBeacon = h > 0.77 ? 1.0 : 0.0;
-
-      nPos[i * 3] = p.x;
-      nPos[i * 3 + 1] = p.y;
-      nPos[i * 3 + 2] = p.z;
-      nPhase[i] = h * 18.0 + i * 0.45;
-      nBeacon[i] = isBeacon;
-      nSize[i] = isBeacon > 0.5 ? 7.8 + hash01(i + 5.1) * 4.2 : 2.3 + hash01(i + 2.3) * 0.9;
-    }
-
-    nodeGeo = new THREE.BufferGeometry();
-    nodeGeo.setAttribute('position', new THREE.BufferAttribute(nPos, 3));
-    nodeGeo.setAttribute('aPhase', new THREE.BufferAttribute(nPhase, 1));
-    nodeGeo.setAttribute('aSize', new THREE.BufferAttribute(nSize, 1));
-    nodeGeo.setAttribute('aBeacon', new THREE.BufferAttribute(nBeacon, 1));
-
-    nodeMat = new THREE.ShaderMaterial({
-      uniforms: {
-        uTime: { value: 0 },
-        uPixelRatio: { value: pixelRatio },
-      },
-      vertexShader: NODE_VERTEX_SHADER,
-      fragmentShader: NODE_FRAGMENT_SHADER,
-      transparent: true,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false,
-    });
-
-    nodes = new THREE.Points(nodeGeo, nodeMat);
+  for (let i = 0; i < points.length; i++) {
+    const p = points[i];
+    const h = hash01(i * 19.3 + nodeBaseSize);
+    const isHero = h > 1 - heroRatio ? 1.0 : 0.0;
+    nPos[i * 3] = p.x;
+    nPos[i * 3 + 1] = p.y;
+    nPos[i * 3 + 2] = p.z;
+    nPhase[i] = h * 18.0 + i * 0.5;
+    nHero[i] = isHero;
+    nSize[i] = isHero > 0.5 ? nodeBaseSize * 2.25 + hash01(i + 2.7) * 2.5 : nodeBaseSize + hash01(i + 1.4);
   }
+
+  const nodeGeo = new THREE.BufferGeometry();
+  nodeGeo.setAttribute('position', new THREE.BufferAttribute(nPos, 3));
+  nodeGeo.setAttribute('aPhase', new THREE.BufferAttribute(nPhase, 1));
+  nodeGeo.setAttribute('aSize', new THREE.BufferAttribute(nSize, 1));
+  nodeGeo.setAttribute('aHero', new THREE.BufferAttribute(nHero, 1));
+
+  const nodeMat = new THREE.ShaderMaterial({
+    uniforms: {
+      uTime: { value: 0 },
+      uPixelRatio: { value: pixelRatio },
+    },
+    vertexShader: BEACON_NODE_VERTEX,
+    fragmentShader: BEACON_NODE_FRAGMENT,
+    transparent: true,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
+  });
+
+  const nodes = new THREE.Points(nodeGeo, nodeMat);
 
   return { lines, lineGeo, lineMat, nodes, nodeGeo, nodeMat };
 }
 
+// Curated global metro + continental network anchors so glowing surface arcs match populated landmasses
+const GLOBAL_ANCHORS: Array<[number, number]> = [
+  [40.71, -74.01], [41.88, -87.63], [34.05, -118.24], [37.77, -122.42], [29.76, -95.36],
+  [25.76, -80.19], [43.65, -79.38], [47.61, -122.33], [19.43, -99.13], [45.50, -73.57],
+  [51.51, -0.13], [48.86, 2.35], [52.52, 13.40], [40.42, -3.70], [41.90, 12.49],
+  [55.76, 37.62], [41.01, 28.98], [30.04, 31.24], [25.20, 55.27], [24.71, 46.67],
+  [31.52, 74.35], [24.86, 67.01], [28.61, 77.21], [19.08, 72.88], [12.97, 77.59],
+  [1.35, 103.82], [13.76, 100.50], [22.32, 114.17], [31.23, 121.47], [39.90, 116.40],
+  [37.57, 126.98], [35.69, 139.69], [-6.21, 106.85], [-33.87, 151.21], [-37.81, 144.96],
+  [-23.55, -46.63], [-34.60, -58.38], [4.71, -74.07], [-12.05, -77.04],
+  [-26.20, 28.04], [6.52, 3.38], [33.57, -7.59], [59.33, 18.07],
+];
+
 function createFallbackTexture(): THREE.DataTexture {
-  const data = new Uint8Array([8, 18, 38, 255]);
+  const data = new Uint8Array([8, 22, 46, 255]);
   const tex = new THREE.DataTexture(data, 1, 1, THREE.RGBAFormat);
   tex.needsUpdate = true;
   return tex;
@@ -499,7 +515,7 @@ export function EarthNetworkWebGLBackground({
     renderer.setPixelRatio(initialDpr);
     renderer.setSize(width, height, false);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.1;
+    renderer.toneMappingExposure = 1.12;
     renderer.domElement.style.width = '100%';
     renderer.domElement.style.height = '100%';
     renderer.domElement.style.display = 'block';
@@ -511,10 +527,11 @@ export function EarthNetworkWebGLBackground({
 
     const globeGroup = new THREE.Group();
     const spinPivot = new THREE.Group();
-    // Tilt northern hemisphere smoothly toward camera so Europe / Med / Nile sit front-and-center below the cyan horizon
-    globeGroup.rotation.z = -0.05;
+    // Tilt northern hemisphere forward so curved horizon rim arcs majestically across the top
+    globeGroup.rotation.z = -0.06;
     globeGroup.rotation.x = 0.34;
-    spinPivot.rotation.y = 4.38;
+    // Start across Atlantic / Europe / Americas / Mediterranean twilight sweep
+    spinPivot.rotation.y = 4.65;
     globeGroup.add(spinPivot);
     scene.add(globeGroup);
 
@@ -523,16 +540,12 @@ export function EarthNetworkWebGLBackground({
     const maxAnisotropy = Math.min(renderer.capabilities.getMaxAnisotropy(), 4);
     const loadedTextures: THREE.Texture[] = [];
 
-    const loadTex = (
-      url: string,
-      colorSpace: THREE.ColorSpace,
-      wrapRepeat = false
-    ) =>
+    const loadTex = (url: string, wrapRepeat = false) =>
       new Promise<THREE.Texture>((resolve, reject) => {
         loader.load(
           url,
           (tex) => {
-            tex.colorSpace = colorSpace;
+            tex.colorSpace = THREE.NoColorSpace;
             tex.minFilter = THREE.LinearMipmapLinearFilter;
             tex.magFilter = THREE.LinearFilter;
             tex.generateMipmaps = true;
@@ -549,14 +562,13 @@ export function EarthNetworkWebGLBackground({
         );
       });
 
-    // 1. High-Orbit Night / Sunrise Earth Sphere
-    const earthRadius = 2.62;
-    const earthGeo = new THREE.SphereGeometry(earthRadius, 64, 64);
+    // 1. Larger Modern Real 3D Procedural Earth Sphere
+    const earthRadius = 2.66;
+    const earthGeo = new THREE.SphereGeometry(earthRadius, 68, 68);
     const earthMat = new THREE.ShaderMaterial({
       uniforms: {
         uTime: { value: 0 },
         uTexMix: { value: 0 },
-        uDayTex: { value: fallbackTex },
         uMaskTex: { value: fallbackTex },
         uLightsTex: { value: fallbackTex },
         uCloudTex: { value: fallbackTex },
@@ -564,32 +576,29 @@ export function EarthNetworkWebGLBackground({
       vertexShader: EARTH_VERTEX_SHADER,
       fragmentShader: EARTH_FRAGMENT_SHADER,
     });
-    const earthMesh = new THREE.Mesh(earthGeo, earthMat);
-    spinPivot.add(earthMesh);
+    spinPivot.add(new THREE.Mesh(earthGeo, earthMat));
 
     let disposed = false;
     let texReadyAt = 0;
 
     Promise.all([
-      loadTex('/images/earth/earth-day.webp', THREE.SRGBColorSpace, true),
-      loadTex('/images/earth/earth-mask.webp', THREE.NoColorSpace, true),
-      loadTex('/images/earth/earth-lights.webp', THREE.NoColorSpace, true),
-      loadTex('/images/earth/earth-clouds.webp', THREE.NoColorSpace, true),
+      loadTex('/images/earth/earth-mask.webp', true),
+      loadTex('/images/earth/earth-lights.webp', true),
+      loadTex('/images/earth/earth-clouds.webp', true),
     ])
-      .then(([dayTex, maskTex, lightsTex, cloudTex]) => {
+      .then(([maskTex, lightsTex, cloudTex]) => {
         if (disposed) return;
-        earthMat.uniforms.uDayTex.value = dayTex;
         earthMat.uniforms.uMaskTex.value = maskTex;
         earthMat.uniforms.uLightsTex.value = lightsTex;
         earthMat.uniforms.uCloudTex.value = cloudTex;
         texReadyAt = performance.now();
       })
       .catch(() => {
-        // Fallback deep-space ocean globe stays visible gracefully
+        // Fallback deep-space ocean globe stays visible cleanly
       });
 
-    // 2. Radiant Top-Horizon Atmospheric Corona
-    const atmoGeo = new THREE.SphereGeometry(earthRadius * 1.135, 52, 52);
+    // 2. Smooth Sweeping Cyan-Blue Atmospheric Rim Corona
+    const atmoGeo = new THREE.SphereGeometry(earthRadius * 1.095, 56, 56);
     const atmoMat = new THREE.ShaderMaterial({
       vertexShader: ATMOSPHERE_VERTEX_SHADER,
       fragmentShader: ATMOSPHERE_FRAGMENT_SHADER,
@@ -600,39 +609,92 @@ export function EarthNetworkWebGLBackground({
     });
     globeGroup.add(new THREE.Mesh(atmoGeo, atmoMat));
 
-    // 3. Multi-Layer 3D Geodesic Triangulated Constellation Cage + Starburst Optical Nodes
-    const geodesicOuterPivot = new THREE.Group();
-    const geodesicInnerPivot = new THREE.Group();
-    globeGroup.add(geodesicOuterPivot);
-    globeGroup.add(geodesicInnerPivot);
-
-    const outerCage = createGeodesicConstellationLayer(
-      earthRadius * 1.185,
-      3,
-      1.0,
-      0.048,
-      0.42,
-      true,
-      initialDpr
+    // 3. Curved Spherical Surface Network Filaments + Hub Beacons (hugs globe with real 3D relief)
+    const anchorPts = GLOBAL_ANCHORS.map(([lat, lon]) =>
+      latLonToVec3(lat, lon, earthRadius * 1.012)
     );
-    geodesicOuterPivot.add(outerCage.lines);
-    if (outerCage.nodes) {
-      geodesicOuterPivot.add(outerCage.nodes);
+    const surfacePairs: Array<[number, number]> = [];
+    for (let i = 0; i < anchorPts.length; i++) {
+      const dists: Array<{ j: number; d: number }> = [];
+      for (let j = 0; j < anchorPts.length; j++) {
+        if (i === j) continue;
+        const d = anchorPts[i].distanceTo(anchorPts[j]);
+        if (d < earthRadius * 0.92) {
+          dists.push({ j, d });
+        }
+      }
+      dists.sort((a, b) => a.d - b.d);
+      for (let k = 0; k < Math.min(3, dists.length); k++) {
+        const j = dists[k].j;
+        if (i < j) surfacePairs.push([i, j]);
+      }
     }
 
-    const innerCage = createGeodesicConstellationLayer(
-      earthRadius * 1.125,
-      2,
-      4.2,
-      0.036,
-      0.19,
-      false,
-      initialDpr
+    const surfaceNet = buildCurvedSphericalNetwork(
+      anchorPts,
+      surfacePairs,
+      14,
+      0.032,
+      0.48,
+      initialDpr,
+      3.1,
+      0.34
     );
-    innerCage.lines.rotation.set(0.32, 0.55, -0.22);
-    geodesicInnerPivot.add(innerCage.lines);
+    spinPivot.add(surfaceNet.lines);
+    spinPivot.add(surfaceNet.nodes);
 
-    // 4. Subtle Background Shooting Stars Crossing Deep Space
+    // 4. Curved Outer Orbital Constellation Web Hugging the Horizon (matching curved satellite arcs in reference)
+    const outerOrbitalPivot = new THREE.Group();
+    globeGroup.add(outerOrbitalPivot);
+
+    const orbNodeCount = 86;
+    const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+    const orbPts: THREE.Vector3[] = [];
+    for (let i = 0; i < orbNodeCount; i++) {
+      const y = 1 - (i / (orbNodeCount - 1)) * 2;
+      const rSlice = Math.sqrt(Math.max(0, 1 - y * y));
+      const theta = goldenAngle * i;
+      const shellR = earthRadius * (1.068 + hash01(i * 7.1) * 0.034);
+      orbPts.push(
+        new THREE.Vector3(Math.cos(theta) * rSlice * shellR, y * shellR, Math.sin(theta) * rSlice * shellR)
+      );
+    }
+
+    const orbPairs: Array<[number, number]> = [];
+    const orbPairKeys = new Set<string>();
+    for (let i = 0; i < orbPts.length; i++) {
+      const neighbors: Array<{ j: number; d: number }> = [];
+      for (let j = 0; j < orbPts.length; j++) {
+        if (i === j) continue;
+        neighbors.push({ j, d: orbPts[i].distanceTo(orbPts[j]) });
+      }
+      neighbors.sort((a, b) => a.d - b.d);
+      for (let k = 0; k < 4; k++) {
+        const j = neighbors[k].j;
+        const lo = Math.min(i, j);
+        const hi = Math.max(i, j);
+        const key = `${lo}_${hi}`;
+        if (!orbPairKeys.has(key)) {
+          orbPairKeys.add(key);
+          orbPairs.push([lo, hi]);
+        }
+      }
+    }
+
+    const orbitalNet = buildCurvedSphericalNetwork(
+      orbPts,
+      orbPairs,
+      10,
+      0.012,
+      0.34,
+      initialDpr,
+      2.8,
+      0.26
+    );
+    outerOrbitalPivot.add(orbitalNet.lines);
+    outerOrbitalPivot.add(orbitalNet.nodes);
+
+    // 5. Subtle Background Shooting Stars Behind Horizon
     const meteorCount = 3;
     const starTrailPositions = new Float32Array(meteorCount * 6);
     const starTrailEnds = new Float32Array(meteorCount * 2);
@@ -640,7 +702,7 @@ export function EarthNetworkWebGLBackground({
     const starTrailColors = new Float32Array(meteorCount * 6);
 
     const shootingStars = Array.from({ length: meteorCount }, (_, idx) => {
-      const col = idx % 2 === 0 ? new THREE.Color('#bae6fd') : new THREE.Color('#ffffff');
+      const col = idx % 2 === 0 ? new THREE.Color('#bae6fd') : new THREE.Color('#fef08a');
       starTrailEnds[idx * 2] = 0.0;
       starTrailEnds[idx * 2 + 1] = 1.0;
       for (let v = 0; v < 2; v++) {
@@ -653,13 +715,13 @@ export function EarthNetworkWebGLBackground({
         start: new THREE.Vector3(
           -6.2 + idx * 2.4,
           isLower ? -1.5 - idx * 0.35 : 1.7 + idx * 0.35,
-          -2.6 - idx * 1.1
+          -2.8 - idx * 1.0
         ),
         dir: new THREE.Vector3(1.0, isLower ? -0.22 : -0.30, 0.12).normalize(),
         length: 1.05 + idx * 0.35,
         speed: 4.2 + idx * 1.1,
         life: 0,
-        delay: idx * 1.9,
+        delay: idx * 1.8,
       };
     });
 
@@ -677,9 +739,9 @@ export function EarthNetworkWebGLBackground({
     });
     scene.add(new THREE.LineSegments(meteorsGeo, meteorsMat));
 
-    // Responsive globe positioning: tracks frameRef pixel-perfectly across Desktop, Tablet & Mobile
+    // Responsive globe positioning & larger scaling cleanly bounded inside #hero-earth-frame
     const targetPos = new THREE.Vector3(1.4, 0, 0);
-    let targetScale = 0.72;
+    let targetScale = 0.85;
     let lastFocusMode = focusCenterRef.current;
     let focusTransitionFrames = 0;
 
@@ -691,10 +753,10 @@ export function EarthNetworkWebGLBackground({
       if (focusCenterRef.current) {
         targetPos.set(0, 0, 0);
         const minSide = Math.min(width, height);
-        const targetRadPx = minSide * (isMobile ? 0.325 : 0.365);
+        const targetRadPx = minSide * (isMobile ? 0.40 : 0.44);
         targetScale = Math.min(
-          Math.max(((targetRadPx / Math.max(height, 1)) * visH) / earthRadius, 0.16),
-          1.0
+          Math.max(((targetRadPx / Math.max(height, 1)) * visH) / earthRadius, 0.22),
+          1.22
         );
         return;
       }
@@ -712,23 +774,23 @@ export function EarthNetworkWebGLBackground({
           const worldX = nx * visW;
           const worldY = ny * visH;
           const minDim = Math.min(frameRect.width, frameRect.height);
-          const fitRatio = width < 768 ? 0.305 : width < 1024 ? 0.325 : 0.365;
+          const fitRatio = width < 768 ? 0.375 : width < 1024 ? 0.395 : 0.445;
           const worldRad = ((minDim * fitRatio) / contRect.height) * visH;
           targetPos.set(worldX, worldY, 0);
-          targetScale = Math.min(Math.max(worldRad / earthRadius, 0.15), 0.96);
+          targetScale = Math.min(Math.max(worldRad / earthRadius, 0.2), 1.15);
           return;
         }
       }
 
       if (width < 768) {
         targetPos.set(0, -0.78, 0);
-        targetScale = 0.29;
+        targetScale = 0.36;
       } else if (width < 1024) {
         targetPos.set(0, -0.58, 0);
-        targetScale = 0.38;
+        targetScale = 0.48;
       } else {
         targetPos.set(1.42, -0.02, 0.1);
-        targetScale = 0.72;
+        targetScale = 0.85;
       }
     };
 
@@ -745,14 +807,13 @@ export function EarthNetworkWebGLBackground({
         camera.updateProjectionMatrix();
         renderer.setPixelRatio(nextDpr);
         renderer.setSize(width, height, false);
-        if (outerCage.nodeMat) {
-          outerCage.nodeMat.uniforms.uPixelRatio.value = nextDpr;
-        }
+        surfaceNet.nodeMat.uniforms.uPixelRatio.value = nextDpr;
+        orbitalNet.nodeMat.uniforms.uPixelRatio.value = nextDpr;
       }
 
       if (focusCenterRef.current !== lastFocusMode) {
         lastFocusMode = focusCenterRef.current;
-        focusTransitionFrames = 22;
+        focusTransitionFrames = 18;
       }
 
       computeResponsiveLayout();
@@ -769,8 +830,8 @@ export function EarthNetworkWebGLBackground({
 
     const handlePointerMove = (e: PointerEvent) => {
       if (!interactive || !isHeroVisible) return;
-      pointerX = (e.clientX / width - 0.5) * 0.22;
-      pointerY = (e.clientY / height - 0.5) * 0.14;
+      pointerX = (e.clientX / width - 0.5) * 0.24;
+      pointerY = (e.clientY / height - 0.5) * 0.15;
     };
 
     if (interactive) {
@@ -809,8 +870,8 @@ export function EarthNetworkWebGLBackground({
 
       syncCanvasAndLayout();
       if (focusTransitionFrames > 0) {
-        globeGroup.position.lerp(targetPos, 0.24);
-        const nextS = globeGroup.scale.x + (targetScale - globeGroup.scale.x) * 0.24;
+        globeGroup.position.lerp(targetPos, 0.34);
+        const nextS = globeGroup.scale.x + (targetScale - globeGroup.scale.x) * 0.34;
         globeGroup.scale.setScalar(nextS);
         focusTransitionFrames--;
       } else {
@@ -827,21 +888,19 @@ export function EarthNetworkWebGLBackground({
       prevElapsed = elapsed;
 
       earthMat.uniforms.uTime.value = elapsed;
-      outerCage.lineMat.uniforms.uTime.value = elapsed;
-      innerCage.lineMat.uniforms.uTime.value = elapsed;
-      if (outerCage.nodeMat) {
-        outerCage.nodeMat.uniforms.uTime.value = elapsed;
-      }
+      surfaceNet.lineMat.uniforms.uTime.value = elapsed;
+      surfaceNet.nodeMat.uniforms.uTime.value = elapsed;
+      orbitalNet.lineMat.uniforms.uTime.value = elapsed;
+      orbitalNet.nodeMat.uniforms.uTime.value = elapsed;
 
       if (!prefersReducedMotion) {
-        spinPivot.rotation.y = 4.38 + elapsed * 0.024;
-        geodesicOuterPivot.rotation.y = -elapsed * 0.016;
-        geodesicInnerPivot.rotation.y = elapsed * 0.012;
+        spinPivot.rotation.y = 4.65 + elapsed * 0.030;
+        outerOrbitalPivot.rotation.y = elapsed * 0.015;
+        outerOrbitalPivot.rotation.z = Math.sin(elapsed * 0.14) * 0.04;
 
         globeGroup.rotation.y += (pointerX - globeGroup.rotation.y) * 0.035;
         globeGroup.rotation.x += (0.34 - pointerY - globeGroup.rotation.x) * 0.035;
 
-        // Shooting stars around & behind Earth
         const sPosAttr = meteorsGeo.attributes.position as THREE.BufferAttribute;
         const sAlphaAttr = meteorsGeo.attributes.aAlpha as THREE.BufferAttribute;
         for (let i = 0; i < shootingStars.length; i++) {
@@ -942,12 +1001,14 @@ export function EarthNetworkWebGLBackground({
       earthMat.dispose();
       atmoGeo.dispose();
       atmoMat.dispose();
-      outerCage.lineGeo.dispose();
-      outerCage.lineMat.dispose();
-      outerCage.nodeGeo?.dispose();
-      outerCage.nodeMat?.dispose();
-      innerCage.lineGeo.dispose();
-      innerCage.lineMat.dispose();
+      surfaceNet.lineGeo.dispose();
+      surfaceNet.lineMat.dispose();
+      surfaceNet.nodeGeo.dispose();
+      surfaceNet.nodeMat.dispose();
+      orbitalNet.lineGeo.dispose();
+      orbitalNet.lineMat.dispose();
+      orbitalNet.nodeGeo.dispose();
+      orbitalNet.nodeMat.dispose();
       meteorsGeo.dispose();
       meteorsMat.dispose();
       renderer.dispose();

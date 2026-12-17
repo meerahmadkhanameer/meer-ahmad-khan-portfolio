@@ -67,7 +67,7 @@ export function AboutSection() {
             </Reveal>
 
             {/* Philosophy / Approach / Goal Cards */}
-            <div className="mt-8 grid gap-4 sm:grid-cols-3">
+            <div className="mt-8 grid gap-4 md:grid-cols-3">
               <Reveal delay={0.12}>
                 <div className="card-premium h-full rounded-2xl p-5">
                   <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-xl border border-yellow-400/20 bg-yellow-400/10 text-yellow-400">

@@ -82,9 +82,9 @@ export function Footer() {
           </div>
 
           {/* Main Footer Grid */}
-          <div className="relative mt-10 grid gap-10 md:grid-cols-12">
+          <div className="relative mt-10 grid gap-8 md:grid-cols-2 lg:grid-cols-12 lg:gap-10">
             {/* Identity */}
-            <div className="md:col-span-5">
+            <div className="md:col-span-2 lg:col-span-5">
               <div className="flex items-center gap-3">
                 <div className="relative flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-[#121318]">
                   <span className="font-display text-base font-extrabold text-white">
@@ -108,11 +108,11 @@ export function Footer() {
             </div>
 
             {/* Quick Navigation */}
-            <div className="md:col-span-3">
+            <div className="lg:col-span-3">
               <p className="font-mono text-xs font-semibold tracking-wider text-yellow-400 uppercase">
                 Navigation
               </p>
-              <ul className="mt-4 grid grid-cols-2 gap-y-2.5 text-sm">
+              <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2.5 text-sm">
                 {QUICK_LINKS.map((link) => (
                   <li key={link.id}>
                     <a
@@ -131,7 +131,7 @@ export function Footer() {
             </div>
 
             {/* Direct Contact & Verified Profiles */}
-            <div className="md:col-span-4">
+            <div className="lg:col-span-4">
               <p className="font-mono text-xs font-semibold tracking-wider text-yellow-400 uppercase">
                 Direct Contact &amp; Profiles
               </p>

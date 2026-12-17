@@ -101,7 +101,7 @@ export function ContactSection() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-14">
           {/* Left Info Column */}
-          <div className="lg:col-span-5">
+          <div className="min-w-0 lg:col-span-5">
             <Reveal>
               <span className="font-mono text-xs font-semibold tracking-[0.18em] text-yellow-400 uppercase">
                 09 · Contact &amp; Inquiries
@@ -143,15 +143,15 @@ export function ContactSection() {
                   href={`tel:${PROFILE.social.phone}`}
                   className="card-premium flex items-center justify-between gap-4 rounded-2xl p-4"
                 >
-                  <div className="flex items-center gap-4">
+                  <div className="flex min-w-0 items-center gap-4">
                     <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-[#09090b] text-yellow-400">
                       <Phone className="h-5 w-5" />
                     </div>
-                    <div>
+                    <div className="min-w-0">
                       <p className="font-mono text-[11px] text-gray-400 uppercase">
                         Mobile Phone
                       </p>
-                      <p className="font-display text-sm font-bold text-white">
+                      <p className="truncate font-display text-sm font-bold text-white">
                         {PROFILE.social.phone}
                       </p>
                     </div>
@@ -166,15 +166,15 @@ export function ContactSection() {
                   rel="noopener noreferrer"
                   className="card-premium group flex items-center justify-between gap-4 rounded-2xl border-yellow-400/25 p-4"
                 >
-                  <div className="flex items-center gap-4">
+                  <div className="flex min-w-0 items-center gap-4">
                     <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-yellow-400 text-gray-950 transition-transform duration-300 group-hover:scale-105">
                       <MessageCircle className="h-5 w-5" />
                     </div>
-                    <div>
+                    <div className="min-w-0">
                       <p className="font-mono text-[11px] text-yellow-400 uppercase">
                         WhatsApp Direct Chat
                       </p>
-                      <p className="font-display text-sm font-bold text-white">
+                      <p className="truncate font-display text-sm font-bold text-white">
                         Message {PROFILE.social.whatsapp} on WhatsApp
                       </p>
                     </div>
@@ -187,7 +187,7 @@ export function ContactSection() {
                   <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-[#09090b] text-yellow-400">
                     <MapPin className="h-5 w-5" />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <p className="font-mono text-[11px] text-gray-400 uppercase">
                       Base Location
                     </p>
@@ -223,7 +223,7 @@ export function ContactSection() {
           </div>
 
           {/* Right Form Card */}
-          <div className="lg:col-span-7">
+          <div className="min-w-0 lg:col-span-7">
             <Reveal delay={0.08}>
               <form
                 onSubmit={handleSubmit}

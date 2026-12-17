@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect, useState } from 'react';
+import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import {
   ArrowUpRight,
   Award,
@@ -27,16 +27,17 @@ const EarthNetworkWebGLBackground = lazy(() =>
 );
 
 const ORBIT_LANGUAGES = [
-  { name: 'Python', pos: 'left-4 top-20', anim: 'animate-float-y' },
-  { name: 'TypeScript', pos: 'right-4 top-16', anim: 'animate-float-y-delayed' },
-  { name: 'React & Native', pos: 'left-3 bottom-32', anim: 'animate-float-diagonal' },
-  { name: 'Node · Django', pos: 'right-4 bottom-24', anim: 'animate-float-y' },
+  { name: 'Python', pos: 'left-3 top-[22%]', anim: 'animate-float-y' },
+  { name: 'TypeScript', pos: 'right-3 top-[20%]', anim: 'animate-float-y-delayed' },
+  { name: 'React & Native', pos: 'left-3 top-[48%]', anim: 'animate-float-diagonal' },
+  { name: 'Node · Django', pos: 'right-3 top-[45%]', anim: 'animate-float-y' },
 ];
 
 export function HeroSection() {
   const [specialtyIdx, setSpecialtyIdx] = useState(0);
   const [pureBackdropView, setPureBackdropView] = useState(false);
   const [mountWebGL, setMountWebGL] = useState(false);
+  const earthFrameRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     let activated = false;
@@ -92,57 +93,44 @@ export function HeroSection() {
   return (
     <section
       id="home"
-      className="relative min-h-[94vh] overflow-hidden bg-transparent pt-28 pb-16 text-white sm:pt-32 lg:pb-24"
+      className="relative overflow-hidden bg-transparent pt-24 pb-16 text-white sm:pt-28 lg:min-h-[92vh] lg:pt-32 lg:pb-20"
     >
-      {/* Real-Time Cinematic 4K WebGL Earth, Clouds, Shooting Stars, Waves & Network */}
+      {/* Real-Time Space-Grade WebGL Earth, Clouds, City Lights, Shooting Stars & Global Network */}
       {mountWebGL && (
         <Suspense fallback={null}>
-          <EarthNetworkWebGLBackground className="absolute inset-0 h-full w-full" />
+          <EarthNetworkWebGLBackground
+            frameRef={earthFrameRef}
+            focusCenter={pureBackdropView}
+            className="absolute inset-0 h-full w-full"
+          />
         </Suspense>
       )}
 
-      {/* Subtle Atmospheric Lighting ABOVE & BELOW Earth */}
-      <div
-        className="pointer-events-none absolute -top-20 left-0 right-0 h-72 opacity-80"
-        style={{
-          background:
-            'radial-gradient(ellipse 68% 48% at 64% 18%, hsla(48, 96%, 53%, 0.06), hsla(0, 0%, 100%, 0.04) 40%, transparent 72%)',
-        }}
-      />
-
-      <div
-        className="pointer-events-none absolute -bottom-16 left-0 right-0 h-72 opacity-85"
-        style={{
-          background:
-            'radial-gradient(ellipse 72% 50% at 60% 85%, hsla(48, 96%, 53%, 0.07), hsla(240, 6%, 18%, 0.16) 45%, transparent 74%)',
-        }}
-      />
-
-      {/* Contrast Scrims */}
+      {/* Subtle Atmospheric Scrims Preserving Crisp Planet & Outer-Space Depth */}
       <div
         className={`pointer-events-none absolute inset-0 transition-opacity duration-500 ${
-          pureBackdropView ? 'opacity-5' : 'opacity-100'
+          pureBackdropView ? 'opacity-0' : 'opacity-100'
         }`}
         style={{
           background:
-            'linear-gradient(96deg, hsla(240, 9%, 3%, 0.72) 0%, hsla(240, 9%, 3%, 0.36) 44%, transparent 100%)',
+            'linear-gradient(96deg, hsla(240, 10%, 3%, 0.78) 0%, hsla(240, 10%, 3%, 0.42) 44%, transparent 78%)',
         }}
       />
       <div
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'linear-gradient(180deg, hsla(240, 9%, 3%, 0.28) 0%, transparent 22%, transparent 78%, hsla(240, 9%, 3%, 0.48) 100%)',
+            'linear-gradient(180deg, hsla(240, 10%, 3%, 0.34) 0%, transparent 20%, transparent 80%, hsla(240, 10%, 3%, 0.56) 100%)',
         }}
       />
 
-      {/* Toggle to View Unobstructed 4K WebGL Earth & Shooting Stars */}
-      <div className="absolute bottom-5 right-4 z-30 sm:right-8">
+      {/* Toggle to View Full Unobstructed 3D Real-Space Earth (desktop corner / inline bar on mobile-tablet) */}
+      <div className="relative z-30 mx-auto flex max-w-7xl justify-end px-4 pt-4 sm:px-6 lg:pointer-events-none lg:absolute lg:bottom-5 lg:left-0 lg:right-0 lg:px-8 lg:pt-0">
         <button
           type="button"
           onClick={() => setPureBackdropView((prev) => !prev)}
           aria-pressed={pureBackdropView}
-          className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#09090b]/92 px-3.5 py-1.5 font-mono text-[11px] font-semibold text-gray-200 shadow-soft transition-all hover:border-yellow-400/60 hover:text-white"
+          className="pointer-events-auto inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#09090b]/92 px-3.5 py-1.5 font-mono text-[11px] font-semibold text-gray-200 shadow-soft transition-all hover:border-yellow-400/60 hover:text-white"
         >
           {pureBackdropView ? (
             <>
@@ -152,14 +140,14 @@ export function HeroSection() {
           ) : (
             <>
               <EyeOff className="h-3.5 w-3.5 text-yellow-400" />
-              <span>4K WebGL Earth View</span>
+              <span>Real-Space Earth View</span>
             </>
           )}
         </button>
       </div>
 
       <div
-        className={`relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 transition-all duration-500 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8 ${
+        className={`relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 transition-all duration-500 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8 ${
           pureBackdropView
             ? 'pointer-events-none scale-[0.98] opacity-0'
             : 'opacity-100'
@@ -167,7 +155,7 @@ export function HeroSection() {
       >
         {/* Left Editorial Column */}
         <div className="min-w-0 lg:col-span-7">
-          <div className="inline-flex flex-wrap items-center gap-2.5 rounded-full border border-white/10 bg-[#101114]/92 px-4 py-1.5 text-xs font-medium text-gray-200 shadow-soft">
+          <div className="inline-flex flex-wrap items-center gap-2.5 rounded-full border border-white/10 bg-[#101114]/92 px-3.5 py-1.5 text-xs font-medium text-gray-200 shadow-soft sm:px-4">
             <span className="h-2 w-2 rounded-full bg-yellow-400 shadow-accent-glow" />
             <span className="font-semibold text-white">{PROFILE.roleTitle}</span>
             <span className="text-white/20">|</span>
@@ -177,20 +165,20 @@ export function HeroSection() {
             </span>
           </div>
 
-          <p className="mt-6 font-mono text-xs font-semibold tracking-[0.2em] text-yellow-400 uppercase">
+          <p className="mt-5 font-mono text-xs font-semibold tracking-[0.2em] text-yellow-400 uppercase sm:mt-6">
             Hello, I&apos;m {PROFILE.fullName}
           </p>
 
-          <h1 className="mt-3 font-display text-4xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-6xl">
+          <h1 className="mt-2.5 font-display text-[2rem] font-extrabold leading-[1.06] tracking-tight text-white sm:mt-3 sm:text-5xl xl:text-6xl">
             Engineering{' '}
             <span className="text-gradient-brand">full-stack &amp; mobile</span>{' '}
             <span className="text-gray-400">products built for global scale.</span>
           </h1>
 
           {/* Animated Verified Specialty Strip */}
-          <div className="mt-5 flex flex-wrap items-center gap-3 text-sm sm:text-base">
+          <div className="mt-4 flex flex-wrap items-center gap-3 text-sm sm:mt-5 sm:text-base">
             <span className="font-medium text-gray-400">Focused on:</span>
-            <div className="relative grid min-h-[42px] min-w-0 max-w-full items-center overflow-hidden rounded-xl border border-white/10 bg-[#101114]/92 px-3.5 py-2 sm:min-w-[270px]">
+            <div className="relative grid min-h-[40px] min-w-0 max-w-full items-center overflow-hidden rounded-xl border border-white/10 bg-[#101114]/92 px-3.5 py-2 sm:min-h-[42px] sm:min-w-[270px]">
               <span
                 key={specialtyIdx}
                 className="animate-specialty-fade col-start-1 row-start-1 inline-flex items-center font-display text-sm font-bold leading-tight text-yellow-300 sm:text-base"
@@ -200,17 +188,17 @@ export function HeroSection() {
             </div>
           </div>
 
-          <p className="mt-6 max-w-2xl text-base leading-relaxed text-gray-300 sm:text-lg">
+          <p className="mt-5 max-w-2xl text-sm leading-relaxed text-gray-300 sm:mt-6 sm:text-lg">
             {PROFILE.shortIntro}
           </p>
 
           {/* CTA Action Row */}
-          <div className="mt-8 flex flex-wrap items-center gap-3.5">
+          <div className="mt-7 flex flex-wrap items-center gap-3 sm:mt-8 sm:gap-3.5">
             <MagneticButton>
               <button
                 type="button"
                 onClick={() => scrollToSection('projects')}
-                className="btn-primary-pill text-sm"
+                className="btn-primary-pill text-xs sm:text-sm"
               >
                 <span>View My Projects</span>
                 <span className="flex h-7 w-7 items-center justify-center rounded-full bg-gray-950 text-white">
@@ -224,7 +212,7 @@ export function HeroSection() {
                 href={PROFILE.social.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-dark-pill text-sm"
+                className="btn-dark-pill text-xs sm:text-sm"
               >
                 <MessageCircle className="h-4 w-4 text-yellow-400" />
                 <span>WhatsApp Me</span>
@@ -236,7 +224,7 @@ export function HeroSection() {
 
             <a
               href="/api/resume?download=1"
-              className="btn-outline-pill text-sm"
+              className="btn-outline-pill text-xs sm:text-sm"
             >
               <Download className="h-4 w-4 text-yellow-400" />
               <span>Download Resume</span>
@@ -244,7 +232,7 @@ export function HeroSection() {
           </div>
 
           {/* Verified Profile & Direct Contact Links */}
-          <div className="mt-9 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-white/10 pt-6 text-xs font-medium text-gray-300">
+          <div className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-white/10 pt-5 text-xs font-medium text-gray-300 sm:mt-9 sm:gap-x-4 sm:pt-6">
             <a
               href={PROFILE.social.credly}
               target="_blank"
@@ -277,87 +265,90 @@ export function HeroSection() {
 
             <a
               href={`mailto:${PROFILE.social.email}`}
-              className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-gray-200 transition-colors hover:bg-white/5 hover:text-yellow-400"
+              className="inline-flex max-w-full items-center gap-1.5 rounded-lg px-2 py-1 text-gray-200 transition-colors hover:bg-white/5 hover:text-yellow-400"
             >
-              <Mail className="h-3.5 w-3.5 text-yellow-400" />
-              <span>{PROFILE.social.email}</span>
+              <Mail className="h-3.5 w-3.5 shrink-0 text-yellow-400" />
+              <span className="truncate">{PROFILE.social.email}</span>
             </a>
           </div>
         </div>
 
-        {/* Right Holographic HUD Framing Live 4K WebGL Earth */}
+        {/* Right Open Orbital Aperture Framing Live Real-Space 3D Earth Across All Screens */}
         <div className="relative min-w-0 lg:col-span-5">
-          <div className="relative mx-auto aspect-[4/4.2] w-full max-w-[490px] overflow-hidden rounded-3xl border border-white/10 bg-[#070709]/30 p-3 shadow-cosmic-glow">
-            <div className="relative h-full w-full overflow-hidden rounded-2xl border border-white/[0.08]">
-              {/* Subtle Spinning Orbital Rings */}
-              <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-                <div className="animate-spin-slow h-72 w-72 rounded-full border border-dashed border-white/20" />
-                <div className="animate-spin-reverse-slow absolute h-56 w-56 rounded-full border border-yellow-400/20" />
-                <div className="animate-pulse-ring absolute h-40 w-40 rounded-full border border-white/10" />
+          <div
+            ref={earthFrameRef}
+            id="hero-earth-frame"
+            className="relative mx-auto aspect-[4/3.8] w-full max-w-[355px] sm:aspect-[4/3.4] sm:max-w-[520px] lg:aspect-[4/4.3] lg:max-w-[500px]"
+          >
+            {/* Subtle Corner Telemetry Brackets (leaves the center completely open for the real 3D Earth!) */}
+            <div className="pointer-events-none absolute inset-0 rounded-3xl border border-white/[0.06]">
+              <span className="absolute left-0 top-0 h-5 w-5 rounded-tl-3xl border-l-2 border-t-2 border-yellow-400/45" />
+              <span className="absolute right-0 top-0 h-5 w-5 rounded-tr-3xl border-r-2 border-t-2 border-yellow-400/45" />
+              <span className="absolute bottom-0 left-0 h-5 w-5 rounded-bl-3xl border-b-2 border-l-2 border-yellow-400/45" />
+              <span className="absolute bottom-0 right-0 h-5 w-5 rounded-br-3xl border-b-2 border-r-2 border-yellow-400/45" />
+            </div>
+
+            {/* Top Floating HUD Telemetry */}
+            <div className="glass-panel-dark absolute left-3 right-3 top-3 z-20 flex items-center justify-between gap-2 rounded-2xl px-3 py-2 shadow-soft sm:left-3.5 sm:right-3.5 sm:top-3.5 sm:px-3.5 sm:py-2.5">
+              <div className="flex min-w-0 items-center gap-2.5">
+                <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-yellow-400 text-gray-950 sm:h-8 sm:w-8">
+                  <Globe2 className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+                </div>
+                <div className="min-w-0">
+                  <p className="truncate font-mono text-[10px] font-semibold text-white sm:text-[11px]">
+                    nextcollab.deploy(&apos;global&apos;)
+                  </p>
+                  <p className="truncate text-[9px] text-gray-400 sm:text-[11px]">
+                    Real-Space Earth · Network Active
+                  </p>
+                </div>
+              </div>
+              <span className="shrink-0 whitespace-nowrap rounded-full border border-yellow-400/30 bg-yellow-400/10 px-2 py-0.5 font-mono text-[9px] font-bold text-yellow-300 sm:px-2.5 sm:py-1 sm:text-[10px]">
+                ORBIT LIVE
+              </span>
+            </div>
+
+            {/* Floating Stack Pills Along Outer Corners */}
+            {ORBIT_LANGUAGES.map((lang) => (
+              <div
+                key={lang.name}
+                className={`${lang.pos} ${lang.anim} glass-panel-dark absolute z-20 hidden items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-semibold text-white shadow-soft md:inline-flex`}
+              >
+                <Code2 className="h-3 w-3 text-yellow-400" />
+                <span className="font-mono">{lang.name}</span>
+              </div>
+            ))}
+
+            {/* Bottom HUD Row */}
+            <div className="absolute bottom-3 left-3 right-3 z-20 flex flex-wrap items-end justify-between gap-2 sm:left-3.5 sm:right-3.5">
+              <div className="glass-panel-dark max-w-[188px] rounded-2xl p-2 text-white shadow-elevated sm:max-w-[230px] sm:p-2.5">
+                <div className="mb-1 flex items-center gap-1.5">
+                  <Terminal className="h-3 w-3 text-yellow-400" />
+                  <span className="font-mono text-[9px] text-gray-400 sm:text-[10px]">
+                    languages.config.ts
+                  </span>
+                </div>
+                <pre className="font-mono text-[8.5px] leading-relaxed text-gray-200 sm:text-[10px]">
+                  <code>
+                    <span className="text-yellow-400">export</span> stack = [<br />
+                    {'  '}&apos;Python&apos;, &apos;JS/TS&apos;, &apos;SQL&apos;,<br />
+                    {'  '}&apos;React&apos;, &apos;Flutter&apos;, &apos;K8s&apos;<br />
+                    ];
+                  </code>
+                </pre>
               </div>
 
-              {/* Top Floating HUD Telemetry */}
-              <div className="glass-panel-dark absolute left-3 right-3 top-3 z-20 flex items-center justify-between gap-2 rounded-2xl px-3 py-2.5 shadow-soft sm:left-3.5 sm:right-3.5 sm:top-3.5 sm:px-4">
-                <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
-                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-yellow-400 text-gray-950">
-                    <Globe2 className="h-4 w-4" />
-                  </div>
-                  <div className="min-w-0">
-                    <p className="truncate font-mono text-[10px] font-semibold text-white sm:text-[11px]">
-                      nextcollab.deploy(&apos;global&apos;)
-                    </p>
-                    <p className="truncate text-[10px] text-gray-400 sm:text-[11px]">
-                      Real-Time WebGL · Mesh Active
-                    </p>
-                  </div>
+              <div className="glass-panel-dark flex items-center gap-2 rounded-2xl px-2.5 py-1.5 shadow-soft sm:gap-2.5 sm:px-3.5 sm:py-2">
+                <div className="flex h-7 w-7 items-center justify-center rounded-xl bg-yellow-400 text-gray-950 sm:h-8 sm:w-8">
+                  <Layers className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                 </div>
-                <span className="shrink-0 whitespace-nowrap rounded-full border border-yellow-400/30 bg-yellow-400/10 px-2.5 py-1 font-mono text-[10px] font-bold text-yellow-300">
-                  4K LIVE
-                </span>
-              </div>
-
-              {/* Floating Language Orbit Pills */}
-              {ORBIT_LANGUAGES.map((lang) => (
-                <div
-                  key={lang.name}
-                  className={`${lang.pos} ${lang.anim} glass-panel-dark absolute z-20 hidden items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-semibold text-white shadow-soft sm:inline-flex`}
-                >
-                  <Code2 className="h-3 w-3 text-yellow-400" />
-                  <span className="font-mono">{lang.name}</span>
-                </div>
-              ))}
-
-              {/* Bottom HUD Row */}
-              <div className="absolute bottom-3 left-3 right-3 z-20 flex flex-wrap items-end justify-between gap-2.5">
-                <div className="glass-panel-dark max-w-[205px] rounded-2xl p-2.5 text-white shadow-elevated sm:max-w-[235px] sm:p-3">
-                  <div className="mb-1 flex items-center gap-1.5">
-                    <Terminal className="h-3 w-3 text-yellow-400" />
-                    <span className="font-mono text-[9px] text-gray-400 sm:text-[10px]">
-                      languages.config.ts
-                    </span>
-                  </div>
-                  <pre className="font-mono text-[9px] leading-relaxed text-gray-200 sm:text-[10px]">
-                    <code>
-                      <span className="text-yellow-400">export</span> stack = [<br />
-                      {'  '}&apos;Python&apos;, &apos;JS/TS&apos;, &apos;SQL&apos;,<br />
-                      {'  '}&apos;React&apos;, &apos;Flutter&apos;, &apos;K8s&apos;<br />
-                      ];
-                    </code>
-                  </pre>
-                </div>
-
-                <div className="glass-panel-dark flex items-center gap-2 rounded-2xl px-3 py-2 shadow-soft sm:gap-2.5 sm:px-3.5 sm:py-2.5">
-                  <div className="flex h-7 w-7 items-center justify-center rounded-xl bg-yellow-400 text-gray-950 sm:h-8 sm:w-8">
-                    <Layers className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
-                  </div>
-                  <div>
-                    <p className="font-display text-[11px] font-bold text-white sm:text-xs">
-                      34 Badges
-                    </p>
-                    <p className="text-[9px] text-gray-400 sm:text-[10px]">
-                      Credly Verified
-                    </p>
-                  </div>
+                <div>
+                  <p className="font-display text-[10px] font-bold text-white sm:text-xs">
+                    34 Badges
+                  </p>
+                  <p className="text-[9px] text-gray-400 sm:text-[10px]">
+                    Credly Verified
+                  </p>
                 </div>
               </div>
             </div>

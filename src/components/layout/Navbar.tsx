@@ -135,7 +135,7 @@ export function Navbar() {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="overflow-hidden border-t border-white/10 bg-[#08090c]/98 text-white shadow-elevated backdrop-blur-md transition-all duration-200 xl:hidden">
+        <div className="max-h-[calc(100vh-4.25rem)] overflow-y-auto border-t border-white/10 bg-[#07080b] text-white shadow-elevated transition-all duration-200 xl:hidden">
           <nav
             aria-label="Mobile Navigation"
             className="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-4 sm:px-6"

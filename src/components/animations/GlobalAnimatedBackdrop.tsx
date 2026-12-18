@@ -230,10 +230,10 @@ export function GlobalAnimatedBackdrop() {
 
   return (
     <div
-      className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#010205] select-none"
+      className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#020817] select-none"
       style={{
         backgroundImage:
-          'radial-gradient(circle at 22% 24%, rgba(250, 204, 21, 0.048), transparent 44%), radial-gradient(circle at 76% 48%, rgba(56, 189, 248, 0.038), transparent 48%), radial-gradient(circle at 48% 55%, rgba(14, 18, 28, 0.14), transparent 52%), radial-gradient(circle at 82% 84%, rgba(250, 204, 21, 0.045), transparent 42%)',
+          'radial-gradient(circle at 22% 24%, rgba(255, 215, 0, 0.05), transparent 44%), radial-gradient(circle at 76% 48%, rgba(2, 16, 48, 0.24), transparent 52%), radial-gradient(circle at 48% 55%, rgba(8, 16, 38, 0.22), transparent 54%), radial-gradient(circle at 82% 84%, rgba(255, 179, 0, 0.045), transparent 42%)',
       }}
       aria-hidden="true"
     >

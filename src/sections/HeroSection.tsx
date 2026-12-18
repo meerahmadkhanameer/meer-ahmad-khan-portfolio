@@ -2,16 +2,19 @@ import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import {
   ArrowUpRight,
   Award,
+  Code2,
   Download,
   ExternalLink,
   Eye,
   EyeOff,
   Globe2,
+  Layers,
   Mail,
   MapPin,
   MessageCircle,
   Phone,
   ShieldCheck,
+  Terminal,
 } from 'lucide-react';
 import { PROFILE } from '@/data/profile';
 import { scrollToSection } from '@/hooks/useLenisScroll';
@@ -23,14 +26,11 @@ const EarthNetworkWebGLBackground = lazy(() =>
   }))
 );
 
-const GLOBAL_CLIENT_COUNTRIES = [
-  { name: 'Canada', desktopClass: 'left-3 top-[14%]', anim: 'animate-float-y', accent: 'bg-sky-400' },
-  { name: 'USA', desktopClass: 'left-2 top-[34%]', anim: 'animate-float-y-delayed', accent: 'bg-yellow-400' },
-  { name: 'United Kingdom', desktopClass: 'right-2 top-[34%]', anim: 'animate-float-diagonal', accent: 'bg-yellow-400' },
-  { name: 'Netherlands', desktopClass: 'right-2 top-[56%]', anim: 'animate-float-y', accent: 'bg-sky-400' },
-  { name: 'Germany', desktopClass: 'left-3 bottom-[20%]', anim: 'animate-float-diagonal', accent: 'bg-yellow-400' },
-  { name: 'France', desktopClass: 'left-8 bottom-[7%]', anim: 'animate-float-y', accent: 'bg-sky-400' },
-  { name: 'European Hubs', desktopClass: 'right-4 bottom-[8%]', anim: 'animate-float-y-delayed', accent: 'bg-yellow-400' },
+const ORBIT_LANGUAGES = [
+  { name: 'Python', pos: 'left-3 top-[22%]', anim: 'animate-float-y' },
+  { name: 'TypeScript', pos: 'right-3 top-[20%]', anim: 'animate-float-y-delayed' },
+  { name: 'React & Native', pos: 'left-3 top-[48%]', anim: 'animate-float-diagonal' },
+  { name: 'Node · Django', pos: 'right-3 top-[45%]', anim: 'animate-float-y' },
 ];
 
 export function HeroSection() {
@@ -128,7 +128,15 @@ export function HeroSection() {
       <div className="relative z-30 mx-auto flex max-w-7xl justify-end px-4 pt-4 sm:px-6 lg:pointer-events-none lg:absolute lg:bottom-5 lg:left-0 lg:right-0 lg:px-8 lg:pt-0">
         <button
           type="button"
-          onClick={() => setPureBackdropView((prev) => !prev)}
+          onClick={() => {
+            setPureBackdropView((prev) => {
+              const next = !prev;
+              if (next) {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }
+              return next;
+            });
+          }}
           aria-pressed={pureBackdropView}
           className="pointer-events-auto inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#09090b]/92 px-3.5 py-1.5 font-mono text-[11px] font-semibold text-gray-200 shadow-soft transition-all hover:border-yellow-400/60 hover:text-white"
         >
@@ -273,55 +281,84 @@ export function HeroSection() {
           </div>
         </div>
 
-        {/* Right Open Orbital Aperture Framing Large 3D Technological Earth */}
+        {/* Right Dark-Glass Secure Box Framing Large 3D Technological Earth & Golden Antigravity Network */}
         <div className="relative min-w-0 lg:col-span-6">
           <div
             ref={earthFrameRef}
             id="hero-earth-frame"
             className="relative mx-auto aspect-[4/3.8] w-full max-w-[366px] sm:aspect-[4/3.5] sm:max-w-[540px] lg:aspect-square lg:max-w-[588px]"
           >
-            {/* Compact Nextcollab Square-Style Glassmorphic HUD Card */}
-            <div className="glass-panel-dark pointer-events-auto absolute left-1/2 top-2 z-20 inline-flex w-max max-w-[calc(100%-1rem)] -translate-x-1/2 items-center justify-between gap-2 rounded-2xl border border-white/12 px-2.5 py-1.5 shadow-elevated sm:left-auto sm:right-3 sm:top-3 sm:translate-x-0 sm:gap-2.5 sm:px-3 sm:py-2">
-              <div className="flex min-w-0 items-center gap-2">
-                <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-yellow-400 text-gray-950 sm:h-7 sm:w-7">
-                  <Globe2 className="h-3.5 w-3.5" />
+            {/* Main Secure Box Border + Glowing Curved Golden Corner Accents */}
+            <div className="pointer-events-none absolute inset-0 z-10 rounded-3xl border border-[#FFD700]/25 bg-[#050811]/25 shadow-[0_0_46px_-14px_rgba(255,215,0,0.22),inset_0_1px_0_rgba(255,230,128,0.12)] transition-shadow duration-500">
+              <span className="absolute -left-px -top-px h-6 w-6 rounded-tl-3xl border-l-2 border-t-2 border-[#FFD700] drop-shadow-[0_0_6px_rgba(255,215,0,0.55)]" />
+              <span className="absolute -right-px -top-px h-6 w-6 rounded-tr-3xl border-r-2 border-t-2 border-[#FFD700] drop-shadow-[0_0_6px_rgba(255,215,0,0.55)]" />
+              <span className="absolute -bottom-px -left-px h-6 w-6 rounded-bl-3xl border-b-2 border-l-2 border-[#FFD700] drop-shadow-[0_0_6px_rgba(255,215,0,0.55)]" />
+              <span className="absolute -bottom-px -right-px h-6 w-6 rounded-br-3xl border-b-2 border-r-2 border-[#FFD700] drop-shadow-[0_0_6px_rgba(255,215,0,0.55)]" />
+            </div>
+
+            {/* Secure Box Top Header Bar */}
+            <div className="glass-panel-dark pointer-events-auto absolute left-2.5 right-2.5 top-2.5 z-20 flex items-center justify-between gap-2 rounded-2xl border border-[#FFD700]/28 bg-[#070a14]/92 px-2.5 py-1.5 shadow-[0_10px_28px_-12px_rgba(255,193,7,0.24)] sm:left-3.5 sm:right-3.5 sm:top-3.5 sm:px-3.5 sm:py-2.5">
+              <div className="flex min-w-0 items-center gap-2 sm:gap-2.5">
+                <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-xl bg-[#FFD700] text-gray-950 shadow-[0_0_16px_rgba(255,215,0,0.38)] sm:h-8 sm:w-8">
+                  <Globe2 className="h-3 w-3 sm:h-4 sm:w-4" />
                 </div>
                 <div className="min-w-0">
-                  <p className="whitespace-nowrap font-mono text-[9.5px] font-semibold text-white sm:text-[11px]">
+                  <p className="truncate font-mono text-[9.5px] font-semibold text-white sm:text-[11px]">
                     nextcollab.deploy(&apos;global&apos;)
                   </p>
-                  <p className="whitespace-nowrap text-[8.5px] text-gray-400 sm:text-[10px]">
-                    Global Client Reach · Active
+                  <p className="truncate text-[8.5px] text-gray-300 sm:text-[11px]">
+                    Real-Space Earth · Network Active
                   </p>
                 </div>
               </div>
-              <span className="shrink-0 whitespace-nowrap rounded-full border border-yellow-400/30 bg-yellow-400/10 px-1.5 py-0.5 font-mono text-[8px] font-bold text-yellow-300 sm:px-2 sm:text-[8.5px]">
+              <span className="shrink-0 whitespace-nowrap rounded-full border border-[#FFD700]/45 bg-[#FFD700]/12 px-1.5 py-0.5 font-mono text-[8px] font-bold text-[#FFE680] shadow-[0_0_12px_rgba(255,193,7,0.18)] sm:px-2.5 sm:py-1 sm:text-[10px]">
                 ORBIT LIVE
               </span>
             </div>
 
-            {/* Subtle Floating Global Client Country Indicators Around the Globe (Desktop & Tablet) */}
-            {GLOBAL_CLIENT_COUNTRIES.map((country) => (
+            {/* Restored Floating Stack Pills Along Outer Corners (Golden-Yellow Accent Theme) */}
+            {ORBIT_LANGUAGES.map((lang) => (
               <div
-                key={country.name}
-                className={`${country.desktopClass} ${country.anim} glass-panel-dark absolute z-20 hidden items-center gap-1.5 rounded-full border border-white/10 px-2.5 py-1 text-[10px] font-medium tracking-wide text-gray-100 shadow-soft sm:inline-flex`}
+                key={lang.name}
+                className={`${lang.pos} ${lang.anim} glass-panel-dark pointer-events-auto absolute z-20 hidden items-center gap-1.5 rounded-full border border-[#FFD700]/25 bg-[#070a14]/90 px-2.5 py-1 text-[10px] font-semibold text-white shadow-[0_8px_24px_-8px_rgba(255,193,7,0.22)] transition-colors hover:border-[#FFD700]/60 md:inline-flex`}
               >
-                <span className={`h-1.5 w-1.5 rounded-full ${country.accent} shadow-[0_0_8px_currentColor]`} />
-                <span>{country.name}</span>
+                <Code2 className="h-3 w-3 text-[#FFD700]" />
+                <span className="font-mono">{lang.name}</span>
               </div>
             ))}
 
-            {/* Clean Compact Global Country Strip (Mobile Only, Non-Overlapping Bottom Band) */}
-            <div className="pointer-events-none absolute bottom-1.5 left-1.5 right-1.5 z-20 flex flex-wrap justify-center gap-1.5 sm:hidden">
-              {GLOBAL_CLIENT_COUNTRIES.map((country) => (
-                <span
-                  key={country.name}
-                  className="glass-panel-dark inline-flex items-center gap-1 rounded-full border border-white/10 px-2 py-0.5 text-[9px] font-medium text-gray-100"
-                >
-                  <span className={`h-1.5 w-1.5 rounded-full ${country.accent}`} />
-                  <span>{country.name}</span>
-                </span>
-              ))}
+            {/* Restored Bottom HUD Row: Code Config Box + Verified Badges Panel */}
+            <div className="pointer-events-none absolute bottom-3 left-3 right-3 z-20 flex flex-wrap items-end justify-between gap-2 sm:left-3.5 sm:right-3.5 sm:bottom-3.5">
+              <div className="glass-panel-dark pointer-events-auto max-w-[188px] rounded-2xl border border-[#FFD700]/25 bg-[#070a14]/92 p-2 text-white shadow-[0_14px_34px_-12px_rgba(0,0,0,0.9),0_0_18px_-6px_rgba(255,193,7,0.18)] transition-colors hover:border-[#FFD700]/50 sm:max-w-[232px] sm:p-2.5">
+                <div className="mb-1 flex items-center gap-1.5">
+                  <Terminal className="h-3 w-3 text-[#FFD700]" />
+                  <span className="font-mono text-[9px] text-gray-300 sm:text-[10px]">
+                    languages.config.ts
+                  </span>
+                </div>
+                <pre className="font-mono text-[8.5px] leading-relaxed text-gray-100 sm:text-[10px]">
+                  <code>
+                    <span className="text-[#FFD700]">export</span> stack = [<br />
+                    {'  '}&apos;Python&apos;, &apos;JS/TS&apos;, &apos;SQL&apos;,<br />
+                    {'  '}&apos;React&apos;, &apos;Flutter&apos;, &apos;K8s&apos;<br />
+                    ];
+                  </code>
+                </pre>
+              </div>
+
+              <div className="glass-panel-dark pointer-events-auto flex items-center gap-2 rounded-2xl border border-[#FFD700]/28 bg-[#070a14]/92 px-2.5 py-1.5 shadow-[0_12px_28px_-10px_rgba(255,193,7,0.22)] transition-colors hover:border-[#FFD700]/55 sm:gap-2.5 sm:px-3.5 sm:py-2">
+                <div className="flex h-7 w-7 items-center justify-center rounded-xl bg-[#FFD700] text-gray-950 shadow-[0_0_14px_rgba(255,215,0,0.34)] sm:h-8 sm:w-8">
+                  <Layers className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+                </div>
+                <div>
+                  <p className="font-display text-[10px] font-bold text-white sm:text-xs">
+                    34 Badges
+                  </p>
+                  <p className="text-[9px] text-gray-300 sm:text-[10px]">
+                    Credly Verified
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
         </div>

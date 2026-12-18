@@ -84,24 +84,23 @@ export function LogoProfilePopover({
         onClick={handleToggle}
         aria-expanded={open}
         aria-haspopup="dialog"
-        aria-controls={dialogId}
-        aria-label={`${PROFILE.fullName} profile preview`}
+        aria-controls={open ? dialogId : undefined}
         className="group flex min-w-0 items-center gap-2.5 text-left focus-visible:rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-400/70 sm:gap-3"
       >
         <div
+          aria-hidden="true"
           className={`relative shrink-0 rounded-xl border border-white/12 bg-[#0e1015] shadow-soft transition-transform duration-300 group-hover:scale-105 group-hover:border-yellow-400/45 ${
             isHeader ? 'h-9 w-9 sm:h-10 sm:w-10' : 'h-11 w-11'
           }`}
         >
           <img
             src={PROFILE.portraitUrl}
-            alt={PROFILE.fullName}
+            alt=""
             width={44}
             height={44}
             className="h-full w-full rounded-[11px] object-cover object-top"
           />
           <span
-            aria-hidden="true"
             className={`absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full bg-yellow-400 ${
               isHeader ? 'ring-2 ring-[#070709]' : ''
             }`}
@@ -126,12 +125,13 @@ export function LogoProfilePopover({
               <p className="font-display text-base font-bold text-white transition-colors group-hover:text-yellow-100">
                 {PROFILE.fullName}
               </p>
-              <p className="font-mono text-xs text-gray-400">
+              <p aria-hidden="true" className="font-mono text-xs text-gray-400">
                 {PROFILE.roleTitle} · @{PROFILE.handle}
               </p>
             </>
           )}
         </div>
+        <span className="sr-only">profile preview</span>
       </button>
 
       {/* Interactive Compact Personal Profile Popover */}

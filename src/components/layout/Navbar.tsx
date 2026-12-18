@@ -75,7 +75,7 @@ export function Navbar() {
         </a>
 
         {/* Desktop Nav */}
-        <nav aria-label="Primary Navigation" className="hidden items-center gap-6 xl:flex">
+        <nav aria-label="Primary Navigation" className="hidden items-center gap-1.5 rounded-full border border-white/[0.07] bg-white/[0.025] p-1 xl:flex">
           {NAV_ITEMS.map((item) => {
             const isActive = activeId === item.id;
             return (
@@ -87,10 +87,10 @@ export function Navbar() {
                   e.preventDefault();
                   handleNavClick(item.id);
                 }}
-                className={`nav-link-underline text-sm font-medium transition-colors ${
+                className={`nav-link-underline rounded-full px-3 py-1.5 text-xs font-medium transition-all ${
                   isActive
-                    ? 'font-semibold text-white'
-                    : 'text-gray-400 hover:text-white'
+                    ? 'bg-white/[0.09] font-semibold text-white shadow-soft'
+                    : 'text-gray-400 hover:bg-white/[0.04] hover:text-white'
                 }`}
               >
                 {item.label}

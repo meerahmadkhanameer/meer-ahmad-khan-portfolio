@@ -48,23 +48,23 @@
 
 /* Nexvora-Inspired Matte Black & Charcoal Studio Glass (zero compositor blur overhead) */
 .glass-panel {
-  background: linear-gradient(165deg, hsla(240, 6%, 9%, 0.93), hsla(240, 8%, 4.5%, 0.96));
-  border: 1px solid hsla(0, 0%, 100%, 0.08);
-  box-shadow: inset 0 1px 0 hsla(0, 0%, 100%, 0.05), 0 22px 50px -20px rgba(0, 0, 0, 0.9);
+  background: linear-gradient(165deg, hsla(240, 7%, 7.8%, 0.92), hsla(240, 10%, 3.6%, 0.96));
+  border: 1px solid hsla(0, 0%, 100%, 0.085);
+  box-shadow: inset 0 1px 0 hsla(0, 0%, 100%, 0.055), 0 24px 54px -20px rgba(0, 0, 0, 0.94);
 }
 
 .glass-panel-dark {
-  background: linear-gradient(165deg, hsla(240, 6%, 8%, 0.94), hsla(240, 9%, 4%, 0.97));
-  border: 1px solid hsla(0, 0%, 100%, 0.09);
-  box-shadow: inset 0 1px 0 hsla(0, 0%, 100%, 0.06), 0 24px 56px -18px rgba(0, 0, 0, 0.92);
+  background: linear-gradient(165deg, hsla(240, 7%, 6.8%, 0.93), hsla(240, 10%, 3.2%, 0.97));
+  border: 1px solid hsla(0, 0%, 100%, 0.095);
+  box-shadow: inset 0 1px 0 hsla(0, 0%, 100%, 0.06), 0 26px 58px -18px rgba(0, 0, 0, 0.95);
 }
 
 /* Studio Matte Charcoal Card with Restrained Yellow Hover Sheen */
 .card-premium {
   position: relative;
-  background: linear-gradient(168deg, hsla(240, 6%, 8.8%, 0.94), hsla(240, 8%, 4.8%, 0.97));
-  border: 1px solid hsla(0, 0%, 100%, 0.075);
-  box-shadow: inset 0 1px 0 hsla(0, 0%, 100%, 0.045), 0 22px 48px -22px rgba(0, 0, 0, 0.92);
+  background: linear-gradient(168deg, hsla(240, 7%, 7.6%, 0.92), hsla(240, 10%, 3.8%, 0.96));
+  border: 1px solid hsla(0, 0%, 100%, 0.08);
+  box-shadow: inset 0 1px 0 hsla(0, 0%, 100%, 0.05), 0 24px 52px -22px rgba(0, 0, 0, 0.95);
   transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 0.36s cubic-bezier(0.22, 1, 0.36, 1),
     border-color 0.36s ease;

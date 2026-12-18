@@ -35,7 +35,7 @@ export function Footer() {
   return (
     <footer className="section-energy-seam relative overflow-hidden bg-transparent pb-10 pt-14 text-gray-300">
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="relative overflow-hidden rounded-3xl border border-white/[0.08] bg-[#090a0d]/95 p-7 shadow-elevated sm:p-10 lg:p-12">
+        <div className="relative overflow-hidden rounded-3xl border border-white/[0.085] bg-[#07080b]/94 p-7 shadow-elevated sm:p-10 lg:p-12">
           {/* Subtle Ambient Corner Light */}
           <div
             className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full opacity-25"
@@ -199,6 +199,17 @@ export function Footer() {
               <span>Back to Top</span>
               <ArrowUp className="h-3.5 w-3.5 text-yellow-400" />
             </button>
+          </div>
+
+          {/* Architectural Low-Contrast Footer Signature */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none mt-8 overflow-hidden border-t border-white/[0.04] pt-6 text-center select-none"
+          >
+            <p className="font-display text-[clamp(1.65rem,5.4vw,4.25rem)] font-black tracking-[-0.04em] text-white/[0.045] uppercase leading-none">
+              {PROFILE.fullName}
+              <span className="text-yellow-400/40">.</span>
+            </p>
           </div>
         </div>
       </div>

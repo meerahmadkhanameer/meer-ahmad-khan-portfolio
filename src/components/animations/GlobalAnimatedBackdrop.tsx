@@ -2,10 +2,10 @@ import { useEffect, useRef } from 'react';
 import { GlobalParticleCosmosCanvas } from '@/components/animations/GlobalParticleCosmosCanvas';
 
 /**
- * Full-page Outer-Space Animated Studio Backdrop:
- * Combines our WebGL Deep-Space Starfield, Nebula & Distant Galaxies with
- * lightweight Canvas Shooting Stars and Parallax Cosmic Micro-Particles continuous
- * across the entire page without heavy CSS blur compositing layers.
+ * Full-page Deep Outer-Space Studio Backdrop:
+ * - Rich obsidian darkness (#010205) amplifying starfield, galaxy, and 3D Earth contrast
+ * - Natural normal-speed shooting stars with tapered ionization trails & head flares
+ * - Scroll-parallax micro-particles continuous above and below every section.
  */
 export function GlobalAnimatedBackdrop() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -36,29 +36,31 @@ export function GlobalAnimatedBackdrop() {
     };
     syncCanvasSize();
 
-    const particleCount = width < 768 ? 42 : 90;
+    const particleCount = width < 768 ? 40 : 84;
     const particles = Array.from({ length: particleCount }, (_, idx) => ({
       x: Math.random() * width,
       y: Math.random() * height,
-      vx: (Math.random() - 0.5) * 0.22,
-      vy: -0.07 - Math.random() * 0.22,
-      r: 0.5 + (idx % 4) * 0.35,
-      depth: 0.35 + (idx % 5) * 0.25,
+      vx: (Math.random() - 0.5) * 0.18,
+      vy: -0.05 - Math.random() * 0.18,
+      r: 0.45 + (idx % 4) * 0.32,
+      depth: 0.35 + (idx % 5) * 0.24,
       phase: Math.random() * Math.PI * 2,
       warmYellow: idx % 5 === 0,
     }));
 
-    const meteorCount = width < 768 ? 4 : 8;
+    // Realistic normal-speed shooting stars (~1.9s-2.5s smooth arc with tapered ionized plasma plume)
+    const meteorCount = width < 768 ? 3 : 6;
     const meteors = Array.from({ length: meteorCount }, (_, idx) => {
-      const speedScale = 0.85 + (idx % 4) * 0.25;
+      const speedScale = 0.86 + (idx % 4) * 0.16;
       return {
-        x: Math.random() * width * 0.85,
-        y: Math.random() * height * 0.75,
-        len: 100 + (idx % 4) * 48,
-        vx: (8.5 + (idx % 3) * 2.4) * speedScale,
-        vy: (2.4 + (idx % 3) * 0.9) * speedScale,
+        x: width * (0.1 + ((idx * 0.23) % 0.65)),
+        y: height * (0.08 + ((idx * 0.19) % 0.68)),
+        len: 120 + (idx % 4) * 44,
+        vx: (4.2 + (idx % 3) * 0.85) * speedScale,
+        vy: (1.15 + (idx % 3) * 0.36) * speedScale,
         progress: 0,
-        cooldown: idx * 70 + 20,
+        rate: 0.0078 + (idx % 3) * 0.0014,
+        cooldown: idx === 0 ? 18 : idx * 95 + 35,
         warmYellow: idx % 3 === 0,
       };
     });
@@ -117,8 +119,8 @@ export function GlobalAnimatedBackdrop() {
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
         ctx.fillStyle = p.warmYellow
-          ? `rgba(250, 204, 21, ${0.42 * twinkle})`
-          : `rgba(244, 244, 245, ${0.34 * twinkle})`;
+          ? `rgba(250, 204, 21, ${0.44 * twinkle})`
+          : `rgba(226, 232, 240, ${0.32 * twinkle})`;
         ctx.fill();
       }
 
@@ -131,42 +133,71 @@ export function GlobalAnimatedBackdrop() {
           }
 
           st.x += st.vx;
-          st.y += st.vy - scrollVelocity * 0.16;
-          st.progress += 0.02;
+          st.y += st.vy - scrollVelocity * 0.14;
+          st.progress += st.rate;
 
-          if (st.progress >= 1 || st.x > width + st.len || st.y > height + 120) {
-            st.x = Math.random() * width * 0.72;
+          if (st.progress >= 1 || st.x > width + st.len || st.y > height + 140) {
+            st.x = Math.random() * width * 0.68;
             st.y = Math.random() * height * 0.72;
             st.progress = 0;
-            st.cooldown = 110 + Math.floor(Math.random() * 210);
+            st.cooldown = 140 + Math.floor(Math.random() * 240);
             continue;
           }
 
-          const fade = Math.sin(st.progress * Math.PI);
+          // Natural parabolic ablation flare peaking softly near mid-arc
+          const fade = Math.pow(Math.sin(st.progress * Math.PI), 0.78);
           const mag = Math.hypot(st.vx, st.vy);
-          const tx = st.x - (st.vx / mag) * st.len;
-          const ty = st.y - (st.vy / mag) * st.len;
+          const tailLen = st.len * (0.55 + 0.45 * fade);
+          const tx = st.x - (st.vx / mag) * tailLen;
+          const ty = st.y - (st.vy / mag) * tailLen;
 
-          const grad = ctx.createLinearGradient(tx, ty, st.x, st.y);
-          grad.addColorStop(0, 'rgba(255, 255, 255, 0)');
-          grad.addColorStop(
-            0.72,
+          // 1. Soft atmospheric plasma sheath around trail
+          const auraGrad = ctx.createLinearGradient(tx, ty, st.x, st.y);
+          auraGrad.addColorStop(0, 'rgba(255, 255, 255, 0)');
+          auraGrad.addColorStop(
+            0.7,
             st.warmYellow
-              ? `rgba(250, 204, 21, ${0.28 * fade})`
-              : `rgba(228, 228, 231, ${0.24 * fade})`
+              ? `rgba(250, 204, 21, ${0.14 * fade})`
+              : `rgba(56, 189, 248, ${0.16 * fade})`
           );
-          grad.addColorStop(1, `rgba(255, 255, 255, ${0.9 * fade})`);
-
+          auraGrad.addColorStop(1, `rgba(255, 255, 255, ${0.38 * fade})`);
           ctx.beginPath();
           ctx.moveTo(tx, ty);
           ctx.lineTo(st.x, st.y);
-          ctx.strokeStyle = grad;
-          ctx.lineWidth = 1.15;
+          ctx.strokeStyle = auraGrad;
+          ctx.lineWidth = 3.1;
           ctx.stroke();
 
+          // 2. Crisp core streak
+          const coreGrad = ctx.createLinearGradient(tx, ty, st.x, st.y);
+          coreGrad.addColorStop(0, 'rgba(255, 255, 255, 0)');
+          coreGrad.addColorStop(
+            0.68,
+            st.warmYellow
+              ? `rgba(254, 240, 138, ${0.42 * fade})`
+              : `rgba(186, 230, 253, ${0.42 * fade})`
+          );
+          coreGrad.addColorStop(1, `rgba(255, 255, 255, ${0.95 * fade})`);
           ctx.beginPath();
-          ctx.arc(st.x, st.y, 1.3, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(255, 255, 255, ${0.92 * fade})`;
+          ctx.moveTo(tx, ty);
+          ctx.lineTo(st.x, st.y);
+          ctx.strokeStyle = coreGrad;
+          ctx.lineWidth = 1.05;
+          ctx.stroke();
+
+          // 3. Pinpoint incandescent flare head
+          const headGlow = ctx.createRadialGradient(st.x, st.y, 0, st.x, st.y, 5.2);
+          headGlow.addColorStop(0, `rgba(255, 255, 255, ${0.98 * fade})`);
+          headGlow.addColorStop(
+            0.35,
+            st.warmYellow
+              ? `rgba(250, 204, 21, ${0.45 * fade})`
+              : `rgba(125, 211, 252, ${0.45 * fade})`
+          );
+          headGlow.addColorStop(1, 'rgba(255, 255, 255, 0)');
+          ctx.fillStyle = headGlow;
+          ctx.beginPath();
+          ctx.arc(st.x, st.y, 5.2, 0, Math.PI * 2);
           ctx.fill();
         }
       }
@@ -199,33 +230,33 @@ export function GlobalAnimatedBackdrop() {
 
   return (
     <div
-      className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#030407] select-none"
+      className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#010205] select-none"
       style={{
         backgroundImage:
-          'radial-gradient(circle at 22% 24%, rgba(250, 204, 21, 0.085), transparent 44%), radial-gradient(circle at 76% 48%, rgba(56, 189, 248, 0.06), transparent 50%), radial-gradient(circle at 48% 55%, rgba(22, 28, 42, 0.28), transparent 52%), radial-gradient(circle at 82% 84%, rgba(250, 204, 21, 0.075), transparent 42%)',
+          'radial-gradient(circle at 22% 24%, rgba(250, 204, 21, 0.048), transparent 44%), radial-gradient(circle at 76% 48%, rgba(56, 189, 248, 0.038), transparent 48%), radial-gradient(circle at 48% 55%, rgba(14, 18, 28, 0.14), transparent 52%), radial-gradient(circle at 82% 84%, rgba(250, 204, 21, 0.045), transparent 42%)',
       }}
       aria-hidden="true"
     >
-      {/* WebGL Deep Outer-Space Starfield, Nebula & Distant Galaxies */}
+      {/* Multi-Depth Outer-Space Starfield, Nebula Clouds & Distant Galaxies */}
       <GlobalParticleCosmosCanvas />
 
-      {/* Feathered Atmospheric Depth Lighting (zero CSS blur filters) */}
+      {/* Feathered Atmospheric Depth Lighting (restrained so space stays genuinely dark) */}
       <div
-        className="pointer-events-none absolute -left-36 top-1/4 h-[520px] w-[520px] rounded-full opacity-40"
+        className="pointer-events-none absolute -left-36 top-1/4 h-[520px] w-[520px] rounded-full opacity-28"
         style={{
           background:
-            'radial-gradient(circle, hsla(48, 96%, 53%, 0.08) 0%, hsla(240, 6%, 20%, 0.05) 38%, transparent 70%)',
+            'radial-gradient(circle, hsla(48, 96%, 53%, 0.065) 0%, hsla(240, 6%, 14%, 0.04) 38%, transparent 70%)',
         }}
       />
       <div
-        className="pointer-events-none absolute -right-36 top-2/3 h-[560px] w-[560px] rounded-full opacity-35"
+        className="pointer-events-none absolute -right-36 top-2/3 h-[560px] w-[560px] rounded-full opacity-25"
         style={{
           background:
-            'radial-gradient(circle, hsla(0, 0%, 100%, 0.05) 0%, hsla(48, 96%, 53%, 0.05) 38%, transparent 70%)',
+            'radial-gradient(circle, hsla(0, 0%, 100%, 0.04) 0%, hsla(48, 96%, 53%, 0.04) 38%, transparent 70%)',
         }}
       />
 
-      {/* Foreground Canvas: Shooting Stars & Cosmic Parallax Particles */}
+      {/* Foreground Canvas: Normal-Speed Shooting Stars & Cosmic Parallax Particles */}
       <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />
     </div>
   );

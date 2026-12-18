@@ -113,14 +113,14 @@ export function HeroSection() {
         }`}
         style={{
           background:
-            'linear-gradient(96deg, hsla(240, 10%, 3%, 0.78) 0%, hsla(240, 10%, 3%, 0.42) 44%, transparent 78%)',
+            'linear-gradient(96deg, hsla(240, 14%, 1.5%, 0.88) 0%, hsla(240, 12%, 2%, 0.48) 44%, transparent 74%)',
         }}
       />
       <div
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'linear-gradient(180deg, hsla(240, 10%, 3%, 0.34) 0%, transparent 20%, transparent 80%, hsla(240, 10%, 3%, 0.56) 100%)',
+            'linear-gradient(180deg, hsla(240, 14%, 1.5%, 0.36) 0%, transparent 18%, transparent 82%, hsla(240, 14%, 1.5%, 0.62) 100%)',
         }}
       />
 
@@ -147,14 +147,14 @@ export function HeroSection() {
       </div>
 
       <div
-        className={`relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 transition-all duration-500 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8 ${
+        className={`relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 transition-all duration-500 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:px-8 ${
           pureBackdropView
             ? 'pointer-events-none scale-[0.98] opacity-0'
             : 'opacity-100'
         }`}
       >
         {/* Left Editorial Column */}
-        <div className="min-w-0 lg:col-span-7">
+        <div className="min-w-0 lg:col-span-6">
           <div className="inline-flex flex-wrap items-center gap-2.5 rounded-full border border-white/10 bg-[#101114]/92 px-3.5 py-1.5 text-xs font-medium text-gray-200 shadow-soft sm:px-4">
             <span className="h-2 w-2 rounded-full bg-yellow-400 shadow-accent-glow" />
             <span className="font-semibold text-white">{PROFILE.roleTitle}</span>
@@ -169,7 +169,7 @@ export function HeroSection() {
             Hello, I&apos;m {PROFILE.fullName}
           </p>
 
-          <h1 className="mt-2.5 font-display text-[2rem] font-extrabold leading-[1.06] tracking-tight text-white sm:mt-3 sm:text-5xl xl:text-6xl">
+          <h1 className="mt-2.5 font-display text-[2rem] font-extrabold leading-[1.06] tracking-tight text-white sm:mt-3 sm:text-5xl xl:text-[3.35rem]">
             Engineering{' '}
             <span className="text-gradient-brand">full-stack &amp; mobile</span>{' '}
             <span className="text-gray-400">products built for global scale.</span>
@@ -273,12 +273,12 @@ export function HeroSection() {
           </div>
         </div>
 
-        {/* Right Open Orbital Aperture Framing Live Real-Space 3D Earth Across All Screens */}
-        <div className="relative min-w-0 lg:col-span-5">
+        {/* Right Open Orbital Aperture Framing Monumental Futuristic 3D Earth */}
+        <div className="relative min-w-0 lg:col-span-6">
           <div
             ref={earthFrameRef}
             id="hero-earth-frame"
-            className="relative mx-auto aspect-[4/3.8] w-full max-w-[362px] sm:aspect-[4/3.5] sm:max-w-[530px] lg:aspect-square lg:max-w-[520px]"
+            className="relative mx-auto aspect-[4/3.8] w-full max-w-[366px] sm:aspect-[4/3.5] sm:max-w-[540px] lg:aspect-square lg:max-w-[588px]"
           >
             {/* Subtle Corner Telemetry Brackets (leaves the center completely open for the real 3D Earth!) */}
             <div className="pointer-events-none absolute inset-0 rounded-3xl border border-white/[0.06]">

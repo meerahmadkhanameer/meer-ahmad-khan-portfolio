@@ -270,7 +270,7 @@ export function GlobalParticleCosmosCanvas() {
         driftPhase: 0.2,
         width: 580,
         height: 410,
-        alpha: 0.52,
+        alpha: 0.36,
       },
       {
         canvas: createNebulaCloudStamp(520, 360, '15, 23, 42', '56, 189, 248'),
@@ -281,7 +281,7 @@ export function GlobalParticleCosmosCanvas() {
         driftPhase: 1.8,
         width: 560,
         height: 390,
-        alpha: 0.55,
+        alpha: 0.38,
       },
       {
         canvas: createNebulaCloudStamp(540, 380, '24, 34, 58', '250, 204, 21'),
@@ -292,7 +292,7 @@ export function GlobalParticleCosmosCanvas() {
         driftPhase: 3.1,
         width: 580,
         height: 400,
-        alpha: 0.48,
+        alpha: 0.34,
       },
       {
         canvas: createNebulaCloudStamp(500, 340, '30, 41, 59', '186, 230, 253'),
@@ -303,7 +303,7 @@ export function GlobalParticleCosmosCanvas() {
         driftPhase: 4.5,
         width: 520,
         height: 360,
-        alpha: 0.44,
+        alpha: 0.32,
       },
     ];
 

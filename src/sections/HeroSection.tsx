@@ -2,19 +2,16 @@ import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import {
   ArrowUpRight,
   Award,
-  Code2,
   Download,
   ExternalLink,
   Eye,
   EyeOff,
   Globe2,
-  Layers,
   Mail,
   MapPin,
   MessageCircle,
   Phone,
   ShieldCheck,
-  Terminal,
 } from 'lucide-react';
 import { PROFILE } from '@/data/profile';
 import { scrollToSection } from '@/hooks/useLenisScroll';
@@ -25,13 +22,6 @@ const EarthNetworkWebGLBackground = lazy(() =>
     default: mod.EarthNetworkWebGLBackground,
   }))
 );
-
-const ORBIT_LANGUAGES = [
-  { name: 'Python', pos: 'left-3 top-[22%]', anim: 'animate-float-y' },
-  { name: 'TypeScript', pos: 'right-3 top-[20%]', anim: 'animate-float-y-delayed' },
-  { name: 'React & Native', pos: 'left-3 top-[48%]', anim: 'animate-float-diagonal' },
-  { name: 'Node · Django', pos: 'right-3 top-[45%]', anim: 'animate-float-y' },
-];
 
 export function HeroSection() {
   const [specialtyIdx, setSpecialtyIdx] = useState(0);
@@ -273,83 +263,31 @@ export function HeroSection() {
           </div>
         </div>
 
-        {/* Right Open Orbital Aperture Framing Monumental Futuristic 3D Earth */}
+        {/* Right Open Orbital Aperture Framing Clean Realistic 3D Earth */}
         <div className="relative min-w-0 lg:col-span-6">
           <div
             ref={earthFrameRef}
             id="hero-earth-frame"
             className="relative mx-auto aspect-[4/3.8] w-full max-w-[366px] sm:aspect-[4/3.5] sm:max-w-[540px] lg:aspect-square lg:max-w-[588px]"
           >
-            {/* Subtle Corner Telemetry Brackets (leaves the center completely open for the real 3D Earth!) */}
-            <div className="pointer-events-none absolute inset-0 rounded-3xl border border-white/[0.06]">
-              <span className="absolute left-0 top-0 h-5 w-5 rounded-tl-3xl border-l-2 border-t-2 border-yellow-400/45" />
-              <span className="absolute right-0 top-0 h-5 w-5 rounded-tr-3xl border-r-2 border-t-2 border-yellow-400/45" />
-              <span className="absolute bottom-0 left-0 h-5 w-5 rounded-bl-3xl border-b-2 border-l-2 border-yellow-400/45" />
-              <span className="absolute bottom-0 right-0 h-5 w-5 rounded-br-3xl border-b-2 border-r-2 border-yellow-400/45" />
-            </div>
-
-            {/* Top Floating HUD Telemetry */}
-            <div className="glass-panel-dark absolute left-3 right-3 top-3 z-20 flex items-center justify-between gap-2 rounded-2xl px-3 py-2 shadow-soft sm:left-3.5 sm:right-3.5 sm:top-3.5 sm:px-3.5 sm:py-2.5">
-              <div className="flex min-w-0 items-center gap-2.5">
-                <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-yellow-400 text-gray-950 sm:h-8 sm:w-8">
-                  <Globe2 className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
-                </div>
-                <div className="min-w-0">
-                  <p className="truncate font-mono text-[10px] font-semibold text-white sm:text-[11px]">
-                    nextcollab.deploy(&apos;global&apos;)
-                  </p>
-                  <p className="truncate text-[9px] text-gray-400 sm:text-[11px]">
-                    Real-Space Earth · Network Active
-                  </p>
-                </div>
-              </div>
-              <span className="shrink-0 whitespace-nowrap rounded-full border border-yellow-400/30 bg-yellow-400/10 px-2 py-0.5 font-mono text-[9px] font-bold text-yellow-300 sm:px-2.5 sm:py-1 sm:text-[10px]">
-                ORBIT LIVE
+            {/* Compact Nextcollab Global Client Presence Card */}
+            <div className="glass-panel-dark pointer-events-auto absolute bottom-2 right-2 z-20 inline-flex max-w-[295px] items-center gap-2.5 rounded-full border border-white/12 px-3.5 py-2 shadow-elevated sm:bottom-3 sm:right-3">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-yellow-400 text-gray-950">
+                <Globe2 className="h-3.5 w-3.5" />
               </span>
-            </div>
-
-            {/* Floating Stack Pills Along Outer Corners */}
-            {ORBIT_LANGUAGES.map((lang) => (
-              <div
-                key={lang.name}
-                className={`${lang.pos} ${lang.anim} glass-panel-dark absolute z-20 hidden items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-semibold text-white shadow-soft md:inline-flex`}
-              >
-                <Code2 className="h-3 w-3 text-yellow-400" />
-                <span className="font-mono">{lang.name}</span>
-              </div>
-            ))}
-
-            {/* Bottom HUD Row */}
-            <div className="absolute bottom-3 left-3 right-3 z-20 flex flex-wrap items-end justify-between gap-2 sm:left-3.5 sm:right-3.5">
-              <div className="glass-panel-dark max-w-[188px] rounded-2xl p-2 text-white shadow-elevated sm:max-w-[230px] sm:p-2.5">
-                <div className="mb-1 flex items-center gap-1.5">
-                  <Terminal className="h-3 w-3 text-yellow-400" />
-                  <span className="font-mono text-[9px] text-gray-400 sm:text-[10px]">
-                    languages.config.ts
+              <div className="min-w-0">
+                <div className="flex items-center gap-1.5">
+                  <p className="truncate font-display text-[11px] font-bold text-white">
+                    Nextcollab
+                  </p>
+                  <span className="inline-flex items-center gap-1 rounded-full bg-yellow-400/15 px-1.5 py-0.5 font-mono text-[8.5px] font-semibold text-yellow-300">
+                    <span className="h-1.5 w-1.5 rounded-full bg-yellow-400" />
+                    GLOBAL
                   </span>
                 </div>
-                <pre className="font-mono text-[8.5px] leading-relaxed text-gray-200 sm:text-[10px]">
-                  <code>
-                    <span className="text-yellow-400">export</span> stack = [<br />
-                    {'  '}&apos;Python&apos;, &apos;JS/TS&apos;, &apos;SQL&apos;,<br />
-                    {'  '}&apos;React&apos;, &apos;Flutter&apos;, &apos;K8s&apos;<br />
-                    ];
-                  </code>
-                </pre>
-              </div>
-
-              <div className="glass-panel-dark flex items-center gap-2 rounded-2xl px-2.5 py-1.5 shadow-soft sm:gap-2.5 sm:px-3.5 sm:py-2">
-                <div className="flex h-7 w-7 items-center justify-center rounded-xl bg-yellow-400 text-gray-950 sm:h-8 sm:w-8">
-                  <Layers className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
-                </div>
-                <div>
-                  <p className="font-display text-[10px] font-bold text-white sm:text-xs">
-                    34 Badges
-                  </p>
-                  <p className="text-[9px] text-gray-400 sm:text-[10px]">
-                    Credly Verified
-                  </p>
-                </div>
+                <p className="truncate text-[10px] text-gray-300">
+                  Clients across USA, Canada, UK &amp; Europe
+                </p>
               </div>
             </div>
           </div>

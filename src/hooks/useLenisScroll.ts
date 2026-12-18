@@ -51,32 +51,60 @@ export function scrollToSection(id: string) {
     window.dispatchEvent(new CustomEvent('portfolio:anchor-navigate', { detail: id }));
 
     const lenis = (window as Window & { __lenis?: Lenis }).__lenis;
-    if (lenis) {
-      lenis.scrollTo(target, {
-        offset: -84,
-        duration: 0.78,
-        onComplete: () => {
-          window.dispatchEvent(new CustomEvent('portfolio:anchor-navigate', { detail: id }));
-        },
-      });
-      // Adjust target once deferred sections finish expanding into full height
-      window.setTimeout(() => {
-        const current = document.getElementById(id);
-        if (current && Math.abs(current.getBoundingClientRect().top - 84) > 36) {
-          lenis.scrollTo(current, { offset: -84, duration: 0.45 });
-        }
-      }, 240);
-    } else {
-      const top = target.getBoundingClientRect().top + window.scrollY - 84;
-      window.scrollTo({ top, behavior: 'smooth' });
-      window.setTimeout(() => {
-        const current = document.getElementById(id);
-        if (current && Math.abs(current.getBoundingClientRect().top - 84) > 36) {
-          const settledTop = current.getBoundingClientRect().top + window.scrollY - 84;
-          window.scrollTo({ top: settledTop, behavior: 'smooth' });
-        }
-      }, 240);
+    const performJump = (dur: number) => {
+      const current = document.getElementById(id);
+      if (!current) return;
+      if (lenis) {
+        lenis.scrollTo(current, {
+          offset: -84,
+          duration: dur,
+          onComplete: () => {
+            window.dispatchEvent(new CustomEvent('portfolio:anchor-navigate', { detail: id }));
+          },
+        });
+      } else {
+        const top = current.getBoundingClientRect().top + window.scrollY - 84;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+    };
+
+    performJump(0.75);
+
+    // Keep tracking target position cleanly while lazy below-the-fold sections mount on cold load
+    let userInterrupted = false;
+    const cancelTrack = () => {
+      userInterrupted = true;
+    };
+    window.addEventListener('wheel', cancelTrack, { once: true, passive: true });
+    window.addEventListener('touchstart', cancelTrack, { once: true, passive: true });
+
+    let settleTimer = 0;
+    const mainEl = document.querySelector('main');
+    const resizeObserver =
+      mainEl && typeof ResizeObserver !== 'undefined'
+        ? new ResizeObserver(() => {
+            if (userInterrupted) return;
+            window.clearTimeout(settleTimer);
+            settleTimer = window.setTimeout(() => {
+              const current = document.getElementById(id);
+              if (!userInterrupted && current && Math.abs(current.getBoundingClientRect().top - 84) > 32) {
+                performJump(0.42);
+              }
+            }, 90);
+          })
+        : null;
+
+    if (resizeObserver && mainEl) {
+      resizeObserver.observe(mainEl);
     }
+
+    window.setTimeout(() => {
+      resizeObserver?.disconnect();
+      window.clearTimeout(settleTimer);
+      window.removeEventListener('wheel', cancelTrack);
+      window.removeEventListener('touchstart', cancelTrack);
+    }, 1500);
+
     return true;
   };
 

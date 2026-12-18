@@ -101,7 +101,7 @@ export function FreelanceSection() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Top Editorial Intro + Engagement Model Bento Panel */}
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-12">
-          <div className="lg:col-span-6">
+          <div className="min-w-0 lg:col-span-6">
             <Reveal>
               <span className="section-eyebrow">
                 07 · Freelance &amp; Collaboration Hub
@@ -139,9 +139,9 @@ export function FreelanceSection() {
           </div>
 
           {/* Interactive Contract Format Selector Card */}
-          <div className="lg:col-span-6">
-            <Reveal delay={0.08}>
-              <div className="card-premium rounded-3xl p-5 sm:p-6">
+          <div className="min-w-0 lg:col-span-6">
+            <Reveal delay={0.08} className="min-w-0">
+              <div className="card-premium min-w-0 max-w-full overflow-hidden rounded-3xl p-4 sm:p-6">
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-mono text-[10.5px] font-semibold tracking-[0.16em] text-yellow-400 uppercase">
                     Engagement Models

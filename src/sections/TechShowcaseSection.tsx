@@ -16,16 +16,16 @@ export function TechShowcaseSection() {
   return (
     <section
       id="ecosystem"
-      className="section-energy-seam relative bg-[#050507]/26 py-20 lg:py-28"
+      className="section-energy-seam relative bg-transparent py-14 sm:py-20 lg:py-28"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
-          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end lg:gap-6">
             <div className="max-w-2xl">
-              <span className="font-mono text-xs font-semibold tracking-[0.18em] text-yellow-400 uppercase">
+              <span className="section-eyebrow">
                 08 · Technology Ecosystem
               </span>
-              <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+              <h2 className="mt-3.5 font-display text-[1.75rem] font-extrabold leading-[1.12] tracking-tight text-white sm:text-4xl">
                 Modern stack.{' '}
                 <span className="text-gradient-brand">Zero unnecessary bloat.</span>
               </h2>
@@ -38,12 +38,12 @@ export function TechShowcaseSection() {
         </Reveal>
 
         {/* Balanced 6-Card 3x2 Bento Grid */}
-        <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid gap-4 sm:mt-10 sm:gap-5 md:grid-cols-2 lg:grid-cols-3">
           {TECH_ECOSYSTEM_GROUPS.map((group, idx) => {
             const Icon = GROUP_ICONS[idx % GROUP_ICONS.length];
             return (
               <Reveal key={group.id} delay={idx * 0.05}>
-                <div className="card-premium group flex h-full flex-col justify-between rounded-3xl p-6">
+                <div className="card-premium group flex h-full flex-col justify-between rounded-2xl p-5 sm:rounded-3xl sm:p-6">
                   <div>
                     <div className="flex items-center justify-between">
                       <span className="font-mono text-xs font-bold text-yellow-400">

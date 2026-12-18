@@ -31,18 +31,18 @@ export function ServicesSection() {
   return (
     <section
       id="services"
-      className="section-energy-seam relative bg-[#050507]/26 py-20 lg:py-28"
+      className="section-energy-seam relative bg-transparent py-14 sm:py-20 lg:py-28"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-14">
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
           {/* Sticky Left Editorial Intro */}
           <div className="lg:col-span-5">
             <div className="lg:sticky lg:top-28">
               <Reveal>
-                <span className="font-mono text-xs font-semibold tracking-[0.18em] text-yellow-400 uppercase">
+                <span className="section-eyebrow">
                   02 · Services &amp; Capabilities
                 </span>
-                <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl lg:leading-[1.08]">
+                <h2 className="mt-3.5 font-display text-[1.75rem] font-extrabold leading-[1.1] tracking-tight text-white sm:text-4xl lg:text-5xl">
                   Six disciplines.{' '}
                   <span className="text-gray-400">One focus:</span>{' '}
                   <span className="text-gradient-brand">shippable software.</span>
@@ -77,17 +77,17 @@ export function ServicesSection() {
 
               return (
                 <Reveal key={service.id} delay={idx * 0.05}>
-                  <article className="card-premium rounded-3xl p-6 sm:p-7">
-                    <div className="flex flex-wrap items-start justify-between gap-4">
-                      <div className="flex items-center gap-4">
-                        <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/10 bg-[#09090b] text-yellow-400 shadow-soft">
+                  <article className="card-premium rounded-2xl p-5 sm:rounded-3xl sm:p-7">
+                    <div className="flex flex-wrap items-start justify-between gap-3 sm:flex-nowrap sm:gap-4">
+                      <div className="flex min-w-0 flex-1 items-center gap-3.5 sm:gap-4">
+                        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-white/10 bg-[#09090b] text-yellow-400 shadow-soft sm:h-12 sm:w-12">
                           <Icon className="h-5 w-5" />
                         </div>
-                        <div>
+                        <div className="min-w-0">
                           <span className="font-mono text-xs font-bold text-yellow-400">
                             {service.index} / 06
                           </span>
-                          <h3 className="font-display text-xl font-bold text-white">
+                          <h3 className="font-display text-lg font-bold text-white sm:text-xl">
                             {service.title}
                           </h3>
                         </div>
@@ -99,7 +99,7 @@ export function ServicesSection() {
                           setExpandedId(isExpanded ? null : service.id)
                         }
                         aria-expanded={isExpanded}
-                        className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.04] px-3.5 py-1.5 text-xs font-semibold text-gray-200 transition-colors hover:border-yellow-400/50 hover:text-white"
+                        className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.04] px-3 py-1.5 text-xs font-semibold text-gray-200 transition-colors hover:border-yellow-400/50 hover:text-white sm:px-3.5"
                       >
                         <span>{isExpanded ? 'Hide Scope' : 'Learn More'}</span>
                         <ChevronDown

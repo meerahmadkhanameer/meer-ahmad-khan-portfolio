@@ -7,15 +7,15 @@ export function AboutSection() {
   return (
     <section
       id="about"
-      className="section-energy-seam relative bg-[#08090c]/32 py-20 lg:py-28"
+      className="section-energy-seam relative bg-transparent py-14 sm:py-20 lg:py-28"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
           {/* Portrait & Verified Identity Column */}
           <Reveal className="lg:col-span-5">
             <TiltCard maxTilt={5}>
-              <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#101114] p-3 shadow-elevated">
-                <div className="relative aspect-[4/4.6] overflow-hidden rounded-2xl bg-gray-950">
+              <div className="relative overflow-hidden rounded-3xl border border-white/[0.11] border-t-white/[0.18] bg-[#0b0c10] p-2.5 shadow-elevated sm:p-3">
+                <div className="relative aspect-[4/4.2] overflow-hidden rounded-2xl bg-[#0b0c10] sm:aspect-[4/4.5]">
                   <img
                     src={PROFILE.portraitUrl}
                     alt={`${PROFILE.fullName} — ${PROFILE.roleTitle}`}
@@ -25,9 +25,9 @@ export function AboutSection() {
                     decoding="async"
                     className="h-full w-full object-cover object-top transition-transform duration-700 hover:scale-[1.03]"
                   />
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#060709]/92 via-transparent to-transparent" />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050608]/95 via-transparent to-[#050608]/25" />
 
-                  <div className="absolute bottom-4 left-4 right-4 rounded-2xl border border-white/12 bg-[#090a0d]/94 p-4 text-white">
+                  <div className="absolute bottom-3 left-3 right-3 rounded-2xl border border-white/12 border-t-white/20 bg-[#08090d]/94 p-3.5 text-white backdrop-blur-md sm:bottom-4 sm:left-4 sm:right-4 sm:p-4">
                     <div className="flex items-center justify-between gap-2">
                       <div>
                         <p className="font-display text-base font-bold text-white">
@@ -51,10 +51,10 @@ export function AboutSection() {
           {/* Editorial Story Column */}
           <div className="lg:col-span-7">
             <Reveal>
-              <span className="font-mono text-xs font-semibold tracking-[0.18em] text-yellow-400 uppercase">
+              <span className="section-eyebrow">
                 01 · About Me
               </span>
-              <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-[2.65rem] lg:leading-[1.12]">
+              <h2 className="mt-3.5 font-display text-[1.75rem] font-extrabold leading-[1.12] tracking-tight text-white sm:text-4xl lg:text-[2.65rem]">
                 Bridging thoughtful UI/UX with{' '}
                 <span className="text-gradient-brand">production-grade engineering</span>.
               </h2>
@@ -67,7 +67,7 @@ export function AboutSection() {
             </Reveal>
 
             {/* Philosophy / Approach / Goal Cards */}
-            <div className="mt-8 grid gap-4 md:grid-cols-3">
+            <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
               <Reveal delay={0.12}>
                 <div className="card-premium h-full rounded-2xl p-5">
                   <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-xl border border-yellow-400/20 bg-yellow-400/10 text-yellow-400">
@@ -96,7 +96,7 @@ export function AboutSection() {
                 </div>
               </Reveal>
 
-              <Reveal delay={0.24}>
+              <Reveal delay={0.24} className="md:col-span-2 lg:col-span-1">
                 <div className="card-premium h-full rounded-2xl p-5">
                   <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-xl border border-yellow-400/20 bg-yellow-400/10 text-yellow-400">
                     <Target className="h-4 w-4" />
@@ -113,11 +113,13 @@ export function AboutSection() {
 
             {/* Verified Credentials Metrics Strip */}
             <Reveal delay={0.28}>
-              <div className="mt-8 grid grid-cols-1 gap-4 rounded-2xl border border-white/10 bg-[#101114]/85 p-5 sm:grid-cols-3">
-                {PROFILE.verifiedMetrics.map((metric) => (
+              <div className="card-premium mt-7 grid grid-cols-2 gap-4 rounded-2xl p-4 sm:mt-8 sm:grid-cols-3 sm:p-5">
+                {PROFILE.verifiedMetrics.map((metric, idx) => (
                   <div
                     key={metric.label}
-                    className="sm:border-r sm:border-white/10 sm:pr-4 last:border-r-0"
+                    className={`${
+                      idx === 2 ? 'col-span-2 border-t border-white/10 pt-3 sm:col-span-1 sm:border-t-0 sm:pt-0' : ''
+                    } sm:border-r sm:border-white/10 sm:pr-4 last:border-r-0`}
                   >
                     <p className="font-display text-2xl font-extrabold text-gradient-brand">
                       {metric.value}

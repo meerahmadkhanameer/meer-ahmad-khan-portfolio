@@ -93,7 +93,7 @@ export function HeroSection() {
   return (
     <section
       id="home"
-      className="relative overflow-hidden bg-transparent pt-24 pb-16 text-white sm:pt-28 lg:min-h-[92vh] lg:pt-32 lg:pb-20"
+      className="relative overflow-hidden bg-transparent pb-12 pt-20 text-white sm:pb-16 sm:pt-28 lg:min-h-[92vh] lg:pb-20 lg:pt-32"
     >
       {/* Real-Time Space-Grade WebGL Earth, Clouds, City Lights, Shooting Stars & Global Network */}
       {mountWebGL && (
@@ -113,19 +113,19 @@ export function HeroSection() {
         }`}
         style={{
           background:
-            'linear-gradient(96deg, hsla(240, 14%, 1.5%, 0.88) 0%, hsla(240, 12%, 2%, 0.48) 44%, transparent 74%)',
+            'linear-gradient(96deg, hsla(240, 14%, 1.5%, 0.88) 0%, hsla(240, 12%, 2%, 0.44) 44%, transparent 74%)',
         }}
       />
       <div
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'linear-gradient(180deg, hsla(240, 14%, 1.5%, 0.36) 0%, transparent 18%, transparent 82%, hsla(240, 14%, 1.5%, 0.62) 100%)',
+            'linear-gradient(180deg, hsla(240, 14%, 1.5%, 0.34) 0%, transparent 18%, transparent 82%, hsla(240, 14%, 1.5%, 0.56) 100%)',
         }}
       />
 
-      {/* Toggle to View Full Unobstructed 3D Real-Space Earth (desktop corner / inline bar on mobile-tablet) */}
-      <div className="relative z-30 mx-auto flex max-w-7xl justify-end px-4 pt-4 sm:px-6 lg:pointer-events-none lg:absolute lg:bottom-5 lg:left-0 lg:right-0 lg:px-8 lg:pt-0">
+      {/* Toggle to View Full Unobstructed 3D Real-Space Earth (desktop bottom bar; inline on mobile/tablet hero) */}
+      <div className="relative z-30 mx-auto flex max-w-7xl justify-end px-4 pt-2 sm:px-6 lg:pointer-events-none lg:absolute lg:bottom-5 lg:left-0 lg:right-0 lg:px-8 lg:pt-0">
         <button
           type="button"
           onClick={() => {
@@ -138,7 +138,7 @@ export function HeroSection() {
             });
           }}
           aria-pressed={pureBackdropView}
-          className="pointer-events-auto inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#09090b]/92 px-3.5 py-1.5 font-mono text-[11px] font-semibold text-gray-200 shadow-soft transition-all hover:border-yellow-400/60 hover:text-white"
+          className="pointer-events-auto inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#09090b]/92 px-3 py-1.5 font-mono text-[10.5px] font-semibold text-gray-200 shadow-soft transition-all hover:border-yellow-400/60 hover:text-white sm:px-3.5 sm:text-[11px]"
         >
           {pureBackdropView ? (
             <>
@@ -201,30 +201,32 @@ export function HeroSection() {
           </p>
 
           {/* CTA Action Row */}
-          <div className="mt-7 flex flex-wrap items-center gap-3 sm:mt-8 sm:gap-3.5">
-            <MagneticButton>
+          <div className="mt-6 grid grid-cols-1 gap-2.5 min-[375px]:grid-cols-2 sm:mt-8 sm:flex sm:flex-wrap sm:items-center sm:gap-3.5">
+            <MagneticButton className="w-full sm:w-auto">
               <button
                 type="button"
                 onClick={() => scrollToSection('projects')}
-                className="btn-primary-pill text-xs sm:text-sm"
+                className="btn-primary-pill h-full w-full justify-between whitespace-nowrap !gap-2 !py-2 !pl-3.5 !pr-2 text-xs sm:w-auto sm:justify-start sm:!gap-3 sm:!py-[0.68rem] sm:!pl-[1.35rem] sm:!pr-[0.68rem] sm:text-sm"
               >
                 <span>View My Projects</span>
-                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-gray-950 text-white">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gray-950 text-white">
                   <ArrowUpRight className="h-4 w-4" />
                 </span>
               </button>
             </MagneticButton>
 
-            <MagneticButton>
+            <MagneticButton className="w-full sm:w-auto">
               <a
                 href={PROFILE.social.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-dark-pill text-xs sm:text-sm"
+                className="btn-dark-pill h-full w-full justify-between whitespace-nowrap !gap-2 !py-2 !pl-3.5 !pr-2 text-xs sm:w-auto sm:justify-start sm:!gap-3 sm:!py-[0.68rem] sm:!pl-[1.35rem] sm:!pr-[0.68rem] sm:text-sm"
               >
-                <MessageCircle className="h-4 w-4 text-yellow-400" />
-                <span>WhatsApp Me</span>
-                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-gray-950">
+                <span className="inline-flex items-center gap-1.5 sm:gap-2">
+                  <MessageCircle className="h-3.5 w-3.5 shrink-0 text-yellow-400 sm:h-4 sm:w-4" />
+                  <span>WhatsApp Me</span>
+                </span>
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white text-gray-950">
                   <ArrowUpRight className="h-4 w-4" />
                 </span>
               </a>
@@ -232,7 +234,7 @@ export function HeroSection() {
 
             <a
               href="/api/resume?download=1"
-              className="btn-outline-pill text-xs sm:text-sm"
+              className="btn-outline-pill justify-center whitespace-nowrap text-xs min-[375px]:col-span-2 sm:col-span-1 sm:w-auto sm:text-sm"
             >
               <Download className="h-4 w-4 text-yellow-400" />
               <span>Download Resume</span>
@@ -328,15 +330,15 @@ export function HeroSection() {
             ))}
 
             {/* Restored Bottom HUD Row: Code Config Box + Verified Badges Panel */}
-            <div className="pointer-events-none absolute bottom-3 left-3 right-3 z-20 flex flex-wrap items-end justify-between gap-2 sm:left-3.5 sm:right-3.5 sm:bottom-3.5">
-              <div className="glass-panel-dark pointer-events-auto max-w-[188px] rounded-2xl border border-[#FFD700]/25 bg-[#070a14]/92 p-2 text-white shadow-[0_14px_34px_-12px_rgba(0,0,0,0.9),0_0_18px_-6px_rgba(255,193,7,0.18)] transition-colors hover:border-[#FFD700]/50 sm:max-w-[232px] sm:p-2.5">
+            <div className="pointer-events-none absolute bottom-2.5 left-2.5 right-2.5 z-20 flex flex-wrap items-end justify-between gap-2 sm:bottom-3.5 sm:left-3.5 sm:right-3.5">
+              <div className="glass-panel-dark pointer-events-auto max-w-[164px] rounded-2xl border border-[#FFD700]/25 bg-[#070a14]/92 p-2 text-white shadow-[0_14px_34px_-12px_rgba(0,0,0,0.9),0_0_18px_-6px_rgba(255,193,7,0.18)] transition-colors hover:border-[#FFD700]/50 sm:max-w-[232px] sm:p-2.5">
                 <div className="mb-1 flex items-center gap-1.5">
                   <Terminal className="h-3 w-3 text-[#FFD700]" />
-                  <span className="font-mono text-[9px] text-gray-300 sm:text-[10px]">
+                  <span className="font-mono text-[8.5px] text-gray-300 sm:text-[10px]">
                     languages.config.ts
                   </span>
                 </div>
-                <pre className="font-mono text-[8.5px] leading-relaxed text-gray-100 sm:text-[10px]">
+                <pre className="font-mono text-[8px] leading-relaxed text-gray-100 sm:text-[10px]">
                   <code>
                     <span className="text-[#FFD700]">export</span> stack = [<br />
                     {'  '}&apos;Python&apos;, &apos;JS/TS&apos;, &apos;SQL&apos;,<br />
@@ -347,14 +349,14 @@ export function HeroSection() {
               </div>
 
               <div className="glass-panel-dark pointer-events-auto flex items-center gap-2 rounded-2xl border border-[#FFD700]/28 bg-[#070a14]/92 px-2.5 py-1.5 shadow-[0_12px_28px_-10px_rgba(255,193,7,0.22)] transition-colors hover:border-[#FFD700]/55 sm:gap-2.5 sm:px-3.5 sm:py-2">
-                <div className="flex h-7 w-7 items-center justify-center rounded-xl bg-[#FFD700] text-gray-950 shadow-[0_0_14px_rgba(255,215,0,0.34)] sm:h-8 sm:w-8">
-                  <Layers className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+                <div className="flex h-6 w-6 items-center justify-center rounded-xl bg-[#FFD700] text-gray-950 shadow-[0_0_14px_rgba(255,215,0,0.34)] sm:h-8 sm:w-8">
+                  <Layers className="h-3 w-3 sm:h-4 sm:w-4" />
                 </div>
                 <div>
-                  <p className="font-display text-[10px] font-bold text-white sm:text-xs">
+                  <p className="font-display text-[9.5px] font-bold text-white sm:text-xs">
                     34 Badges
                   </p>
-                  <p className="text-[9px] text-gray-300 sm:text-[10px]">
+                  <p className="text-[8.5px] text-gray-300 sm:text-[10px]">
                     Credly Verified
                   </p>
                 </div>

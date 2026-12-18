@@ -151,21 +151,21 @@ export function GlobalAnimatedBackdrop() {
           const tx = st.x - (st.vx / mag) * tailLen;
           const ty = st.y - (st.vy / mag) * tailLen;
 
-          // 1. Soft atmospheric plasma sheath around trail
+          // 1. Soft atmospheric plasma sheath around trail (pure platinum-silver or warm gold — zero cyan wash)
           const auraGrad = ctx.createLinearGradient(tx, ty, st.x, st.y);
           auraGrad.addColorStop(0, 'rgba(255, 255, 255, 0)');
           auraGrad.addColorStop(
             0.7,
             st.warmYellow
               ? `rgba(250, 204, 21, ${0.14 * fade})`
-              : `rgba(56, 189, 248, ${0.16 * fade})`
+              : `rgba(226, 232, 240, ${0.14 * fade})`
           );
           auraGrad.addColorStop(1, `rgba(255, 255, 255, ${0.38 * fade})`);
           ctx.beginPath();
           ctx.moveTo(tx, ty);
           ctx.lineTo(st.x, st.y);
           ctx.strokeStyle = auraGrad;
-          ctx.lineWidth = 3.1;
+          ctx.lineWidth = 3.0;
           ctx.stroke();
 
           // 2. Crisp core streak
@@ -175,7 +175,7 @@ export function GlobalAnimatedBackdrop() {
             0.68,
             st.warmYellow
               ? `rgba(254, 240, 138, ${0.42 * fade})`
-              : `rgba(186, 230, 253, ${0.42 * fade})`
+              : `rgba(241, 245, 249, ${0.40 * fade})`
           );
           coreGrad.addColorStop(1, `rgba(255, 255, 255, ${0.95 * fade})`);
           ctx.beginPath();
@@ -192,7 +192,7 @@ export function GlobalAnimatedBackdrop() {
             0.35,
             st.warmYellow
               ? `rgba(250, 204, 21, ${0.45 * fade})`
-              : `rgba(125, 211, 252, ${0.45 * fade})`
+              : `rgba(226, 232, 240, ${0.42 * fade})`
           );
           headGlow.addColorStop(1, 'rgba(255, 255, 255, 0)');
           ctx.fillStyle = headGlow;
@@ -239,6 +239,20 @@ export function GlobalAnimatedBackdrop() {
     >
       {/* Multi-Depth Pure Outer-Space Starfield, Subtle Dust & Distant Galaxies */}
       <GlobalParticleCosmosCanvas />
+
+      {/* Subtle Architectural Hairline Grid Overlay (Masked Cleanly at Edges) */}
+      <div
+        className="pointer-events-none absolute inset-0 opacity-60 sm:opacity-80"
+        style={{
+          backgroundImage:
+            'linear-gradient(to right, rgba(255, 255, 255, 0.024) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.024) 1px, transparent 1px)',
+          backgroundSize: '56px 56px',
+          maskImage:
+            'radial-gradient(ellipse 85% 75% at 50% 45%, rgba(0,0,0,0.8) 25%, transparent 90%)',
+          WebkitMaskImage:
+            'radial-gradient(ellipse 85% 75% at 50% 45%, rgba(0,0,0,0.8) 25%, transparent 90%)',
+        }}
+      />
 
       {/* Feathered Black-and-Yellow Depth Accents (zero blue haze) */}
       <div

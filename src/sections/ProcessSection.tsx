@@ -9,7 +9,7 @@ export function ProcessSection() {
   return (
     <section
       id="process"
-      className="section-energy-seam relative overflow-hidden bg-[#08090c]/36 py-20 text-white lg:py-28"
+      className="section-energy-seam relative overflow-hidden bg-transparent py-14 text-white sm:py-20 lg:py-28"
     >
       {/* Subtle Horizon Glow */}
       <div
@@ -22,12 +22,12 @@ export function ProcessSection() {
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
-          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end lg:gap-6">
             <div className="max-w-2xl">
-              <span className="font-mono text-xs font-semibold tracking-[0.18em] text-yellow-400 uppercase">
+              <span className="section-eyebrow">
                 07 · Engineering Process
               </span>
-              <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl">
+              <h2 className="mt-3.5 font-display text-[1.75rem] font-extrabold leading-[1.12] tracking-tight text-white sm:text-4xl lg:text-5xl">
                 From raw concept to{' '}
                 <span className="text-gradient-brand">observable production</span>.
               </h2>
@@ -95,23 +95,24 @@ export function ProcessSection() {
           </div>
         </div>
 
-        {/* Mobile / Tablet Vertical Timeline */}
-        <div className="mt-10 space-y-4 lg:hidden">
+        {/* Mobile / Tablet Connected Vertical Timeline */}
+        <div className="relative mt-9 space-y-4 pl-7 sm:mt-10 lg:hidden">
+          <div className="absolute bottom-4 left-3.5 top-4 w-px bg-gradient-to-b from-yellow-400/60 via-white/15 to-transparent" />
           {PROCESS_STAGES.map((stage, idx) => (
             <Reveal key={stage.step} delay={idx * 0.04}>
-              <div className="rounded-2xl border border-white/10 bg-[#101114]/90 p-5">
-                <div className="flex items-center justify-between gap-3">
-                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-yellow-400 font-mono text-xs font-bold text-gray-950">
-                    {stage.step}
-                  </span>
-                  <span className="rounded-full border border-white/10 bg-[#09090b] px-2.5 py-1 font-mono text-[10px] text-yellow-300">
+              <div className="card-premium relative rounded-2xl p-4 sm:p-5">
+                <span className="absolute -left-[22px] top-5 flex h-7 w-7 items-center justify-center rounded-xl border border-yellow-300/60 bg-yellow-400 font-mono text-[11px] font-bold text-gray-950 shadow-soft">
+                  {stage.step}
+                </span>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="font-display text-base font-bold text-white sm:text-lg">
+                    {stage.title}
+                  </h3>
+                  <span className="rounded-full border border-white/10 bg-[#09090b] px-2.5 py-0.5 font-mono text-[10px] text-yellow-300">
                     {stage.deliverable}
                   </span>
                 </div>
-                <h3 className="mt-3 font-display text-lg font-bold text-white">
-                  {stage.title}
-                </h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-gray-300">
+                <p className="mt-2 text-xs leading-relaxed text-gray-300 sm:text-sm">
                   {stage.description}
                 </p>
               </div>

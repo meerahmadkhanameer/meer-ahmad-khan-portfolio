@@ -43,16 +43,16 @@ export function ProjectsSection() {
   return (
     <section
       id="projects"
-      className="section-energy-seam relative bg-[#08090c]/32 py-20 lg:py-28"
+      className="section-energy-seam relative bg-transparent py-14 sm:py-20 lg:py-28"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
-          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end lg:gap-6">
             <div className="max-w-2xl">
-              <span className="font-mono text-xs font-semibold tracking-[0.18em] text-yellow-400 uppercase">
+              <span className="section-eyebrow">
                 05 · Featured Architecture &amp; Portfolio
               </span>
-              <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl">
+              <h2 className="mt-3.5 font-display text-[1.75rem] font-extrabold leading-[1.12] tracking-tight text-white sm:text-4xl lg:text-5xl">
                 Product blueprints engineered for{' '}
                 <span className="text-gradient-brand">real-world scale</span>.
               </h2>
@@ -69,11 +69,11 @@ export function ProjectsSection() {
           </div>
         </Reveal>
 
-        {/* Category Tabs */}
+        {/* Category Tabs — Horizontal Rail on Mobile */}
         <div
           role="tablist"
           aria-label="Filter projects by category"
-          className="mt-9 flex flex-wrap gap-2"
+          className="no-scrollbar -mx-4 mt-7 flex gap-2 overflow-x-auto px-4 pb-1 sm:mt-9 md:mx-0 md:flex-wrap md:overflow-visible md:px-0 md:pb-0"
         >
           {PROJECT_CATEGORIES.map((cat) => {
             const active = category === cat;
@@ -84,10 +84,10 @@ export function ProjectsSection() {
                 type="button"
                 aria-selected={active}
                 onClick={() => setCategory(cat)}
-                className={`relative rounded-full px-4 py-2 text-xs font-semibold transition-colors sm:text-sm ${
+                className={`relative shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-xs font-semibold transition-colors sm:text-sm ${
                   active
                     ? 'text-gray-950'
-                    : 'border border-white/10 bg-[#101114]/85 text-gray-300 hover:border-yellow-400/40 hover:text-white'
+                    : 'border border-white/10 bg-[#0d0e12]/90 text-gray-300 hover:border-yellow-400/40 hover:text-white'
                 }`}
               >
                 {active && (
@@ -167,7 +167,7 @@ export function ProjectsSection() {
 
                 {/* Editorial Body */}
                 <div
-                  className={`flex flex-1 flex-col justify-between p-6 sm:p-7 ${
+                  className={`flex flex-1 flex-col justify-between p-5 sm:p-7 ${
                     idx === 0 && filteredProjects.length >= 3 ? 'lg:col-span-5' : ''
                   }`}
                 >

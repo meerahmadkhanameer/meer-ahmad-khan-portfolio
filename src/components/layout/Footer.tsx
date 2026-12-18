@@ -35,7 +35,7 @@ export function Footer() {
   return (
     <footer className="section-energy-seam relative overflow-hidden bg-transparent pb-10 pt-14 text-gray-300">
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="relative overflow-hidden rounded-3xl border border-white/[0.085] bg-[#07080b]/94 p-7 shadow-elevated sm:p-10 lg:p-12">
+        <div className="card-premium relative overflow-hidden rounded-3xl p-6 shadow-elevated sm:p-10 lg:p-12">
           {/* Subtle Ambient Corner Light */}
           <div
             className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full opacity-25"

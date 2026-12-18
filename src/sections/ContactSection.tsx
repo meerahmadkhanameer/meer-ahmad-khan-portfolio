@@ -96,17 +96,17 @@ export function ContactSection() {
   return (
     <section
       id="contact"
-      className="section-energy-seam relative bg-[#08090c]/32 py-20 lg:py-28"
+      className="section-energy-seam relative bg-transparent py-14 sm:py-20 lg:py-28"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-14">
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
           {/* Left Info Column */}
           <div className="min-w-0 lg:col-span-5">
             <Reveal>
-              <span className="font-mono text-xs font-semibold tracking-[0.18em] text-yellow-400 uppercase">
+              <span className="section-eyebrow">
                 09 · Contact &amp; Inquiries
               </span>
-              <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl lg:leading-[1.08]">
+              <h2 className="mt-3.5 font-display text-[1.75rem] font-extrabold leading-[1.1] tracking-tight text-white sm:text-4xl lg:text-5xl">
                 Have a product in mind?{' '}
                 <span className="text-gradient-brand">Let&apos;s build it.</span>
               </h2>
@@ -228,7 +228,7 @@ export function ContactSection() {
               <form
                 onSubmit={handleSubmit}
                 noValidate
-                className="card-premium rounded-3xl p-6 sm:p-8"
+                className="card-premium rounded-2xl p-5 sm:rounded-3xl sm:p-8"
               >
                 {/* Honeypot Spam Trap */}
                 <div className="hidden" aria-hidden="true">
@@ -375,14 +375,14 @@ export function ContactSection() {
                   </div>
                 )}
 
-                <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
+                <div className="mt-6 flex flex-col-reverse items-start justify-between gap-4 sm:flex-row sm:flex-wrap sm:items-center">
                   <p className="font-mono text-[11px] text-gray-400">
                     Validated via Node.js + Zod · Rate-limited &amp; spam-protected
                   </p>
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="btn-primary-pill text-sm disabled:cursor-not-allowed disabled:opacity-70"
+                    className="btn-primary-pill w-full justify-center text-sm disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto sm:justify-start"
                   >
                     <span>{submitting ? 'Sending...' : 'Send Message'}</span>
                     <span className="flex h-7 w-7 items-center justify-center rounded-full bg-gray-950 text-white">

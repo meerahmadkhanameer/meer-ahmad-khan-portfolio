@@ -28,16 +28,16 @@ export function SkillsSection() {
   return (
     <section
       id="skills"
-      className="section-energy-seam relative bg-[#08090c]/32 py-20 lg:py-28"
+      className="section-energy-seam relative bg-transparent py-14 sm:py-20 lg:py-28"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
-          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end lg:gap-6">
             <div>
-              <span className="font-mono text-xs font-semibold tracking-[0.18em] text-yellow-400 uppercase">
+              <span className="section-eyebrow">
                 03 · Verified Technical Skills
               </span>
-              <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+              <h2 className="mt-3.5 font-display text-[1.75rem] font-extrabold leading-[1.12] tracking-tight text-white sm:text-4xl">
                 Tools &amp; technologies backed by{' '}
                 <span className="text-gradient-brand">real credentials</span>.
               </h2>
@@ -49,11 +49,11 @@ export function SkillsSection() {
           </div>
         </Reveal>
 
-        {/* Interactive Category Filter */}
+        {/* Interactive Category Filter — Horizontal Scroll Rail on Mobile, Wrapped on Tablet/Desktop */}
         <div
           role="tablist"
           aria-label="Filter technical skills by category"
-          className="mt-9 flex flex-wrap gap-2"
+          className="no-scrollbar -mx-4 mt-7 flex gap-2 overflow-x-auto px-4 pb-1 sm:mt-9 md:mx-0 md:flex-wrap md:overflow-visible md:px-0 md:pb-0"
         >
           {CATEGORIES.map((category) => {
             const isSelected = activeCategory === category;
@@ -64,10 +64,10 @@ export function SkillsSection() {
                 type="button"
                 aria-selected={isSelected}
                 onClick={() => setActiveCategory(category)}
-                className={`relative rounded-full px-4 py-2 text-xs font-semibold transition-colors sm:text-sm ${
+                className={`relative shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-xs font-semibold transition-colors sm:text-sm ${
                   isSelected
                     ? 'text-gray-950'
-                    : 'border border-white/10 bg-[#101114]/85 text-gray-300 hover:border-yellow-400/40 hover:text-white'
+                    : 'border border-white/10 bg-[#0d0e12]/90 text-gray-300 hover:border-yellow-400/40 hover:text-white'
                 }`}
               >
                 {isSelected && (
@@ -86,7 +86,7 @@ export function SkillsSection() {
         {/* Skills Grid */}
         <motion.div
           layout
-          className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+          className="mt-6 grid gap-3.5 min-[480px]:grid-cols-2 sm:mt-8 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4"
         >
           <AnimatePresence mode="popLayout">
             {filteredSkills.map((skill) => (

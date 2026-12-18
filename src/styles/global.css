@@ -60,20 +60,56 @@
 }
 
 .glass-panel-dark {
-  background: linear-gradient(165deg, hsla(240, 7%, 6.8%, 0.93), hsla(240, 10%, 3.2%, 0.97));
-  border: 1px solid hsla(0, 0%, 100%, 0.095);
-  box-shadow: inset 0 1px 0 hsla(0, 0%, 100%, 0.06), 0 26px 58px -18px rgba(0, 0, 0, 0.95);
+  background: linear-gradient(165deg, hsla(240, 8%, 7.4%, 0.90), hsla(240, 11%, 3.0%, 0.96));
+  border: 1px solid hsla(0, 0%, 100%, 0.11);
+  border-top-color: hsla(0, 0%, 100%, 0.16);
+  box-shadow: inset 0 1px 0 hsla(0, 0%, 100%, 0.08), 0 26px 58px -18px rgba(0, 0, 0, 0.95);
 }
 
-/* Studio Matte Charcoal Card with Restrained Yellow Hover Sheen */
+/* Architectural Section Eyebrow Pill */
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  border: 1px solid hsla(48, 96%, 53%, 0.24);
+  background: hsla(240, 8%, 7.5%, 0.88);
+  padding: 0.32rem 0.78rem;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: hsl(48 96% 58%);
+  box-shadow: inset 0 1px 0 hsla(0, 0%, 100%, 0.05);
+}
+
+/* Hide scrollbars gracefully on mobile horizontal filter rails */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Studio Matte Charcoal Card with Specular Top Highlight & Yellow Hover Sheen */
 .card-premium {
   position: relative;
-  background: linear-gradient(168deg, hsla(240, 7%, 7.6%, 0.92), hsla(240, 10%, 3.8%, 0.96));
-  border: 1px solid hsla(0, 0%, 100%, 0.08);
-  box-shadow: inset 0 1px 0 hsla(0, 0%, 100%, 0.05), 0 24px 52px -22px rgba(0, 0, 0, 0.95);
+  background: linear-gradient(170deg, hsla(240, 8%, 7.8%, 0.88), hsla(240, 10%, 3.4%, 0.95));
+  border: 1px solid hsla(0, 0%, 100%, 0.085);
+  border-top-color: hsla(0, 0%, 100%, 0.14);
+  box-shadow: inset 0 1px 0 hsla(0, 0%, 100%, 0.065), 0 24px 52px -22px rgba(0, 0, 0, 0.95);
   transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 0.36s cubic-bezier(0.22, 1, 0.36, 1),
     border-color 0.36s ease;
+}
+
+@media (min-width: 1024px) {
+  .card-premium {
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
 }
 
 .card-premium::before {

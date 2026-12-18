@@ -32,6 +32,15 @@ export function Navbar() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [mobileOpen]);
+
   const handleNavClick = (id: string) => {
     setMobileOpen(false);
     scrollToSection(id);
@@ -40,12 +49,12 @@ export function Navbar() {
   return (
     <header
       className={`fixed left-0 right-0 top-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? 'border-b border-white/[0.08] bg-[#070709]/95 py-3 text-white shadow-soft'
-          : 'border-b border-white/[0.05] bg-[#060709]/70 py-4 text-white'
+        scrolled || mobileOpen
+          ? 'border-b border-white/[0.09] bg-[#050608]/92 py-2.5 text-white shadow-soft backdrop-blur-xl sm:py-3'
+          : 'border-b border-white/[0.05] bg-[#050608]/65 py-3 text-white backdrop-blur-md sm:py-4'
       }`}
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 sm:px-6 lg:px-8">
         {/* Brand Monogram */}
         <a
           href="#home"
@@ -53,19 +62,19 @@ export function Navbar() {
             e.preventDefault();
             handleNavClick('home');
           }}
-          className="group flex items-center gap-3 focus-visible:rounded-xl"
+          className="group flex min-w-0 items-center gap-2.5 focus-visible:rounded-xl sm:gap-3"
         >
           <div
             aria-hidden="true"
-            className="relative flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-[#111216] text-white shadow-soft transition-transform duration-300 group-hover:scale-105 group-hover:border-yellow-400/40"
+            className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/12 bg-[#0e1015] text-white shadow-soft transition-transform duration-300 group-hover:scale-105 group-hover:border-yellow-400/45 sm:h-10 sm:w-10"
           >
-            <span className="font-display text-sm font-extrabold tracking-tight text-white">
+            <span className="font-display text-xs font-extrabold tracking-tight text-white sm:text-sm">
               {PROFILE.initials}
             </span>
             <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full bg-yellow-400 ring-2 ring-[#070709]" />
           </div>
-          <div>
-            <span className="sr-only font-display text-sm font-bold leading-tight text-white sm:not-sr-only sm:block">
+          <div className="min-w-0">
+            <span className="block truncate font-display text-[13px] font-bold leading-tight text-white sm:text-sm">
               {PROFILE.fullName}
             </span>
             <span aria-hidden="true" className="hidden font-mono text-[11px] text-gray-400 sm:block">
@@ -135,7 +144,7 @@ export function Navbar() {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="max-h-[calc(100vh-4.25rem)] overflow-y-auto border-t border-white/10 bg-[#07080b] text-white shadow-elevated transition-all duration-200 xl:hidden">
+        <div className="max-h-[calc(100dvh-3.75rem)] overflow-y-auto border-t border-white/10 bg-[#050609]/98 text-white shadow-elevated backdrop-blur-xl transition-all duration-200 xl:hidden">
           <nav
             aria-label="Mobile Navigation"
             className="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-4 sm:px-6"
@@ -150,7 +159,7 @@ export function Navbar() {
                     e.preventDefault();
                     handleNavClick(item.id);
                   }}
-                  className={`flex items-center justify-between rounded-xl px-4 py-3 text-sm font-medium transition-colors ${
+                  className={`flex min-h-[44px] items-center justify-between rounded-xl px-4 py-2.5 text-sm font-medium transition-colors ${
                     isActive
                       ? 'bg-yellow-400/12 font-semibold text-yellow-400'
                       : 'text-gray-300 hover:bg-white/5 hover:text-white'
@@ -162,10 +171,10 @@ export function Navbar() {
               );
             })}
 
-            <div className="mt-3 flex flex-wrap gap-3 border-t border-white/10 pt-4">
+            <div className="mt-3 grid grid-cols-1 gap-2.5 border-t border-white/10 pt-4 sm:grid-cols-2">
               <a
                 href="/api/resume?download=1"
-                className="btn-outline-pill flex-1 justify-center text-sm"
+                className="btn-outline-pill justify-center text-sm"
               >
                 <Download className="h-4 w-4 text-yellow-400" />
                 Download Resume
@@ -173,7 +182,7 @@ export function Navbar() {
               <button
                 type="button"
                 onClick={() => handleNavClick('contact')}
-                className="btn-primary-pill flex-1 justify-center text-sm"
+                className="btn-primary-pill justify-center text-sm"
               >
                 <span>Contact Me</span>
                 <span className="flex h-6 w-6 items-center justify-center rounded-full bg-gray-950 text-white">

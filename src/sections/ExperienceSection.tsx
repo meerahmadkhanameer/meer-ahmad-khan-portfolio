@@ -40,15 +40,15 @@ export function ExperienceSection() {
   return (
     <section
       id="experience"
-      className="section-energy-seam relative bg-[#050507]/26 py-20 lg:py-28"
+      className="section-energy-seam relative bg-transparent py-14 sm:py-20 lg:py-28"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div className="max-w-2xl">
-            <span className="font-mono text-xs font-semibold tracking-[0.18em] text-yellow-400 uppercase">
+            <span className="section-eyebrow">
               04 · Professional Experience
             </span>
-            <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+            <h2 className="mt-3.5 font-display text-[1.75rem] font-extrabold leading-[1.12] tracking-tight text-white sm:text-4xl">
               Leadership &amp; engineering{' '}
               <span className="text-gradient-brand">timeline</span>.
             </h2>
@@ -59,26 +59,26 @@ export function ExperienceSection() {
           </div>
         </Reveal>
 
-        <div ref={timelineRef} className="relative mt-12 pl-7 sm:pl-10">
+        <div ref={timelineRef} className="relative mt-9 pl-6 sm:mt-12 sm:pl-10">
           {/* Background Rail */}
-          <div className="absolute bottom-2 left-2.5 top-2 w-0.5 bg-gray-800 sm:left-3.5" />
+          <div className="absolute bottom-2 left-2 top-2 w-0.5 bg-gray-800 sm:left-3.5" />
           {/* Animated Scroll Progress Rail */}
           <div
             ref={progressRef}
-            className="absolute bottom-2 left-2.5 top-2 w-0.5 origin-top bg-yellow-400 sm:left-3.5"
+            className="absolute bottom-2 left-2 top-2 w-0.5 origin-top bg-yellow-400 sm:left-3.5"
           />
 
-          <div className="space-y-8">
+          <div className="space-y-6 sm:space-y-8">
             {EXPERIENCE.map((item, idx) => (
               <Reveal key={item.id} delay={idx * 0.08}>
                 <article
-                  className={`card-premium relative rounded-3xl p-6 sm:p-8 ${
+                  className={`card-premium relative rounded-2xl p-5 sm:rounded-3xl sm:p-8 ${
                     item.needsReview ? 'border-dashed border-white/20' : ''
                   }`}
                 >
                   {/* Timeline Node */}
                   <span
-                    className={`absolute -left-[25px] top-8 flex h-4 w-4 items-center justify-center rounded-full ring-4 ring-[#060709] sm:-left-[33px] ${
+                    className={`absolute -left-[22px] top-7 flex h-3.5 w-3.5 items-center justify-center rounded-full ring-4 ring-[#060709] sm:-left-[33px] sm:top-8 sm:h-4 sm:w-4 ${
                       item.needsReview ? 'bg-gray-400' : 'bg-yellow-400'
                     }`}
                   />

@@ -54,10 +54,10 @@ function MarqueeTrack({
           return (
             <div
               key={`${item.name}-${index}`}
-              className="flex shrink-0 items-center gap-3 rounded-2xl border border-white/[0.08] bg-[#101114]/94 px-4 py-2.5 text-white shadow-soft transition-colors duration-300 hover:-translate-y-0.5 hover:border-yellow-400/45 hover:bg-[#14151a]"
+              className="flex shrink-0 items-center gap-2.5 rounded-2xl border border-white/[0.085] border-t-white/[0.14] bg-[#0b0c10]/92 px-3 py-2 text-white shadow-soft transition-colors duration-300 hover:-translate-y-0.5 hover:border-yellow-400/45 hover:bg-[#121319] sm:gap-3 sm:px-4 sm:py-2.5"
             >
-              <div className="flex h-8 w-8 items-center justify-center rounded-xl border border-white/[0.06] bg-[#08090c]">
-                <Icon className={`h-4 w-4 ${item.accent}`} />
+              <div className="flex h-7 w-7 items-center justify-center rounded-xl border border-white/[0.07] bg-[#07080b] sm:h-8 sm:w-8">
+                <Icon className={`h-3.5 w-3.5 sm:h-4 sm:w-4 ${item.accent}`} />
               </div>
               <div>
                 <p className="font-display text-xs font-bold tracking-tight text-white sm:text-sm">
@@ -77,7 +77,7 @@ export function LanguageMarquee() {
   return (
     <div
       aria-label="Verified programming languages and technology stack marquee"
-      className="section-energy-seam relative z-10 border-b border-white/[0.07] bg-[#070709]/42 py-5 text-white"
+      className="section-energy-seam relative z-10 border-b border-white/[0.07] bg-[#040507]/55 py-4 text-white backdrop-blur-[6px] sm:py-5"
     >
       <div className="mx-auto mb-3 flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <span className="font-mono text-[11px] font-semibold tracking-[0.2em] text-yellow-400 uppercase">

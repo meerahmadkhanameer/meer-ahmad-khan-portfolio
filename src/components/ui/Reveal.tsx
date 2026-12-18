@@ -20,32 +20,49 @@ export function Reveal({ children, delay = 0, className = '', y = 14 }: RevealPr
     const el = ref.current;
     if (!el) return;
 
+    const isNearViewport = () => {
+      const rect = el.getBoundingClientRect();
+      const vh = window.innerHeight || 900;
+      return rect.top < vh * 1.15 && rect.bottom > -120;
+    };
+
+    if (isNearViewport()) {
+      setRevealed(true);
+      return;
+    }
+
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
+        if (entries.some((entry) => entry.isIntersecting) || isNearViewport()) {
           setRevealed(true);
           observer.disconnect();
         }
       },
       {
-        rootMargin: '160px 0px 160px 0px',
+        rootMargin: '220px 0px 220px 0px',
         threshold: 0,
       }
     );
 
     observer.observe(el);
 
-    const onAnchorNavigate = () => {
-      // Rely cleanly on async IntersectionObserver re-evaluation without forced mount reflows
-      observer.disconnect();
-      observer.observe(el);
+    const onScrollOrNav = () => {
+      if (isNearViewport()) {
+        setRevealed(true);
+        observer.disconnect();
+      } else {
+        observer.disconnect();
+        observer.observe(el);
+      }
     };
 
-    window.addEventListener('portfolio:anchor-navigate', onAnchorNavigate);
+    window.addEventListener('portfolio:anchor-navigate', onScrollOrNav);
+    window.addEventListener('scroll', onScrollOrNav, { passive: true });
 
     return () => {
       observer.disconnect();
-      window.removeEventListener('portfolio:anchor-navigate', onAnchorNavigate);
+      window.removeEventListener('portfolio:anchor-navigate', onScrollOrNav);
+      window.removeEventListener('scroll', onScrollOrNav);
     };
   }, [revealed]);
 

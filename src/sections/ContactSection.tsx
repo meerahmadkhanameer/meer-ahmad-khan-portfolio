@@ -1,4 +1,4 @@
-import { FormEvent, useState } from 'react';
+import { FormEvent, useEffect, useState } from 'react';
 import {
   AlertCircle,
   ArrowUpRight,
@@ -49,6 +49,32 @@ export function ContactSection() {
     type: 'success' | 'error';
     message: string;
   } | null>(null);
+
+  useEffect(() => {
+    const win = window as Window & {
+      __pendingContactPrefill?: { subject?: string; projectType?: string };
+    };
+    const applyPrefill = (detail?: { subject?: string; projectType?: string }) => {
+      if (!detail) return;
+      setForm((prev) => ({
+        ...prev,
+        subject: detail.subject ?? prev.subject,
+        projectType: detail.projectType ?? prev.projectType,
+      }));
+    };
+
+    if (win.__pendingContactPrefill) {
+      applyPrefill(win.__pendingContactPrefill);
+      delete win.__pendingContactPrefill;
+    }
+
+    const onPrefill = (event: Event) => {
+      applyPrefill((event as CustomEvent<{ subject?: string; projectType?: string }>).detail);
+      delete win.__pendingContactPrefill;
+    };
+    window.addEventListener('portfolio:prefill-contact', onPrefill);
+    return () => window.removeEventListener('portfolio:prefill-contact', onPrefill);
+  }, []);
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -104,7 +130,7 @@ export function ContactSection() {
           <div className="min-w-0 lg:col-span-5">
             <Reveal>
               <span className="section-eyebrow">
-                09 · Contact &amp; Inquiries
+                10 · Contact &amp; Inquiries
               </span>
               <h2 className="mt-3.5 font-display text-[1.75rem] font-extrabold leading-[1.1] tracking-tight text-white sm:text-4xl lg:text-5xl">
                 Have a product in mind?{' '}

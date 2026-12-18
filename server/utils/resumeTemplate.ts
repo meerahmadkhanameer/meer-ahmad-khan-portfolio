@@ -101,10 +101,10 @@ export function buildResumeHtml(): string {
       <div>
         <h1>Meer Ahmad Khan</h1>
         <p class="role">Co-Owner, Nextcollab · Full-Stack, Mobile & Cloud Software Developer</p>
-        <p class="meta">Lahore, Pakistan · <a href="tel:+920358222405">+920358222405</a> · <a href="mailto:meerahmadkhanmeer@gmail.com">meerahmadkhanmeer@gmail.com</a></p>
+        <p class="meta">Lahore, Pakistan · <a href="tel:+923058222405">+923058222405</a> · <a href="mailto:meerahmadkhanmeer@gmail.com">meerahmadkhanmeer@gmail.com</a></p>
       </div>
       <div class="meta meta-links">
-        <div>WhatsApp: <a href="https://wa.me/920358222405">+920358222405</a></div>
+        <div>WhatsApp: <a href="https://wa.me/923058222405">+923058222405</a></div>
         <div>Credly: <a href="https://www.credly.com/users/meerahmadkhan">credly.com/users/meerahmadkhan</a></div>
         <div>LinkedIn: <a href="https://www.linkedin.com/in/meerahmadkhan/">linkedin.com/in/meerahmadkhan</a></div>
       </div>

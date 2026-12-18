@@ -141,3 +141,36 @@ export interface FaqItem {
   question: string;
   answer: string;
 }
+
+export type FreelancePlatformId =
+  | 'fiverr'
+  | 'upwork'
+  | 'freelancer'
+  | 'linkedin'
+  | 'slack'
+  | 'discord';
+
+export interface FreelancePlatform {
+  id: FreelancePlatformId;
+  name: string;
+  engagementType: string;
+  roleFocus: string;
+  description: string;
+  highlights: string[];
+  accentTextClass: string;
+  accentDotClass: string;
+  ctaLabel: string;
+  /** Verified direct profile URL if confirmed publicly; leave empty to route smoothly via invite/contact until customized. */
+  profileUrl?: string;
+  isVerifiedUrl?: boolean;
+  needsReviewNote?: string;
+  prefilledSubject: string;
+}
+
+export interface FreelanceEngagementModel {
+  id: string;
+  label: string;
+  cadence: string;
+  summary: string;
+  deliverables: string[];
+}

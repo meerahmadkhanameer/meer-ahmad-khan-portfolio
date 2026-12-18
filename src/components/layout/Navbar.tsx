@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { ArrowUpRight, Download, Menu, X } from 'lucide-react';
-import { PROFILE } from '@/data/profile';
 import { scrollToSection } from '@/hooks/useLenisScroll';
 import { useActiveSection } from '@/hooks/useActiveSection';
+import { LogoProfilePopover } from '@/components/ui/LogoProfilePopover';
 
 const NAV_ITEMS = [
   { id: 'home', label: 'Home' },
@@ -11,7 +11,8 @@ const NAV_ITEMS = [
   { id: 'skills', label: 'Skills' },
   { id: 'experience', label: 'Experience' },
   { id: 'projects', label: 'Projects' },
-  { id: 'certifications', label: 'Certifications' },
+  { id: 'certifications', label: 'Certificates' },
+  { id: 'freelance', label: 'Freelance' },
   { id: 'contact', label: 'Contact' },
 ];
 
@@ -55,36 +56,11 @@ export function Navbar() {
       }`}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 sm:px-6 lg:px-8">
-        {/* Brand Monogram */}
-        <a
-          href="#home"
-          onClick={(e) => {
-            e.preventDefault();
-            handleNavClick('home');
-          }}
-          className="group flex min-w-0 items-center gap-2.5 focus-visible:rounded-xl sm:gap-3"
-        >
-          <div
-            aria-hidden="true"
-            className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/12 bg-[#0e1015] text-white shadow-soft transition-transform duration-300 group-hover:scale-105 group-hover:border-yellow-400/45 sm:h-10 sm:w-10"
-          >
-            <span className="font-display text-xs font-extrabold tracking-tight text-white sm:text-sm">
-              {PROFILE.initials}
-            </span>
-            <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full bg-yellow-400 ring-2 ring-[#070709]" />
-          </div>
-          <div className="min-w-0">
-            <span className="block truncate font-display text-[13px] font-bold leading-tight text-white sm:text-sm">
-              {PROFILE.fullName}
-            </span>
-            <span aria-hidden="true" className="hidden font-mono text-[11px] text-gray-400 sm:block">
-              @{PROFILE.handle}
-            </span>
-          </div>
-        </a>
+        {/* Interactive Logo Face Avatar & Profile Popover Trigger */}
+        <LogoProfilePopover placement="bottom" variant="header" />
 
         {/* Desktop Nav */}
-        <nav aria-label="Primary Navigation" className="hidden items-center gap-1.5 rounded-full border border-white/[0.07] bg-white/[0.025] p-1 xl:flex">
+        <nav aria-label="Primary Navigation" className="hidden items-center gap-0.5 rounded-full border border-white/[0.07] bg-white/[0.025] p-1 xl:flex">
           {NAV_ITEMS.map((item) => {
             const isActive = activeId === item.id;
             return (
@@ -96,7 +72,7 @@ export function Navbar() {
                   e.preventDefault();
                   handleNavClick(item.id);
                 }}
-                className={`nav-link-underline rounded-full px-3 py-1.5 text-xs font-medium transition-all ${
+                className={`nav-link-underline whitespace-nowrap rounded-full px-2.5 py-1.5 text-[11.5px] font-medium transition-all ${
                   isActive
                     ? 'bg-white/[0.09] font-semibold text-white shadow-soft'
                     : 'text-gray-400 hover:bg-white/[0.04] hover:text-white'

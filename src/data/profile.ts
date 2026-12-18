@@ -2,6 +2,8 @@ import {
   CredlyBadge,
   ExperienceItem,
   FaqItem,
+  FreelanceEngagementModel,
+  FreelancePlatform,
   ProcessStage,
   ProfileIdentity,
   ProjectItem,
@@ -82,9 +84,9 @@ export const PROFILE: ProfileIdentity = {
     github: 'https://github.com/meerahmadkhan',
     website: 'https://www.credly.com/users/meerahmadkhan',
     email: 'meerahmadkhanmeer@gmail.com',
-    phone: '+920358222405',
-    whatsapp: '+920358222405',
-    whatsappUrl: `https://wa.me/920358222405?text=${encodeURIComponent(
+    phone: '+923058222405',
+    whatsapp: '+923058222405',
+    whatsappUrl: `https://wa.me/923058222405?text=${encodeURIComponent(
       WHATSAPP_PREFILLED_MESSAGE
     )}`,
   },
@@ -812,6 +814,155 @@ export const FAQS: FaqItem[] = [
   {
     question: 'How can we start a conversation about a project or engineering role?',
     answer:
-      'Use the contact form below, message me directly on WhatsApp (+920358222405), call +920358222405, or email meerahmadkhanmeer@gmail.com to share your timeline, project type, and goals.',
+      'Use the contact form below, message me directly on WhatsApp (+923058222405), call +923058222405, or email meerahmadkhanmeer@gmail.com to share your timeline, project type, and goals.',
+  },
+];
+
+/**
+ * Editable Freelance Marketplaces & Collaboration Channels.
+ * Replace empty `profileUrl` values with your public Fiverr, Upwork, Freelancer, Slack,
+ * or Discord links whenever ready; until customized, platform cards route cleanly to verified direct inquiries.
+ */
+export const FREELANCE_PLATFORMS: FreelancePlatform[] = [
+  {
+    id: 'fiverr',
+    name: 'Fiverr',
+    engagementType: 'Fixed-Scope Gigs & MVPs',
+    roleFocus: 'Full-Stack Web, UI/UX & AI Workflows',
+    description:
+      'Structured milestone packages for SaaS landing pages, custom React dashboards, REST API backends, and AI automation pipelines.',
+    highlights: ['Clear Sprint Milestones', 'Fast Turnaround MVPs', 'API & Bot Integrations'],
+    accentTextClass: 'text-emerald-400',
+    accentDotClass: 'bg-emerald-400',
+    ctaLabel: 'Request Fiverr Custom Order',
+    profileUrl: '',
+    needsReviewNote: 'Set your verified Fiverr profile/gig URL in src/data/profile.ts',
+    prefilledSubject: 'Fiverr Fixed-Scope Project Inquiry',
+  },
+  {
+    id: 'upwork',
+    name: 'Upwork',
+    engagementType: 'Hourly & Milestone Contracts',
+    roleFocus: 'Full-Stack, React Native & DevOps',
+    description:
+      'Long-term product engineering contracts covering React, TypeScript, Node.js, Django, Flutter mobile builds, and containerized deployments.',
+    highlights: ['Contract & Retainer Ready', 'Clean Architecture Audits', 'CI/CD & Cloud Delivery'],
+    accentTextClass: 'text-green-400',
+    accentDotClass: 'bg-green-400',
+    ctaLabel: 'Start Upwork Contract Discussion',
+    profileUrl: '',
+    needsReviewNote: 'Set your verified Upwork profile URL in src/data/profile.ts',
+    prefilledSubject: 'Upwork Contract / Retainer Opportunity',
+  },
+  {
+    id: 'freelancer',
+    name: 'Freelancer',
+    engagementType: 'Scoped Builds & Milestones',
+    roleFocus: 'Custom Software & Automation Systems',
+    description:
+      'End-to-end delivery for database-backed web portals, cross-platform mobile apps, third-party API integrations, and performance tuning.',
+    highlights: ['Milestone Escrow Friendly', 'Cross-Platform Apps', 'Database & Backend APIs'],
+    accentTextClass: 'text-sky-400',
+    accentDotClass: 'bg-sky-400',
+    ctaLabel: 'Inquire for Scoped Milestone',
+    profileUrl: '',
+    needsReviewNote: 'Set your verified Freelancer profile URL in src/data/profile.ts',
+    prefilledSubject: 'Freelancer Milestone Project Scope',
+  },
+  {
+    id: 'linkedin',
+    name: 'LinkedIn',
+    engagementType: 'Direct Consulting & Roles',
+    roleFocus: 'Founder Partner · Full-Stack Leadership',
+    description:
+      'Connect directly on my verified LinkedIn profile for technical leadership partnerships, full-time roles, or product advisory with Nextcollab.',
+    highlights: ['Verified Public Profile', 'Direct Messaging & Hiring', 'Nextcollab Partnerships'],
+    accentTextClass: 'text-yellow-400',
+    accentDotClass: 'bg-yellow-400',
+    ctaLabel: 'Connect on LinkedIn',
+    profileUrl: 'https://www.linkedin.com/in/meerahmadkhan/',
+    isVerifiedUrl: true,
+    prefilledSubject: 'LinkedIn Technical Collaboration Inquiry',
+  },
+  {
+    id: 'slack',
+    name: 'Slack',
+    engagementType: 'Client Channels & Async Syncs',
+    roleFocus: 'Dedicated Team Workspace Integration',
+    description:
+      'Seamless onboarding into your engineering team’s Slack workspace for daily async updates, PR reviews, CI alerts, and release coordination.',
+    highlights: ['Daily Async Visibility', 'GitHub & CI Webhooks', 'Direct Engineering Threading'],
+    accentTextClass: 'text-amber-300',
+    accentDotClass: 'bg-amber-400',
+    ctaLabel: 'Request Slack Workspace Join',
+    profileUrl: '',
+    needsReviewNote: 'Share workspace invite email via WhatsApp or the inquiry form',
+    prefilledSubject: 'Slack Channel Collaboration Invite',
+  },
+  {
+    id: 'discord',
+    name: 'Discord',
+    engagementType: 'Voice Huddles & Live Pairing',
+    roleFocus: 'Real-Time Debugging & Demos',
+    description:
+      'Rapid screen-sharing sessions, live prototype walkthroughs, architecture reviews, and developer community collaboration on Discord.',
+    highlights: ['Screen-Share Demos', 'Live Architecture Reviews', 'Rapid Iteration Calls'],
+    accentTextClass: 'text-indigo-300',
+    accentDotClass: 'bg-indigo-400',
+    ctaLabel: 'Request Discord Handle / Invite',
+    profileUrl: '',
+    needsReviewNote: 'Request Discord handle or server invite via contact/WhatsApp',
+    prefilledSubject: 'Discord Live Sync & Collaboration',
+  },
+];
+
+export const FREELANCE_ENGAGEMENT_MODELS: FreelanceEngagementModel[] = [
+  {
+    id: 'mvp-sprint',
+    label: 'Fixed-Price MVP',
+    cadence: 'Milestone-Based Delivery',
+    summary:
+      'Best for founders launching a scoped v1 web application, cross-platform mobile build, or automated AI workflow from scratch.',
+    deliverables: [
+      'Figma architecture wireframes & milestone roadmap',
+      'Full-stack React / Node.js or React Native / Flutter codebase',
+      'Dockerized staging preview, tests & Vercel/cloud deployment',
+    ],
+  },
+  {
+    id: 'hourly-retainer',
+    label: 'Ongoing Retainer',
+    cadence: 'Weekly Engineering Velocity',
+    summary:
+      'Embedded full-stack & mobile engineering capacity alongside your product team inside Slack, Discord, GitHub, or Upwork contracts.',
+    deliverables: [
+      'Dedicated Slack/Discord workspace communication & async updates',
+      'Clean pull requests, TypeScript rigor & API performance tuning',
+      'Continuous CI/CD releases and production observability',
+    ],
+  },
+  {
+    id: 'ai-automation',
+    label: 'AI & Workflow Build',
+    cadence: 'Targeted Technical Integration',
+    summary:
+      'Practical integration of LLM workflows, automated lead/operations pipelines, webhooks, and custom Python or Node.js automation services.',
+    deliverables: [
+      'Custom REST webhook orchestration & schema validation',
+      'Reliable prompt/pipeline orchestration with error handling',
+      'Interactive dashboard controls & clean documentation',
+    ],
+  },
+  {
+    id: 'ux-overhaul',
+    label: 'UI/UX & Frontend Craft',
+    cadence: 'Rapid Experience Upgrade',
+    summary:
+      'Transform existing products with responsive mobile ergonomics, fluid Framer Motion/GSAP interactions, accessibility, and Core Web Vitals optimization.',
+    deliverables: [
+      'Design system tokens, dark/glass surfaces & mobile-first grids',
+      'Smooth GPU-composited motion & Three.js visual accents',
+      'Production accessibility & responsive QA across viewports',
+    ],
   },
 ];

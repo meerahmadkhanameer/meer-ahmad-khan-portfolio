@@ -44,6 +44,11 @@ const CertificationsSection = lazy(() =>
     default: m.CertificationsSection,
   }))
 );
+const FreelanceSection = lazy(() =>
+  import('@/sections/FreelanceSection').then((m) => ({
+    default: m.FreelanceSection,
+  }))
+);
 const ProcessSection = lazy(() =>
   import('@/sections/ProcessSection').then((m) => ({ default: m.ProcessSection }))
 );
@@ -189,6 +194,7 @@ export function App() {
         <DeferredSection id="experience" Component={ExperienceSection} />
         <DeferredSection id="projects" Component={ProjectsSection} />
         <DeferredSection id="certifications" Component={CertificationsSection} />
+        <DeferredSection id="freelance" Component={FreelanceSection} />
         <DeferredSection id="process" Component={ProcessSection} />
         <DeferredSection id="ecosystem" Component={TechShowcaseSection} />
         <DeferredSection id="contact" Component={ContactSection} />

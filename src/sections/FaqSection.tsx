@@ -19,7 +19,7 @@ export function FaqSection() {
             <div className="lg:sticky lg:top-28">
               <Reveal>
                 <span className="section-eyebrow">
-                  10 · Frequently Asked Questions
+                  11 · Frequently Asked Questions
                 </span>
                 <h2 className="mt-3.5 font-display text-[1.75rem] font-extrabold leading-[1.12] tracking-tight text-white sm:text-4xl lg:text-5xl">
                   Questions,{' '}

@@ -59,9 +59,23 @@ export function scrollToSection(id: string) {
           window.dispatchEvent(new CustomEvent('portfolio:anchor-navigate', { detail: id }));
         },
       });
+      // Adjust target once deferred sections finish expanding into full height
+      window.setTimeout(() => {
+        const current = document.getElementById(id);
+        if (current && Math.abs(current.getBoundingClientRect().top - 84) > 36) {
+          lenis.scrollTo(current, { offset: -84, duration: 0.45 });
+        }
+      }, 240);
     } else {
       const top = target.getBoundingClientRect().top + window.scrollY - 84;
       window.scrollTo({ top, behavior: 'smooth' });
+      window.setTimeout(() => {
+        const current = document.getElementById(id);
+        if (current && Math.abs(current.getBoundingClientRect().top - 84) > 36) {
+          const settledTop = current.getBoundingClientRect().top + window.scrollY - 84;
+          window.scrollTo({ top: settledTop, behavior: 'smooth' });
+        }
+      }, 240);
     }
     return true;
   };

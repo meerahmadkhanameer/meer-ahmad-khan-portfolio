@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import { PROFILE } from '@/data/profile';
 import { scrollToSection } from '@/hooks/useLenisScroll';
+import { LogoProfilePopover } from '@/components/ui/LogoProfilePopover';
 
 const QUICK_LINKS = [
   { id: 'home', label: 'Home' },
@@ -17,7 +18,8 @@ const QUICK_LINKS = [
   { id: 'skills', label: 'Skills' },
   { id: 'experience', label: 'Experience' },
   { id: 'projects', label: 'Projects' },
-  { id: 'certifications', label: 'Certifications' },
+  { id: 'certifications', label: 'Certificates' },
+  { id: 'freelance', label: 'Freelance' },
   { id: 'contact', label: 'Contact' },
 ];
 
@@ -33,17 +35,19 @@ export function Footer() {
   };
 
   return (
-    <footer className="section-energy-seam relative overflow-hidden bg-transparent pb-10 pt-14 text-gray-300">
+    <footer className="section-energy-seam relative overflow-x-clip bg-transparent pb-10 pt-14 text-gray-300">
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="card-premium relative overflow-hidden rounded-3xl p-6 shadow-elevated sm:p-10 lg:p-12">
-          {/* Subtle Ambient Corner Light */}
-          <div
-            className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full opacity-25"
-            style={{
-              background:
-                'radial-gradient(circle, hsla(48, 96%, 53%, 0.14) 0%, hsla(0, 0%, 100%, 0.04) 42%, transparent 70%)',
-            }}
-          />
+        <div className="card-premium relative overflow-visible rounded-3xl p-6 shadow-elevated sm:p-10 lg:p-12">
+          {/* Subtle Ambient Corner Light Clipped Cleanly Inside Decorative Layer */}
+          <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-3xl">
+            <div
+              className="absolute -right-24 -top-24 h-72 w-72 rounded-full opacity-25"
+              style={{
+                background:
+                  'radial-gradient(circle, hsla(48, 96%, 53%, 0.14) 0%, hsla(0, 0%, 100%, 0.04) 42%, transparent 70%)',
+              }}
+            />
+          </div>
 
           {/* Top Editorial CTA Row */}
           <div className="relative flex flex-col justify-between gap-6 border-b border-white/[0.08] pb-9 lg:flex-row lg:items-center">
@@ -83,24 +87,9 @@ export function Footer() {
 
           {/* Main Footer Grid */}
           <div className="relative mt-10 grid gap-8 md:grid-cols-2 lg:grid-cols-12 lg:gap-10">
-            {/* Identity */}
+            {/* Interactive Identity & Profile Popover Trigger */}
             <div className="md:col-span-2 lg:col-span-5">
-              <div className="flex items-center gap-3">
-                <div className="relative flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-[#121318]">
-                  <span className="font-display text-base font-extrabold text-white">
-                    {PROFILE.initials}
-                  </span>
-                  <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full bg-yellow-400" />
-                </div>
-                <div>
-                  <p className="font-display text-base font-bold text-white">
-                    {PROFILE.fullName}
-                  </p>
-                  <p className="font-mono text-xs text-gray-400">
-                    {PROFILE.roleTitle} · @{PROFILE.handle}
-                  </p>
-                </div>
-              </div>
+              <LogoProfilePopover placement="top" variant="footer" />
 
               <p className="mt-5 max-w-md text-sm leading-relaxed text-gray-400">
                 {PROFILE.shortIntro}

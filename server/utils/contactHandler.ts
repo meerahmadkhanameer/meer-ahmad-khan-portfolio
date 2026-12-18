@@ -126,7 +126,7 @@ export async function processContactSubmission(rawBody: unknown): Promise<Contac
       body: {
         ok: false,
         error:
-          'Unable to deliver your message right now. Please message on WhatsApp (+920358222405) or email meerahmadkhanmeer@gmail.com.',
+          'Unable to deliver your message right now. Please message on WhatsApp (+923058222405) or email meerahmadkhanmeer@gmail.com.',
       },
     };
   }

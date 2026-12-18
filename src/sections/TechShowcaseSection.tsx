@@ -23,7 +23,7 @@ export function TechShowcaseSection() {
           <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end lg:gap-6">
             <div className="max-w-2xl">
               <span className="section-eyebrow">
-                08 · Technology Ecosystem
+                09 · Technology Ecosystem
               </span>
               <h2 className="mt-3.5 font-display text-[1.75rem] font-extrabold leading-[1.12] tracking-tight text-white sm:text-4xl">
                 Modern stack.{' '}

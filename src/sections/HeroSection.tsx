@@ -23,6 +23,16 @@ const EarthNetworkWebGLBackground = lazy(() =>
   }))
 );
 
+const GLOBAL_CLIENT_COUNTRIES = [
+  { name: 'Canada', desktopClass: 'left-3 top-[14%]', anim: 'animate-float-y', accent: 'bg-sky-400' },
+  { name: 'USA', desktopClass: 'left-2 top-[34%]', anim: 'animate-float-y-delayed', accent: 'bg-yellow-400' },
+  { name: 'United Kingdom', desktopClass: 'right-2 top-[34%]', anim: 'animate-float-diagonal', accent: 'bg-yellow-400' },
+  { name: 'Netherlands', desktopClass: 'right-2 top-[56%]', anim: 'animate-float-y', accent: 'bg-sky-400' },
+  { name: 'Germany', desktopClass: 'left-3 bottom-[20%]', anim: 'animate-float-diagonal', accent: 'bg-yellow-400' },
+  { name: 'France', desktopClass: 'left-8 bottom-[7%]', anim: 'animate-float-y', accent: 'bg-sky-400' },
+  { name: 'European Hubs', desktopClass: 'right-4 bottom-[8%]', anim: 'animate-float-y-delayed', accent: 'bg-yellow-400' },
+];
+
 export function HeroSection() {
   const [specialtyIdx, setSpecialtyIdx] = useState(0);
   const [pureBackdropView, setPureBackdropView] = useState(false);
@@ -263,32 +273,55 @@ export function HeroSection() {
           </div>
         </div>
 
-        {/* Right Open Orbital Aperture Framing Clean Realistic 3D Earth */}
+        {/* Right Open Orbital Aperture Framing Large 3D Technological Earth */}
         <div className="relative min-w-0 lg:col-span-6">
           <div
             ref={earthFrameRef}
             id="hero-earth-frame"
             className="relative mx-auto aspect-[4/3.8] w-full max-w-[366px] sm:aspect-[4/3.5] sm:max-w-[540px] lg:aspect-square lg:max-w-[588px]"
           >
-            {/* Compact Nextcollab Global Client Presence Card */}
-            <div className="glass-panel-dark pointer-events-auto absolute bottom-2 right-2 z-20 inline-flex max-w-[295px] items-center gap-2.5 rounded-full border border-white/12 px-3.5 py-2 shadow-elevated sm:bottom-3 sm:right-3">
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-yellow-400 text-gray-950">
-                <Globe2 className="h-3.5 w-3.5" />
-              </span>
-              <div className="min-w-0">
-                <div className="flex items-center gap-1.5">
-                  <p className="truncate font-display text-[11px] font-bold text-white">
-                    Nextcollab
-                  </p>
-                  <span className="inline-flex items-center gap-1 rounded-full bg-yellow-400/15 px-1.5 py-0.5 font-mono text-[8.5px] font-semibold text-yellow-300">
-                    <span className="h-1.5 w-1.5 rounded-full bg-yellow-400" />
-                    GLOBAL
-                  </span>
+            {/* Compact Nextcollab Square-Style Glassmorphic HUD Card */}
+            <div className="glass-panel-dark pointer-events-auto absolute left-1/2 top-2 z-20 inline-flex w-max max-w-[calc(100%-1rem)] -translate-x-1/2 items-center justify-between gap-2 rounded-2xl border border-white/12 px-2.5 py-1.5 shadow-elevated sm:left-auto sm:right-3 sm:top-3 sm:translate-x-0 sm:gap-2.5 sm:px-3 sm:py-2">
+              <div className="flex min-w-0 items-center gap-2">
+                <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-yellow-400 text-gray-950 sm:h-7 sm:w-7">
+                  <Globe2 className="h-3.5 w-3.5" />
                 </div>
-                <p className="truncate text-[10px] text-gray-300">
-                  Clients across USA, Canada, UK &amp; Europe
-                </p>
+                <div className="min-w-0">
+                  <p className="whitespace-nowrap font-mono text-[9.5px] font-semibold text-white sm:text-[11px]">
+                    nextcollab.deploy(&apos;global&apos;)
+                  </p>
+                  <p className="whitespace-nowrap text-[8.5px] text-gray-400 sm:text-[10px]">
+                    Global Client Reach · Active
+                  </p>
+                </div>
               </div>
+              <span className="shrink-0 whitespace-nowrap rounded-full border border-yellow-400/30 bg-yellow-400/10 px-1.5 py-0.5 font-mono text-[8px] font-bold text-yellow-300 sm:px-2 sm:text-[8.5px]">
+                ORBIT LIVE
+              </span>
+            </div>
+
+            {/* Subtle Floating Global Client Country Indicators Around the Globe (Desktop & Tablet) */}
+            {GLOBAL_CLIENT_COUNTRIES.map((country) => (
+              <div
+                key={country.name}
+                className={`${country.desktopClass} ${country.anim} glass-panel-dark absolute z-20 hidden items-center gap-1.5 rounded-full border border-white/10 px-2.5 py-1 text-[10px] font-medium tracking-wide text-gray-100 shadow-soft sm:inline-flex`}
+              >
+                <span className={`h-1.5 w-1.5 rounded-full ${country.accent} shadow-[0_0_8px_currentColor]`} />
+                <span>{country.name}</span>
+              </div>
+            ))}
+
+            {/* Clean Compact Global Country Strip (Mobile Only, Non-Overlapping Bottom Band) */}
+            <div className="pointer-events-none absolute bottom-1.5 left-1.5 right-1.5 z-20 flex flex-wrap justify-center gap-1.5 sm:hidden">
+              {GLOBAL_CLIENT_COUNTRIES.map((country) => (
+                <span
+                  key={country.name}
+                  className="glass-panel-dark inline-flex items-center gap-1 rounded-full border border-white/10 px-2 py-0.5 text-[9px] font-medium text-gray-100"
+                >
+                  <span className={`h-1.5 w-1.5 rounded-full ${country.accent}`} />
+                  <span>{country.name}</span>
+                </span>
+              ))}
             </div>
           </div>
         </div>

@@ -93,6 +93,10 @@ const EARTH_FRAGMENT_SHADER = /* glsl */ `
     // Subtle twilight blue refraction near terminator
     surface += vec3(0.14, 0.38, 0.82) * twilightBand * 0.14 * uTexMix;
 
+    // Subtle delicate oceanic-shoreline luminescence (clean & grid-free subtle tech feel)
+    float shorelineLuminance = smoothstep(0.22, 0.50, maskTex.r) * (1.0 - smoothstep(0.50, 0.82, maskTex.r));
+    surface += vec3(0.20, 0.68, 0.98) * shorelineLuminance * (0.14 + 0.16 * dayFactor) * uTexMix;
+
     // Realistic ocean specular reflection along upper sunlit seas
     vec3 halfVec = normalize(sunDir + vDir);
     float spec = pow(max(dot(nWorld, halfVec), 0.0), 46.0);
@@ -326,28 +330,29 @@ function latLonToVec3(latDeg: number, lonDeg: number, radius: number): THREE.Vec
 // Nextcollab client presence locations (USA, Canada, UK, European hubs — no connecting lines)
 const CLIENT_LOCATIONS: Array<{ lat: number; lon: number; size: number; hero: number }> = [
   // USA
-  { lat: 40.71, lon: -74.01, size: 7.4, hero: 1 },   // New York (hero flare)
-  { lat: 37.77, lon: -122.42, size: 4.8, hero: 0 },  // San Francisco
-  { lat: 41.88, lon: -87.63, size: 4.4, hero: 0 },   // Chicago
-  { lat: 30.27, lon: -97.74, size: 4.2, hero: 0 },   // Austin
-  { lat: 34.05, lon: -118.24, size: 4.5, hero: 0 },  // Los Angeles
+  { lat: 40.71, lon: -74.01, size: 7.8, hero: 1 },   // New York (hero flare)
+  { lat: 37.77, lon: -122.42, size: 5.2, hero: 0 },  // San Francisco
+  { lat: 41.88, lon: -87.63, size: 4.6, hero: 0 },   // Chicago
+  { lat: 30.27, lon: -97.74, size: 4.4, hero: 0 },   // Austin
+  { lat: 34.05, lon: -118.24, size: 4.8, hero: 0 },  // Los Angeles
   // Canada
-  { lat: 43.65, lon: -79.38, size: 5.0, hero: 0 },   // Toronto
-  { lat: 49.28, lon: -123.12, size: 4.4, hero: 0 },  // Vancouver
-  { lat: 45.50, lon: -73.57, size: 4.2, hero: 0 },   // Montreal
-  // UK
-  { lat: 51.51, lon: -0.13, size: 7.2, hero: 1 },    // London (hero flare)
-  { lat: 53.48, lon: -2.24, size: 4.2, hero: 0 },    // Manchester
-  // Europe
-  { lat: 48.86, lon: 2.35, size: 4.8, hero: 0 },     // Paris
-  { lat: 52.52, lon: 13.40, size: 4.8, hero: 0 },    // Berlin
-  { lat: 52.37, lon: 4.90, size: 4.5, hero: 0 },     // Amsterdam
-  { lat: 47.37, lon: 8.54, size: 4.4, hero: 0 },     // Zurich
-  { lat: 59.33, lon: 18.07, size: 4.2, hero: 0 },    // Stockholm
-  { lat: 40.42, lon: -3.70, size: 4.2, hero: 0 },    // Madrid
-  // Home base / global operations
-  { lat: 31.52, lon: 74.35, size: 5.2, hero: 0 },    // Lahore
-  { lat: 25.20, lon: 55.27, size: 4.6, hero: 0 },    // Dubai
+  { lat: 43.65, lon: -79.38, size: 5.6, hero: 0 },   // Toronto
+  { lat: 49.28, lon: -123.12, size: 4.8, hero: 0 },  // Vancouver
+  { lat: 45.50, lon: -73.57, size: 4.5, hero: 0 },   // Montreal
+  // United Kingdom
+  { lat: 51.51, lon: -0.13, size: 7.6, hero: 1 },    // London (hero flare)
+  { lat: 53.48, lon: -2.24, size: 4.5, hero: 0 },    // Manchester
+  // Germany, France, Netherlands & Europe
+  { lat: 52.52, lon: 13.40, size: 5.8, hero: 0 },    // Berlin
+  { lat: 48.14, lon: 11.58, size: 4.6, hero: 0 },    // Munich
+  { lat: 50.11, lon: 8.68, size: 4.6, hero: 0 },     // Frankfurt
+  { lat: 48.86, lon: 2.35, size: 5.6, hero: 0 },     // Paris
+  { lat: 52.37, lon: 4.90, size: 5.4, hero: 0 },     // Amsterdam
+  { lat: 47.37, lon: 8.54, size: 4.8, hero: 0 },     // Zurich
+  { lat: 59.33, lon: 18.07, size: 4.6, hero: 0 },    // Stockholm
+  { lat: 53.35, lon: -6.26, size: 4.5, hero: 0 },    // Dublin
+  { lat: 40.42, lon: -3.70, size: 4.6, hero: 0 },    // Madrid
+  { lat: 45.46, lon: 9.19, size: 4.6, hero: 0 },     // Milan
 ];
 
 function createFallbackTexture(): THREE.DataTexture {
@@ -687,10 +692,10 @@ export function EarthNetworkWebGLBackground({
           const worldX = nx * visW;
           const worldY = ny * visH;
           const minDim = Math.min(frameRect.width, frameRect.height);
-          const fitRatio = width < 768 ? 0.40 : width < 1024 ? 0.425 : 0.46;
+          const fitRatio = width < 768 ? 0.405 : width < 1024 ? 0.43 : 0.468;
           const worldRad = ((minDim * fitRatio) / contRect.height) * visH;
           targetPos.set(worldX, worldY, 0);
-          targetScale = Math.min(Math.max(worldRad / earthRadius, 0.22), 1.24);
+          targetScale = Math.min(Math.max(worldRad / earthRadius, 0.22), 1.26);
           return;
         }
       }

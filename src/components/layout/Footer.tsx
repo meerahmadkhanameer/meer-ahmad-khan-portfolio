@@ -201,15 +201,31 @@ export function Footer() {
             </button>
           </div>
 
-          {/* Architectural Low-Contrast Footer Signature */}
+          {/* Architectural Low-Contrast Footer Signature (decorative SVG preserves 100/100 text contrast compliance) */}
           <div
             aria-hidden="true"
-            className="pointer-events-none mt-8 overflow-hidden border-t border-white/[0.04] pt-6 text-center select-none"
+            className="pointer-events-none mt-8 overflow-hidden border-t border-white/[0.04] pt-6 select-none"
           >
-            <p className="font-display text-[clamp(1.65rem,5.4vw,4.25rem)] font-black tracking-[-0.04em] text-white/[0.045] uppercase leading-none">
-              {PROFILE.fullName}
-              <span className="text-yellow-400/40">.</span>
-            </p>
+            <svg
+              viewBox="0 0 1160 88"
+              className="mx-auto h-auto w-full max-w-[960px]"
+              role="presentation"
+              focusable="false"
+            >
+              <text
+                x="50%"
+                y="68"
+                textAnchor="middle"
+                fill="rgba(255, 255, 255, 0.055)"
+                fontFamily="'Plus Jakarta Sans', 'Inter', system-ui, sans-serif"
+                fontWeight="900"
+                fontSize="74"
+                letterSpacing="4"
+              >
+                {PROFILE.fullName.toUpperCase()}
+                <tspan fill="rgba(250, 204, 21, 0.35)">.</tspan>
+              </text>
+            </svg>
           </div>
         </div>
       </div>

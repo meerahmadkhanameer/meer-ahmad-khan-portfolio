@@ -56,9 +56,9 @@ export function HeroSection() {
     let timerId = 0;
 
     if (w.requestIdleCallback) {
-      idleId = w.requestIdleCallback(activate, { timeout: 2200 });
+      idleId = w.requestIdleCallback(activate, { timeout: 2850 });
     } else {
-      timerId = window.setTimeout(activate, 1200);
+      timerId = window.setTimeout(activate, 1750);
     }
 
     const wakeNow = () => activate();
@@ -155,14 +155,14 @@ export function HeroSection() {
       </div>
 
       <div
-        className={`relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 transition-all duration-500 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:px-8 ${
+        className={`relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-start gap-10 px-4 transition-all duration-500 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:px-8 ${
           pureBackdropView
             ? 'pointer-events-none scale-[0.98] opacity-0'
             : 'opacity-100'
         }`}
       >
         {/* Left Editorial Column */}
-        <div className="min-w-0 lg:col-span-6">
+        <div className="min-w-0 lg:col-span-6 lg:pt-4">
           <div className="inline-flex flex-wrap items-center gap-2.5 rounded-full border border-white/10 bg-[#101114]/92 px-3.5 py-1.5 text-xs font-medium text-gray-200 shadow-soft sm:px-4">
             <span className="h-2 w-2 rounded-full bg-yellow-400 shadow-accent-glow" />
             <span className="font-semibold text-white">{PROFILE.roleTitle}</span>
@@ -177,7 +177,7 @@ export function HeroSection() {
             Hello, I&apos;m {PROFILE.fullName}
           </p>
 
-          <h1 className="mt-2.5 font-display text-[2rem] font-extrabold leading-[1.06] tracking-tight text-white sm:mt-3 sm:text-5xl xl:text-[3.35rem]">
+          <h1 className="mt-2.5 min-h-[146px] font-display text-[2rem] font-extrabold leading-[1.06] tracking-tight text-white min-[400px]:min-h-[112px] sm:mt-3 sm:min-h-[146px] sm:text-5xl xl:min-h-[164px] xl:text-[3.35rem]">
             Engineering{' '}
             <span className="text-gradient-brand">full-stack &amp; mobile</span>{' '}
             <span className="text-gray-400">products built for global scale.</span>
@@ -196,7 +196,7 @@ export function HeroSection() {
             </div>
           </div>
 
-          <p className="mt-5 max-w-2xl text-sm leading-relaxed text-gray-300 sm:mt-6 sm:text-lg">
+          <p className="mt-5 min-h-[94px] max-w-2xl text-sm leading-relaxed text-gray-300 sm:mt-6 sm:min-h-[84px] sm:text-lg">
             {PROFILE.shortIntro}
           </p>
 

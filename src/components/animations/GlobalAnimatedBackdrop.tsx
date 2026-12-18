@@ -230,29 +230,29 @@ export function GlobalAnimatedBackdrop() {
 
   return (
     <div
-      className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#020817] select-none"
+      className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#020204] select-none"
       style={{
         backgroundImage:
-          'radial-gradient(circle at 22% 24%, rgba(255, 215, 0, 0.05), transparent 44%), radial-gradient(circle at 76% 48%, rgba(2, 16, 48, 0.24), transparent 52%), radial-gradient(circle at 48% 55%, rgba(8, 16, 38, 0.22), transparent 54%), radial-gradient(circle at 82% 84%, rgba(255, 179, 0, 0.045), transparent 42%)',
+          'radial-gradient(circle at 22% 24%, rgba(250, 204, 21, 0.034), transparent 42%), radial-gradient(circle at 76% 48%, rgba(255, 255, 255, 0.014), transparent 46%), radial-gradient(circle at 48% 55%, rgba(12, 12, 15, 0.14), transparent 52%), radial-gradient(circle at 82% 84%, rgba(250, 204, 21, 0.032), transparent 40%)',
       }}
       aria-hidden="true"
     >
-      {/* Multi-Depth Outer-Space Starfield, Nebula Clouds & Distant Galaxies */}
+      {/* Multi-Depth Pure Outer-Space Starfield, Subtle Dust & Distant Galaxies */}
       <GlobalParticleCosmosCanvas />
 
-      {/* Feathered Atmospheric Depth Lighting (restrained so space stays genuinely dark) */}
+      {/* Feathered Black-and-Yellow Depth Accents (zero blue haze) */}
       <div
-        className="pointer-events-none absolute -left-36 top-1/4 h-[520px] w-[520px] rounded-full opacity-28"
+        className="pointer-events-none absolute -left-36 top-1/4 h-[520px] w-[520px] rounded-full opacity-22"
         style={{
           background:
-            'radial-gradient(circle, hsla(48, 96%, 53%, 0.065) 0%, hsla(240, 6%, 14%, 0.04) 38%, transparent 70%)',
+            'radial-gradient(circle, hsla(48, 96%, 53%, 0.055) 0%, hsla(240, 6%, 10%, 0.03) 38%, transparent 70%)',
         }}
       />
       <div
-        className="pointer-events-none absolute -right-36 top-2/3 h-[560px] w-[560px] rounded-full opacity-25"
+        className="pointer-events-none absolute -right-36 top-2/3 h-[560px] w-[560px] rounded-full opacity-20"
         style={{
           background:
-            'radial-gradient(circle, hsla(0, 0%, 100%, 0.04) 0%, hsla(48, 96%, 53%, 0.04) 38%, transparent 70%)',
+            'radial-gradient(circle, hsla(0, 0%, 100%, 0.035) 0%, hsla(48, 96%, 53%, 0.038) 38%, transparent 70%)',
         }}
       />
 

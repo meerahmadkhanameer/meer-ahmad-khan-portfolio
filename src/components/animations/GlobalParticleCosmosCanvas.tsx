@@ -85,18 +85,18 @@ function createDeepStarLayer(
 
   const palette = [
     '255, 255, 255',
-    '224, 242, 254',
-    '191, 219, 254',
+    '244, 244, 245',
+    '228, 228, 231',
     '254, 240, 138',
-    '226, 232, 240',
+    '250, 204, 21',
   ];
 
   for (let i = 0; i < count; i++) {
     const x = Math.random() * width;
     const y = Math.random() * height;
     const r = minRadius + Math.pow(Math.random(), 2.2) * (maxRadius - minRadius);
-    const alpha = 0.22 + Math.random() * 0.72;
-    const col = palette[i % 11 === 0 ? 3 : i % 3 === 0 ? 1 : i % 5 === 0 ? 2 : 0];
+    const alpha = 0.24 + Math.random() * 0.72;
+    const col = palette[i % 9 === 0 ? 4 : i % 6 === 0 ? 3 : i % 3 === 0 ? 1 : 0];
 
     if (r > 0.95) {
       const glow = ctx.createRadialGradient(x, y, 0, x, y, r * 2.6);
@@ -253,16 +253,16 @@ export function GlobalParticleCosmosCanvas() {
     syncSize();
 
     const starSprites = [
-      createStarSprite('rgba(255,255,255,0.92)', 3.1, false),
-      createStarSprite('rgba(186,230,253,0.88)', 3.4, false),
-      createStarSprite('rgba(254,240,138,0.90)', 3.5, false),
-      createStarSprite('rgba(255,255,255,0.96)', 6.6, true),
-      createStarSprite('rgba(250,204,21,0.94)', 6.4, true),
+      createStarSprite('rgba(255,255,255,0.92)', 3.0, false),
+      createStarSprite('rgba(228,228,231,0.88)', 3.2, false),
+      createStarSprite('rgba(254,240,138,0.88)', 3.2, false),
+      createStarSprite('rgba(255,255,255,0.96)', 6.4, true),
+      createStarSprite('rgba(250,204,21,0.92)', 6.0, true),
     ];
 
     const nebulae: NebulaInstance[] = [
       {
-        canvas: createNebulaCloudStamp(540, 380, '30, 58, 138', '250, 204, 21'),
+        canvas: createNebulaCloudStamp(540, 380, '24, 24, 29', '250, 204, 21'),
         baseX: 0.78,
         baseY: 0.16,
         parallax: 0.14,
@@ -270,10 +270,10 @@ export function GlobalParticleCosmosCanvas() {
         driftPhase: 0.2,
         width: 580,
         height: 410,
-        alpha: 0.36,
+        alpha: 0.24,
       },
       {
-        canvas: createNebulaCloudStamp(520, 360, '15, 23, 42', '56, 189, 248'),
+        canvas: createNebulaCloudStamp(520, 360, '18, 18, 22', '228, 228, 231'),
         baseX: 0.18,
         baseY: 0.44,
         parallax: 0.22,
@@ -281,10 +281,10 @@ export function GlobalParticleCosmosCanvas() {
         driftPhase: 1.8,
         width: 560,
         height: 390,
-        alpha: 0.38,
+        alpha: 0.22,
       },
       {
-        canvas: createNebulaCloudStamp(540, 380, '24, 34, 58', '250, 204, 21'),
+        canvas: createNebulaCloudStamp(540, 380, '24, 24, 28', '250, 204, 21'),
         baseX: 0.72,
         baseY: 0.74,
         parallax: 0.26,
@@ -292,10 +292,10 @@ export function GlobalParticleCosmosCanvas() {
         driftPhase: 3.1,
         width: 580,
         height: 400,
-        alpha: 0.34,
+        alpha: 0.22,
       },
       {
-        canvas: createNebulaCloudStamp(500, 340, '30, 41, 59', '186, 230, 253'),
+        canvas: createNebulaCloudStamp(500, 340, '20, 20, 24', '254, 240, 138'),
         baseX: 0.24,
         baseY: 0.94,
         parallax: 0.18,
@@ -303,13 +303,13 @@ export function GlobalParticleCosmosCanvas() {
         driftPhase: 4.5,
         width: 520,
         height: 360,
-        alpha: 0.32,
+        alpha: 0.20,
       },
     ];
 
     const galaxies: GalaxyInstance[] = [
       {
-        canvas: createGalaxyStamp(88, 72, 2, 'rgba(254,240,138,0.92)', 'rgba(147,197,253,0.85)'),
+        canvas: createGalaxyStamp(88, 72, 2, 'rgba(254,240,138,0.90)', 'rgba(212,212,216,0.82)'),
         baseX: 0.14,
         baseY: 0.20,
         parallax: 0.20,
@@ -318,7 +318,7 @@ export function GlobalParticleCosmosCanvas() {
         size: 168,
       },
       {
-        canvas: createGalaxyStamp(78, 62, 2, 'rgba(255,255,255,0.92)', 'rgba(250,204,21,0.84)'),
+        canvas: createGalaxyStamp(78, 62, 2, 'rgba(255,255,255,0.92)', 'rgba(250,204,21,0.82)'),
         baseX: 0.86,
         baseY: 0.48,
         parallax: 0.30,
@@ -327,7 +327,7 @@ export function GlobalParticleCosmosCanvas() {
         size: 144,
       },
       {
-        canvas: createGalaxyStamp(75, 64, 3, 'rgba(224,242,254,0.92)', 'rgba(148,163,184,0.82)'),
+        canvas: createGalaxyStamp(75, 64, 3, 'rgba(244,244,245,0.90)', 'rgba(161,161,170,0.80)'),
         baseX: 0.20,
         baseY: 0.72,
         parallax: 0.25,
@@ -336,7 +336,7 @@ export function GlobalParticleCosmosCanvas() {
         size: 152,
       },
       {
-        canvas: createGalaxyStamp(72, 58, 2, 'rgba(254,243,199,0.90)', 'rgba(96,165,250,0.80)'),
+        canvas: createGalaxyStamp(72, 58, 2, 'rgba(254,243,199,0.90)', 'rgba(212,212,216,0.78)'),
         baseX: 0.82,
         baseY: 0.92,
         parallax: 0.34,

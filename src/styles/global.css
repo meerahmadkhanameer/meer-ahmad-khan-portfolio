@@ -8,11 +8,12 @@
   html {
     background-color: var(--background);
     color: var(--foreground);
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     scroll-behavior: auto;
     overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
   }
 
   body {
@@ -23,8 +24,8 @@
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
-    letter-spacing: -0.032em;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    letter-spacing: -0.014em;
   }
 
   ::selection {
@@ -33,8 +34,13 @@
   }
 }
 
-/* Sophisticated Subtle White-to-Yellow Typography Highlight */
+/* Higlax-Inspired Bold Grotesk + Editorial Italic Serif Highlight */
 .text-gradient-brand {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-weight: 800;
+  letter-spacing: -0.005em;
+  padding-right: 0.08em;
   background: var(--gradient-text);
   -webkit-background-clip: text;
   background-clip: text;
@@ -258,8 +264,8 @@
 
 @keyframes specialtyFade {
   from {
-    opacity: 0;
-    transform: translateY(4px);
+    opacity: 0.52;
+    transform: translateY(2px);
   }
   to {
     opacity: 1;
@@ -268,7 +274,7 @@
 }
 
 .animate-specialty-fade {
-  animation: specialtyFade 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: specialtyFade 0.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 @keyframes preloaderSweep {

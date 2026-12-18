@@ -93,7 +93,7 @@ export function HeroSection() {
   return (
     <section
       id="home"
-      className="relative overflow-hidden bg-transparent pb-12 pt-20 text-white sm:pb-16 sm:pt-28 lg:min-h-[92vh] lg:pb-20 lg:pt-32"
+      className="relative overflow-hidden bg-transparent pb-12 pt-20 text-white sm:pb-16 sm:pt-28 lg:min-h-[92vh] lg:pb-16 lg:pt-28"
     >
       {/* Real-Time Space-Grade WebGL Earth, Clouds, City Lights, Shooting Stars & Global Network */}
       {mountWebGL && (
@@ -162,7 +162,7 @@ export function HeroSection() {
         }`}
       >
         {/* Left Editorial Column */}
-        <div className="min-w-0 lg:col-span-6 lg:min-h-[604px] lg:pt-4">
+        <div className="min-w-0 lg:col-span-6 lg:min-h-[690px] lg:pt-4">
           <div className="inline-flex min-h-[30px] flex-wrap items-center gap-2.5 rounded-full border border-white/10 bg-[#101114]/92 px-3.5 py-1.5 text-xs font-medium text-gray-200 shadow-soft sm:px-4">
             <span className="h-2 w-2 rounded-full bg-yellow-400 shadow-accent-glow" />
             <span className="font-semibold text-white">{PROFILE.roleTitle}</span>

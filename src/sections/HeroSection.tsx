@@ -124,8 +124,8 @@ export function HeroSection() {
         }}
       />
 
-      {/* Toggle to View Full Unobstructed 3D Real-Space Earth (desktop bottom bar; inline on mobile/tablet hero) */}
-      <div className="relative z-30 mx-auto flex max-w-7xl justify-end px-4 pt-2 sm:px-6 lg:pointer-events-none lg:absolute lg:bottom-5 lg:left-0 lg:right-0 lg:px-8 lg:pt-0">
+      {/* Toggle to View Full Unobstructed 3D Real-Space Earth (desktop bottom-right corner; inline on mobile/tablet hero) */}
+      <div className="relative z-30 mx-auto flex max-w-7xl justify-end px-4 pt-2 sm:px-6 lg:pointer-events-none lg:absolute lg:bottom-5 lg:left-auto lg:right-8 lg:w-auto lg:px-0 lg:pt-0">
         <button
           type="button"
           onClick={() => {
@@ -162,8 +162,8 @@ export function HeroSection() {
         }`}
       >
         {/* Left Editorial Column */}
-        <div className="min-w-0 lg:col-span-6 lg:pt-4">
-          <div className="inline-flex flex-wrap items-center gap-2.5 rounded-full border border-white/10 bg-[#101114]/92 px-3.5 py-1.5 text-xs font-medium text-gray-200 shadow-soft sm:px-4">
+        <div className="min-w-0 lg:col-span-6 lg:min-h-[604px] lg:pt-4">
+          <div className="inline-flex min-h-[30px] flex-wrap items-center gap-2.5 rounded-full border border-white/10 bg-[#101114]/92 px-3.5 py-1.5 text-xs font-medium text-gray-200 shadow-soft sm:px-4">
             <span className="h-2 w-2 rounded-full bg-yellow-400 shadow-accent-glow" />
             <span className="font-semibold text-white">{PROFILE.roleTitle}</span>
             <span className="text-white/20">|</span>

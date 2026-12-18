@@ -135,6 +135,7 @@ export interface ProcessStage {
   title: string;
   description: string;
   deliverable: string;
+  outputs: string[];
 }
 
 export interface FaqItem {

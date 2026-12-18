@@ -701,6 +701,7 @@ export const PROCESS_STAGES: ProcessStage[] = [
     description:
       'Align on business goals, target users, constraints, and measurable success criteria before writing a line of code.',
     deliverable: 'Product Brief & Technical Scope',
+    outputs: ['Product Brief', 'Tech Scope', 'KPI Targets'],
   },
   {
     step: '02',
@@ -708,6 +709,7 @@ export const PROCESS_STAGES: ProcessStage[] = [
     description:
       'Design data models, REST/microservice boundaries, cloud topology, and Agile sprint milestones.',
     deliverable: 'System Blueprint & Sprint Roadmap',
+    outputs: ['Data Models', 'Sprint Plan', 'API Blueprint'],
   },
   {
     step: '03',
@@ -715,6 +717,7 @@ export const PROCESS_STAGES: ProcessStage[] = [
     description:
       'Craft wireframes, interactive Figma prototypes, and design tokens grounded in Google UX & Enterprise Design Thinking.',
     deliverable: 'Interactive Prototype & Design System',
+    outputs: ['Figma Flows', 'UI Prototype', 'Design Tokens'],
   },
   {
     step: '04',
@@ -722,6 +725,7 @@ export const PROCESS_STAGES: ProcessStage[] = [
     description:
       'Build responsive React/mobile interfaces alongside Express/Django APIs with modular, maintainable TypeScript and Python.',
     deliverable: 'Production Frontend & Backend Code',
+    outputs: ['React & Native', 'TypeScript', 'Node & Django'],
   },
   {
     step: '05',
@@ -729,6 +733,7 @@ export const PROCESS_STAGES: ProcessStage[] = [
     description:
       'Validate edge cases, responsive viewports, API security, and Test-Driven Development assertions.',
     deliverable: 'Automated Test Suite & QA Sign-Off',
+    outputs: ['TDD Suites', 'API Security', 'QA Sign-Off'],
   },
   {
     step: '06',
@@ -736,6 +741,7 @@ export const PROCESS_STAGES: ProcessStage[] = [
     description:
       'Package services with Docker, configure CI/CD automation, and deploy to resilient cloud or Kubernetes infrastructure.',
     deliverable: 'Containerized CI/CD Release',
+    outputs: ['Docker Builds', 'CI/CD Flow', 'Kubernetes'],
   },
   {
     step: '07',
@@ -743,6 +749,7 @@ export const PROCESS_STAGES: ProcessStage[] = [
     description:
       'Monitor logs, telemetry, SEO health, and user feedback to iterate quickly after launch.',
     deliverable: 'Monitoring & Continuous Iteration',
+    outputs: ['Live Telemetry', 'SEO Health', 'Fast Iteration'],
   },
 ];
 

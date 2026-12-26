@@ -98,7 +98,7 @@ export function FreelanceSection() {
       id="freelance"
       className="section-energy-seam relative bg-transparent py-14 sm:py-20 lg:py-28"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="container-studio">
         {/* Top Editorial Intro + Engagement Model Bento Panel */}
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-12">
           <div className="min-w-0 lg:col-span-6">
@@ -187,7 +187,7 @@ export function FreelanceSection() {
                   })}
                 </div>
 
-                <div className="mt-5 rounded-2xl border border-white/[0.08] bg-[#090a0f]/85 p-4">
+                <div className="mt-5 rounded-2xl border border-white/[0.09] bg-[#050508]/96 p-4">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <h3 className="font-display text-base font-bold text-white">
                       {activeModel.label}
@@ -225,7 +225,7 @@ export function FreelanceSection() {
                   <div>
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex items-center gap-3">
-                        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-white/10 bg-[#09090b] shadow-soft transition-transform duration-300 group-hover:scale-105 group-hover:border-yellow-400/40">
+                        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-white/12 bg-[#060609] shadow-soft transition-transform duration-300 group-hover:scale-105 group-hover:border-yellow-400/50">
                           <PlatformEmblem
                             id={platform.id}
                             accentClass={platform.accentTextClass}

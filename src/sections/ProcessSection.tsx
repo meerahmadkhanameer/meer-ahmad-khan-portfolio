@@ -241,7 +241,7 @@ export function ProcessSection() {
       {/* Centered Dotted Ringed-Planet Graphic behind Header */}
       <OrbitalPlanetBackdrop />
 
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="container-studio relative">
         <Reveal>
           <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end lg:gap-8">
             <div className="max-w-2xl lg:max-w-[700px]">
@@ -287,7 +287,7 @@ export function ProcessSection() {
                   }`}
                   style={{
                     background:
-                      'linear-gradient(180deg, rgba(20, 21, 26, 0.94) 0%, rgba(12, 13, 17, 0.95) 56%, rgba(8, 9, 12, 0.97) 100%)',
+                      'linear-gradient(180deg, rgba(16, 16, 20, 0.965) 0%, rgba(9, 9, 13, 0.98) 56%, rgba(5, 5, 8, 0.99) 100%)',
                   }}
                 >
                   {/* Subtle Top-Edge Ambient Sheen */}

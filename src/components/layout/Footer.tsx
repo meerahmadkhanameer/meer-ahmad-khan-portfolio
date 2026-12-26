@@ -1,7 +1,6 @@
 import {
   ArrowUp,
   ArrowUpRight,
-  Award,
   ExternalLink,
   Mail,
   MessageCircle,
@@ -10,6 +9,7 @@ import {
 import { PROFILE } from '@/data/profile';
 import { scrollToSection } from '@/hooks/useLenisScroll';
 import { LogoProfilePopover } from '@/components/ui/LogoProfilePopover';
+import { SocialLinksBar } from '@/components/ui/SocialLinksBar';
 
 const QUICK_LINKS = [
   { id: 'home', label: 'Home' },
@@ -36,7 +36,7 @@ export function Footer() {
 
   return (
     <footer className="section-energy-seam relative overflow-x-clip bg-transparent pb-10 pt-14 text-gray-300">
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="container-studio relative">
         <div className="card-premium relative overflow-visible rounded-3xl p-6 shadow-elevated sm:p-10 lg:p-12">
           {/* Subtle Ambient Corner Light Clipped Cleanly Inside Decorative Layer */}
           <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-3xl">
@@ -53,7 +53,7 @@ export function Footer() {
           <div className="relative flex flex-col justify-between gap-6 border-b border-white/[0.08] pb-9 lg:flex-row lg:items-center">
             <div>
               <span className="font-mono text-[11px] font-semibold tracking-[0.2em] text-yellow-400 uppercase">
-                Nextcollab · Available for Select Builds
+                Nexvora (2027) &amp; Nextcollab · Open for Partnerships
               </span>
               <h2 className="mt-2 font-display text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
                 Have a project in mind?{' '}
@@ -94,6 +94,24 @@ export function Footer() {
               <p className="mt-5 max-w-md text-sm leading-relaxed text-gray-400">
                 {PROFILE.shortIntro}
               </p>
+
+              <div className="mt-5 flex items-center gap-3">
+                <a
+                  href={PROFILE.social.nexvora}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2.5 rounded-xl border border-white/[0.1] bg-[#0a0a0e]/96 px-3.5 py-2 transition-colors hover:border-yellow-400/55"
+                >
+                  <img
+                    src={PROFILE.nexvoraLogoUrl}
+                    alt="Nexvora Solutions"
+                    width={75}
+                    height={14}
+                    className="h-3.5 w-auto object-contain"
+                  />
+                  <span className="font-mono text-[10px] text-gray-400">Co-Founder · 2027</span>
+                </a>
+              </div>
             </div>
 
             {/* Quick Navigation */}
@@ -149,26 +167,8 @@ export function Footer() {
                   <span>WhatsApp ({PROFILE.social.whatsapp})</span>
                   <ExternalLink className="h-3 w-3" />
                 </a>
-                <div className="flex flex-wrap gap-4 pt-1">
-                  <a
-                    href={PROFILE.social.credly}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-gray-300 transition-colors hover:text-yellow-400"
-                  >
-                    <Award className="h-4 w-4 text-yellow-400" />
-                    <span>Credly (34)</span>
-                    <ExternalLink className="h-3 w-3" />
-                  </a>
-                  <a
-                    href={PROFILE.social.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-gray-300 transition-colors hover:text-yellow-400"
-                  >
-                    <span>LinkedIn</span>
-                    <ExternalLink className="h-3 w-3" />
-                  </a>
+                <div className="pt-2">
+                  <SocialLinksBar compact />
                 </div>
               </div>
             </div>
@@ -205,14 +205,14 @@ export function Footer() {
                 x="50%"
                 y="68"
                 textAnchor="middle"
-                fill="rgba(255, 255, 255, 0.055)"
-                fontFamily="'Plus Jakarta Sans', 'Inter', system-ui, sans-serif"
-                fontWeight="900"
+                fill="rgba(255, 255, 255, 0.05)"
+                fontFamily="'Bricolage Grotesque', 'Plus Jakarta Sans', system-ui, sans-serif"
+                fontWeight="800"
                 fontSize="74"
-                letterSpacing="4"
+                letterSpacing="3"
               >
                 {PROFILE.fullName.toUpperCase()}
-                <tspan fill="rgba(250, 204, 21, 0.35)">.</tspan>
+                <tspan fill="rgba(245, 237, 0, 0.45)">.</tspan>
               </text>
             </svg>
           </div>

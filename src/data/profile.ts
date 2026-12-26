@@ -1,5 +1,6 @@
 import {
   CredlyBadge,
+  CvCertificateItem,
   ExperienceItem,
   FaqItem,
   FreelanceEngagementModel,
@@ -10,91 +11,130 @@ import {
   ServiceItem,
   SkillItem,
 } from '@/types/portfolio';
+import { assetUrl } from '@/utils/asset';
 
 /**
  * ============================================================================
  * CENTRALIZED PORTFOLIO CONTENT FILE (`src/data/profile.ts`)
  * ----------------------------------------------------------------------------
- * Edit any field in this single file to update the entire portfolio website,
- * contact links, resume download, and interactive modals.
+ * Grounded in:
+ * - Attached authentic CV PDF (Muhammad Ahmad Baqir / Meer Ahmad Khan)
+ * - Verified Credly Public Profile (credly.com/users/meerahmadkhan — 34 badges)
+ * - Verified Nexvora Solutions About Page (nexvorasolutions.tech/about)
  *
- * Identity Rules:
- * - Primary Professional Name: "Meer Ahmad Khan" (used throughout the site)
- * - Legal Name: "Muhammad Ahmad Khan" (referenced strictly inside About)
- * - Credentials & Role: Verified via Credly (credly.com/users/meerahmadkhan)
+ * Social URLs: Add verified Facebook, TikTok, or YouTube URLs under
+ * PROFILE.social whenever ready — empty fields remain hidden automatically.
  * ============================================================================
  */
 
 const WHATSAPP_PREFILLED_MESSAGE =
-  'Hello Meer Ahmad Khan, I visited your portfolio and would like to discuss a project.';
+  'Hello Meer Ahmad Khan, I visited your portfolio (meerahmadkhan.online) and would like to discuss a project.';
+
+function credlyThumb(fullUrl: string): string {
+  return fullUrl.replace(
+    'https://images.credly.com/images/',
+    'https://images.credly.com/size/128x128/images/'
+  );
+}
 
 export const PROFILE: ProfileIdentity = {
   fullName: 'Meer Ahmad Khan',
-  legalName: 'Muhammad Ahmad Khan',
+  legalName: 'Muhammad Ahmad Baqir',
   handle: 'meerahmadkhan',
   initials: 'MK',
-  headline: 'Full-Stack, Mobile & Cloud Software Developer',
-  company: 'Nextcollab',
-  roleTitle: 'Co-Owner, Nextcollab',
-  location: 'Lahore, Pakistan',
-  portraitUrl: '/images/profile-portrait.webp',
+  headline: 'Co-Founder, Nexvora Solutions & Nextcollab',
+  company: 'Nexvora Solutions',
+  companyUrl: 'https://nexvorasolutions.tech/',
+  secondaryCompany: 'Nextcollab',
+  roleTitle: 'Co-Founder, Nexvora (2027) · CEO, Nextcollab',
+  roleBadge: 'Co-Founder, Nexvora · 2027',
+  location: 'Lahore & Karachi, Pakistan',
+  portraitUrl: assetUrl('/images/profile-portrait.jpg'),
+  avatarUrl: assetUrl('/images/profile-avatar.jpg'),
+  nexvoraLogoUrl: assetUrl('/images/nexvora-logo.png'),
   credlyAvatarUrl:
     'https://images.credly.com/images/7826cd82-8066-4246-abd6-75539bee0f25/profile_img.jpg',
-  availabilityLabel: 'Available for Product Builds & Full-Stack Consulting',
+  resumePdfUrl: assetUrl('/Meer-Ahmad-Khan-CV.pdf'),
+  availabilityLabel: 'Available for Product Builds, B2B Partnerships & Consulting',
   shortIntro:
-    'Software developer and Co-Owner at Nextcollab specializing in full-stack web engineering, iOS & Android mobile applications, and cloud-native DevOps architectures that take products from idea to launch.',
+    'Co-Founder at Nexvora Solutions (2027) and Co-Founder / CEO at Nextcollab—combining full-stack & mobile engineering, AI automation, project management, and B2B business leadership to turn ideas into launched digital growth.',
   aboutStory: [
-    'My legal name is Muhammad Ahmad Khan, but I professionally go by Meer Ahmad Khan.',
-    'I am a software developer specializing in mobile and full-stack engineering, and Co-Owner of Nextcollab—a technology company delivering custom software development, cross-platform mobile apps, and scalable full-stack web platforms.',
-    'Beyond client engineering, my focus is turning raw product concepts into launched, reliable digital products—pairing clean user interfaces with resilient backend APIs, automated CI/CD delivery, and containerized cloud infrastructure.',
+    'My legal name is Muhammad Ahmad Baqir, and professionally I go by Meer Ahmad Khan.',
+    'As Co-Founder of Nexvora Solutions (2027) and Co-Founder / CEO of Nextcollab, I lead company operations, client partnerships, and digital product delivery—working directly with founders and businesses on planning, design, software execution, and growth from the first call to launch day.',
+    'Alongside technical engineering backed by 34 verified Credly badges from IBM, Google, and Coursera, I bring senior B2B sales, client acquisition, and Agile project leadership—turning business objectives into measurable, scalable software products.',
   ],
   philosophy:
-    'Great software balances clarity on the surface with discipline underneath: intuitive UX backed by modular APIs, automated testing, and observable deployments.',
+    'Great software balances commercial clarity with engineering discipline: intuitive UX backed by modular APIs, automated testing, and measurable business outcomes.',
   problemSolvingApproach:
-    'Every build starts with Enterprise Design Thinking—mapping user flows and system boundaries before writing code, validating early with Test-Driven Development, and shipping through reproducible containers and CI/CD pipelines.',
+    'Every engagement begins with structured discovery and Enterprise Design Thinking—aligning business goals and system architecture before writing code, validating early with TDD, and shipping through clean CI/CD pipelines.',
   careerGoal:
-    'Partnering with founders, startups, and product teams to architect and launch high-craft web, mobile, and AI-enabled applications built for long-term scale.',
+    'Scaling Nexvora Solutions and Nextcollab while partnering with ambitious founders and organizations to build high-craft web, mobile, and AI-enabled products with lasting commercial impact.',
   specialties: [
-    'Full-Stack Web Engineering',
+    'Full-Stack & SaaS Engineering',
     'iOS & Android Mobile Apps',
+    'B2B Growth & Client Acquisition',
     'Cloud-Native DevOps & K8s',
-    'UI/UX Systems & Prototyping',
-    'Generative AI Integration',
+    'AI Automation & API Systems',
+    'Project Management & Strategy',
   ],
   verifiedMetrics: [
     {
       value: '34',
-      label: 'Verified Credly Credentials',
+      label: 'Verified Credly Badges',
       source: 'Credly Public Profile',
     },
     {
-      value: '5',
-      label: 'IBM & Google Pro Certificates',
-      source: 'Credly Verified',
+      value: '2',
+      label: 'Co-Founded Ventures',
+      source: 'Nexvora (2027) & Nextcollab',
     },
     {
-      value: 'Full-Stack',
-      label: 'Web, Mobile & Cloud Scope',
-      source: 'Nextcollab & Credly Bio',
+      value: '12+',
+      label: 'Additional CV Pro Certs',
+      source: 'CV (Atlassian, MS, GitHub)',
     },
+  ],
+  education: [
+    {
+      institution: 'University of Central Punjab',
+      degree: 'BS Computer Science',
+      duration: '2024 – 2028',
+      status: 'In Progress',
+    },
+    {
+      institution: 'Virtual University of Pakistan',
+      degree: 'BS Software Engineering',
+      duration: '2026 – 2028',
+      status: 'In Progress',
+    },
+  ],
+  languages: [
+    { name: 'English', proficiency: 'Professional Working' },
+    { name: 'Urdu', proficiency: 'Native / Fluent' },
+    { name: 'Spanish', proficiency: 'Basic Proficiency' },
   ],
   social: {
     linkedin: 'https://www.linkedin.com/in/meerahmadkhan/',
     credly: 'https://www.credly.com/users/meerahmadkhan',
-    github: 'https://github.com/meerahmadkhan',
-    website: 'https://www.credly.com/users/meerahmadkhan',
-    email: 'meerahmadkhanmeer@gmail.com',
+    github: 'https://github.com/meerahmadkhanameer',
+    nexvora: 'https://nexvorasolutions.tech/',
+    website: 'https://meerahmadkhan.online',
+    email: 'meerahmadkhanameer@gmail.com',
     phone: '+923058222405',
     whatsapp: '+923058222405',
     whatsappUrl: `https://wa.me/923058222405?text=${encodeURIComponent(
       WHATSAPP_PREFILLED_MESSAGE
     )}`,
+    // Add your official URLs below when ready — icons appear automatically once filled:
+    facebook: '',
+    tiktok: '',
+    youtube: '',
   },
   verificationNotes: {
     linkedInNote:
-      'LinkedIn profile (linkedin.com/in/meerahmadkhan) requires authentication to read detailed work history. Customize additional past roles in src/data/profile.ts.',
+      'Profile details are sourced directly from your attached CV, public Credly profile, and nexvorasolutions.tech/about.',
     credlyNote:
-      'Co-Owner role at Nextcollab, bio, skills wallet, and all 34 certifications are verified directly from credly.com/users/meerahmadkhan.',
+      'All 34 digital badges and verification links match credly.com/users/meerahmadkhan.',
   },
 };
 
@@ -102,15 +142,15 @@ export const SERVICES: ServiceItem[] = [
   {
     id: 'fullstack-web',
     index: '01',
-    title: 'Full-Stack Web Development',
+    title: 'Full-Stack Web & SaaS Development',
     summary:
-      'End-to-end web platforms engineered with modern React frontends, Node.js/Express or Django backends, and relational SQL databases designed for speed and maintainability.',
+      'End-to-end web platforms and custom SaaS applications engineered with modern React frontends, Node.js/Express or Django backends, WordPress/CMS builds, and relational SQL databases.',
     deliverables: [
       'Component-driven React & TypeScript UIs',
-      'RESTful API & database schema architecture',
-      'Authentication, validation & SEO-ready delivery',
+      'Custom SaaS, API & database schema architecture',
+      'Authentication, validation & technical SEO delivery',
     ],
-    tags: ['React', 'Node.js', 'Django', 'SQL'],
+    tags: ['React', 'Node.js', 'Django', 'SaaS / WordPress'],
     iconName: 'Layers',
   },
   {
@@ -134,7 +174,7 @@ export const SERVICES: ServiceItem[] = [
     summary:
       'Modular backend services built with Node.js, Express, Python, and Django—structured around clean REST contracts, microservices, serverless functions, and TDD reliability.',
     deliverables: [
-      'RESTful APIs & microservices decomposition',
+      'RESTful APIs & third-party webhook integrations',
       'Serverless endpoints & automated test suites (TDD)',
       'Structured error handling & secure env configs',
     ],
@@ -172,20 +212,21 @@ export const SERVICES: ServiceItem[] = [
   {
     id: 'ai-product-launch',
     index: '06',
-    title: 'Product Launch & AI Solutions',
+    title: 'AI Automation, Product Launch & Growth',
     summary:
-      'Turning founder ideas into launched products at Nextcollab—integrating Generative AI workflows, supervised ML classification/regression, and pragmatic product strategy.',
+      'Turning founder ideas into launched revenue-generating products at Nexvora & Nextcollab—pairing Generative AI automation with B2B client acquisition and Agile execution.',
     deliverables: [
-      '0-to-1 MVP scoping & rapid product launch',
-      'Generative AI & Python ML service integration',
-      'Agile sprint execution & post-launch iteration',
+      '0-to-1 MVP scoping & rapid go-to-market launch',
+      'AI automation, Python ML & API orchestration',
+      'Agile sprint leadership & stakeholder coordination',
     ],
-    tags: ['Generative AI', 'Python ML', 'Agile', 'Product Launch'],
+    tags: ['AI Automation', 'Generative AI', 'Agile PM', 'B2B Growth'],
     iconName: 'Sparkles',
   },
 ];
 
 export const SKILLS: SkillItem[] = [
+  // Programming Languages
   { name: 'JavaScript (ES6+)', category: 'Programming Languages', evidenceCount: 6, evidenceLabel: '6 Credly credentials' },
   { name: 'Python', category: 'Programming Languages', evidenceCount: 6, evidenceLabel: '6 Credly credentials' },
   { name: 'TypeScript', category: 'Programming Languages', evidenceLabel: 'Full-Stack Web Practice' },
@@ -194,85 +235,183 @@ export const SKILLS: SkillItem[] = [
   { name: 'SQL', category: 'Programming Languages', evidenceLabel: 'Django & SQL Certified' },
   { name: 'Shell Scripting (Bash)', category: 'Programming Languages', evidenceLabel: 'Linux & Shell V2' },
 
+  // Frontend
   { name: 'React.js', category: 'Frontend', evidenceLabel: 'React V2 Certified' },
   { name: 'Tailwind CSS', category: 'Frontend', evidenceLabel: 'Modern UI Engineering' },
   { name: 'Framer Motion & GSAP', category: 'Frontend', evidenceLabel: 'Interactive Web UI' },
+  { name: 'WordPress & CMS Builds', category: 'Frontend', evidenceLabel: 'CV Technical Skills' },
   { name: 'Responsive Web Design', category: 'Frontend', evidenceLabel: 'Full-Stack & UX Certified' },
 
+  // Backend
   { name: 'Node.js', category: 'Backend', evidenceCount: 4, evidenceLabel: '4 Credly credentials' },
   { name: 'Express.js', category: 'Backend', evidenceLabel: 'Node & Express Essentials' },
   { name: 'Django', category: 'Backend', evidenceCount: 3, evidenceLabel: '3 Credly credentials' },
-  { name: 'RESTful APIs', category: 'Backend', evidenceCount: 3, evidenceLabel: '3 Credly credentials' },
+  { name: 'RESTful APIs & Integrations', category: 'Backend', evidenceCount: 3, evidenceLabel: '3 Credly credentials · CV' },
   { name: 'Microservices & Serverless', category: 'Backend', evidenceLabel: 'IBM Cloud Microservices' },
+  { name: 'SaaS & Custom Software', category: 'Backend', evidenceLabel: 'CV Technical Skills' },
 
+  // Mobile
   { name: 'React Native', category: 'Mobile', evidenceLabel: 'IBM Mobile App Pro Cert' },
   { name: 'Flutter', category: 'Mobile', evidenceLabel: 'IBM Mobile App Pro Cert' },
   { name: 'iOS & Xcode', category: 'Mobile', evidenceLabel: 'IBM iOS & Android Cert' },
-  { name: 'Android App Development', category: 'Mobile', evidenceLabel: 'IBM iOS & Android Cert' },
+  { name: 'Android App Development', category: 'Mobile', evidenceLabel: 'IBM · NAVTTC Certified' },
 
+  // Databases
   { name: 'Relational Databases (SQL)', category: 'Databases', evidenceLabel: 'SQL, Databases & Django' },
   { name: 'Data Modeling & ORM', category: 'Databases', evidenceLabel: 'Full-Stack Capstone V2' },
 
-  { name: 'Cloud Computing (IBM Cloud)', category: 'Cloud & DevOps', evidenceCount: 5, evidenceLabel: '5 Credly credentials' },
+  // Cloud & DevOps
+  { name: 'Cloud Computing (IBM / Azure)', category: 'Cloud & DevOps', evidenceCount: 5, evidenceLabel: '5 Credly · MS Azure CV' },
   { name: 'Docker & Containers', category: 'Cloud & DevOps', evidenceCount: 4, evidenceLabel: '4 Credly credentials' },
   { name: 'Kubernetes', category: 'Cloud & DevOps', evidenceCount: 3, evidenceLabel: '3 Credly credentials' },
-  { name: 'CI/CD Pipelines', category: 'Cloud & DevOps', evidenceLabel: 'IBM DevOps Certified' },
+  { name: 'CI/CD Pipelines', category: 'Cloud & DevOps', evidenceLabel: 'IBM DevOps · PagerDuty' },
   { name: 'Linux Administration', category: 'Cloud & DevOps', evidenceLabel: 'Linux Commands V2' },
   { name: 'Monitoring & Observability', category: 'Cloud & DevOps', evidenceLabel: 'DevOps Observability' },
   { name: 'DevSecOps Security', category: 'Cloud & DevOps', evidenceLabel: 'Security for DevOps' },
-  { name: 'Git & GitHub', category: 'Cloud & DevOps', evidenceLabel: 'Git & GitHub Essentials' },
+  { name: 'Git, GitHub & Copilot', category: 'Cloud & DevOps', evidenceLabel: 'GitHub Pro Cert · Credly' },
 
+  // UI/UX & Product
   { name: 'Figma & Prototyping', category: 'UI/UX & Product', evidenceLabel: 'Google UX Design Pro Cert' },
   { name: 'UI/UX Design Systems', category: 'UI/UX & Product', evidenceLabel: 'IBM UI/UX Certified' },
   { name: 'Enterprise Design Thinking', category: 'UI/UX & Product', evidenceLabel: 'IBM Practitioner' },
 
-  { name: 'Generative AI for Developers', category: 'AI & Engineering', evidenceLabel: 'IBM GenAI Certified' },
+  // AI & Engineering
+  { name: 'Generative AI & Automation', category: 'AI & Engineering', evidenceLabel: 'IBM GenAI · MS Azure AI' },
   { name: 'Supervised Machine Learning', category: 'AI & Engineering', evidenceLabel: 'Classification & Regression' },
   { name: 'Exploratory Data Analysis', category: 'AI & Engineering', evidenceLabel: 'ML EDA Certified' },
   { name: 'Test-Driven Development (TDD)', category: 'AI & Engineering', evidenceCount: 3, evidenceLabel: '3 Credly credentials' },
-  { name: 'Agile & Scrum Delivery', category: 'AI & Engineering', evidenceLabel: 'Agile & Scrum Certified' },
+  { name: 'Agile & Scrum Delivery', category: 'AI & Engineering', evidenceLabel: 'Atlassian & IBM Certified' },
+
+  // Leadership & PM (CV)
+  { name: 'Project Management & Planning', category: 'Leadership & PM', evidenceLabel: 'CV · Atlassian Agile Cert' },
+  { name: 'Team & Startup Leadership', category: 'Leadership & PM', evidenceLabel: 'Nexvora & Nextcollab' },
+  { name: 'Business Strategy & Ops', category: 'Leadership & PM', evidenceLabel: 'CV · Operations Management' },
+  { name: 'Stakeholder Management', category: 'Leadership & PM', evidenceLabel: 'CV · Client Communication' },
+
+  // Sales & Growth (CV)
+  { name: 'B2B Sales & Outbound', category: 'Sales & Growth', evidenceLabel: 'CogniClose · Higlax · NASP' },
+  { name: 'Client Acquisition & Pipeline', category: 'Sales & Growth', evidenceLabel: 'CV · CRM Management' },
+  { name: 'Sales Negotiation & Discovery', category: 'Sales & Growth', evidenceLabel: 'CV · Cold Outreach' },
+  { name: 'Account & Process Development', category: 'Sales & Growth', evidenceLabel: 'CV · Business Development' },
 ];
 
 export const EXPERIENCE: ExperienceItem[] = [
   {
-    id: 'nextcollab-coowner',
-    company: 'Nextcollab',
-    position: 'Co-Owner & Software Developer',
-    duration: 'Present (Update start date in src/data/profile.ts)',
+    id: 'nexvora-cofounder',
+    company: 'Nexvora Solutions',
+    companyUrl: 'https://nexvorasolutions.tech/',
+    position: 'Co-Founder',
+    duration: '2027 · Active',
+    location: 'Lahore, Pakistan · Remote Worldwide',
+    statusTag: 'Verified via CV & Web',
+    logoUrl: assetUrl('/images/nexvora-logo.png'),
+    summary:
+      'Co-Founder at Nexvora Solutions—a creative technology studio building digital experiences across web development, SaaS apps, CMS platforms, UI/UX design, SEO, and growth. Leading company operations and partnering with clients from the first call to launch day.',
+    responsibilities: [
+      'Lead company direction, client planning, product design alignment, and growth execution.',
+      'Partner directly with founders and businesses from initial discovery through launch day.',
+      'Guide studio standards around innovation, transparency, and measurable client results.',
+    ],
+    technologies: ['Web & SaaS', 'UI/UX Design', 'CMS', 'AI Automation', 'SEO & Growth'],
+    achievements: [
+      'Featured Co-Founder on nexvorasolutions.tech/about alongside senior engineering leadership.',
+      'Studio focus on world-class digital experiences without agency bloat or junior handoffs.',
+    ],
+  },
+  {
+    id: 'nextcollab-ceo',
+    company: 'Nextcollab Software Company',
+    position: 'Co-Founder / CEO',
+    duration: '2023 – Present',
     location: 'Lahore, Pakistan',
     statusTag: 'Verified via Credly',
     summary:
-      'Leading software architecture, mobile app creation, and full-stack web delivery at Nextcollab—helping businesses and entrepreneurs turn product concepts into launched, scalable technology.',
+      'Co-founded and lead a technology company focused on custom software development, cross-platform mobile apps, and scalable full-stack digital solutions.',
     responsibilities: [
-      'Architect and ship custom full-stack web platforms and cross-platform iOS/Android applications.',
-      'Partner with founders from initial discovery and UX prototyping through production deployment.',
-      'Establish engineering workflows across RESTful APIs, containerization, CI/CD pipelines, and testing.',
+      'Oversee business development, client relationships, and new project opportunities.',
+      'Coordinate with development teams to translate requirements into successful deliveries.',
+      'Drive business strategy, service expansion, and long-term company growth.',
     ],
-    technologies: ['React', 'Node.js', 'Python / Django', 'React Native', 'Flutter', 'Docker', 'Kubernetes', 'Figma'],
+    technologies: ['React', 'Node.js', 'Python / Django', 'React Native', 'Flutter', 'Docker', 'Kubernetes'],
     achievements: [
-      'Verified Co-Owner role on Credly alongside 34 IBM, Google, and Coursera software & UX credentials.',
-      'Delivering end-to-end digital services and 0-to-1 product launches for business clients.',
+      'Verified leadership role alongside 34 IBM, Google, and Coursera credentials on Credly.',
+      'Delivered end-to-end digital solutions bridging technical execution and business strategy.',
     ],
-    needsReview: false,
   },
   {
-    id: 'linkedin-history-placeholder',
-    company: '[Editable: Prior Experience / Academic & Client Roles]',
-    position: 'Software Engineer / Product Builder (Customize in profile.ts)',
-    duration: 'Add verified dates from LinkedIn',
-    location: 'Lahore, Pakistan',
-    statusTag: 'Editable Template',
+    id: 'cogniclose-sales',
+    company: 'CogniClose',
+    position: 'Senior Sales Specialist',
+    duration: 'October 2026 – December 2026',
+    location: 'Remote',
+    statusTag: 'Verified via CV',
     summary:
-      'LinkedIn work history requires sign-in, so prior roles and university dates were kept editable rather than fabricated. Update this entry in src/data/profile.ts with your exact career timeline.',
+      'Managed B2B sales activities, strategy development, client discovery, and negotiations to expand qualified commercial opportunities.',
     responsibilities: [
-      'Completed intensive IBM Full-Stack, IBM Mobile App, IBM DevOps, and Google UX Design specializations (2024–2026).',
-      'Replace these bullet points with your exact LinkedIn employment roles, education degree, and project milestones.',
+      'Manage sales activities and support the development of effective sales strategies.',
+      'Communicate with potential clients to map business needs to suitable solutions.',
+      'Support negotiations, relationship retention, and ongoing sales process improvements.',
     ],
-    technologies: ['IBM Full Stack V5', 'IBM DevOps', 'Google UX Design', 'Google IT Support'],
+    technologies: ['B2B Sales', 'CRM', 'Negotiation', 'Client Acquisition'],
     achievements: [
-      'Earned 34 verified Credly badges across full-stack, mobile, cloud, AI, and UX disciplines.',
+      'Improved sales workflows and outreach alignment to expand pipeline opportunities.',
     ],
-    needsReview: true,
+  },
+  {
+    id: 'higlax-sales',
+    company: 'Higlax Solutions Software Company',
+    position: 'Founding Sales Executive',
+    duration: 'September 2026 – December 2026',
+    location: 'Remote',
+    statusTag: 'Verified via CV',
+    summary:
+      'Built early-stage business development pipelines for software solutions through targeted prospecting, research, and client conversations.',
+    responsibilities: [
+      'Identify potential clients and generate new business through targeted outbound outreach.',
+      'Research prospects to understand technical requirements and business needs.',
+      'Initiate solution conversations, support negotiations, and maintain pipeline momentum.',
+    ],
+    technologies: ['Outbound Sales', 'Lead Generation', 'Software Solutions', 'Pipeline Management'],
+    achievements: [
+      'Established consistent pipelines of qualified B2B software opportunities.',
+    ],
+  },
+  {
+    id: 'nexstar-dispatch',
+    company: 'Nexstar Solutions',
+    position: 'Sales Specialist Dispatch',
+    duration: 'February 2026 – July 2026',
+    location: 'Remote',
+    statusTag: 'Verified via CV',
+    summary:
+      'Managed truck dispatch operations, coordinated drivers, and cultivated customer relationships supporting sales growth and efficient transportation services.',
+    responsibilities: [
+      'Coordinate daily dispatch operations and driver communications under tight timelines.',
+      'Develop and maintain customer relationships driving recurring transportation bookings.',
+    ],
+    technologies: ['Operations', 'Client Relations', 'Dispatch Sales', 'Coordination'],
+    achievements: [
+      'Balanced real-time logistics execution with commercial relationship management.',
+    ],
+  },
+  {
+    id: 'upwork-freelancer',
+    company: 'Upwork',
+    position: 'Professional Freelancer & Web Developer',
+    duration: '2021 – 2024',
+    location: 'Remote Worldwide',
+    statusTag: 'Verified via CV',
+    summary:
+      'Delivered freelance web development and tailored client solutions across two consecutive tracks: Freelancer Web Developer (2021–2023) and Professional Freelancer (2022–2024).',
+    responsibilities: [
+      'Developed, updated, and troubleshot websites aligned with client functional and design goals.',
+      'Scoped project requirements, timelines, deliverables, and ongoing client communication.',
+      'Built long-term client trust through reliable delivery and collaborative problem solving.',
+    ],
+    technologies: ['Web Development', 'HTML / CSS / JS', 'WordPress', 'Client Management'],
+    achievements: [
+      'Successfully completed multi-year international freelance engagements from scoping to delivery.',
+    ],
   },
 ];
 
@@ -282,12 +421,12 @@ export const PROJECTS: ProjectItem[] = [
     title: 'Multi-Tenant Full-Stack SaaS Workspace',
     category: 'Full-Stack Web',
     isEditableSample: true,
-    sampleNotice: 'Editable Showcase Concept · Update in src/data/profile.ts',
+    sampleNotice: 'Architectural Showcase · Update live repo URL in src/data/profile.ts',
     shortDescription:
       'Architectural showcase aligned with IBM Full-Stack V5: modular React frontend, Node.js/Express & Django services, SQL persistence, and role-based workflows.',
     fullDescription:
-      'This showcase template demonstrates the full-stack architecture pattern used across custom web builds—combining a responsive React + TypeScript interface, RESTful backend endpoints with Zod validation, relational SQL modeling, and automated TDD verification. Replace this entry with a live client or personal repository when ready.',
-    image: '/images/projects/project-fullstack-cloud.webp',
+      'Demonstrates the full-stack architecture pattern used across custom web builds—combining a responsive React + TypeScript interface, RESTful backend endpoints with Zod validation, relational SQL modeling, and automated TDD verification. Ready to swap in live client screenshots and URLs inside src/data/profile.ts.',
+    image: assetUrl('/images/projects/project-fullstack-cloud.webp'),
     technologies: ['React', 'TypeScript', 'Node.js', 'Express.js', 'PostgreSQL / SQL', 'Tailwind CSS'],
     keyFeatures: [
       'Modular component architecture with accessible design tokens',
@@ -307,12 +446,12 @@ export const PROJECTS: ProjectItem[] = [
     title: 'Cross-Platform Commerce & Booking App',
     category: 'Mobile Apps',
     isEditableSample: true,
-    sampleNotice: 'Editable Showcase Concept · Update in src/data/profile.ts',
+    sampleNotice: 'Architectural Showcase · Update live store URL in src/data/profile.ts',
     shortDescription:
       'Showcase aligned with IBM iOS & Android Mobile Developer certification: unified React Native / Flutter experience with Figma-prototyped flows.',
     fullDescription:
-      'Designed around verified cross-platform mobile capabilities in React Native, Flutter, iOS/Xcode, and Android. Highlights seamless onboarding, real-time API synchronization, and human-centered Google UX flows. Swap in screenshots and store links for your published mobile builds in src/data/profile.ts.',
-    image: '/images/projects/project-mobile-platform.webp',
+      'Designed around verified cross-platform mobile capabilities in React Native, Flutter, iOS/Xcode, and Android. Highlights seamless onboarding, real-time API synchronization, and human-centered Google UX flows.',
+    image: assetUrl('/images/projects/project-mobile-platform.webp'),
     technologies: ['React Native', 'Flutter', 'iOS / Xcode', 'Android', 'REST APIs', 'Figma'],
     keyFeatures: [
       'Consistent 60fps gestures across iOS and Android viewports',
@@ -332,12 +471,12 @@ export const PROJECTS: ProjectItem[] = [
     title: 'Containerized CI/CD & Kubernetes Telemetry Hub',
     category: 'Cloud & DevOps',
     isEditableSample: true,
-    sampleNotice: 'Editable Showcase Concept · Update in src/data/profile.ts',
+    sampleNotice: 'Architectural Showcase · Update live repo URL in src/data/profile.ts',
     shortDescription:
       'Showcase aligned with IBM DevOps & Cloud Engineering: Dockerized microservices, Kubernetes orchestration, automated CI/CD gates, and observability.',
     fullDescription:
-      'Reflects verified expertise in Docker containers, Kubernetes clusters, CI/CD automation, Linux scripting, DevSecOps checks, and service observability. Built as an editable template you can connect to your infrastructure case study or GitHub repository.',
-    image: '/images/projects/project-devops-k8s.webp',
+      'Reflects verified expertise in Docker containers, Kubernetes clusters, CI/CD automation, Linux scripting, DevSecOps checks, and service observability.',
+    image: assetUrl('/images/projects/project-devops-k8s.webp'),
     technologies: ['Docker', 'Kubernetes', 'CI/CD', 'Linux', 'Microservices', 'IBM Cloud'],
     keyFeatures: [
       'Automated build, lint, test, and container image pipelines',
@@ -357,12 +496,12 @@ export const PROJECTS: ProjectItem[] = [
     title: 'Generative AI Workflow & Design System',
     category: 'AI & UI/UX',
     isEditableSample: true,
-    sampleNotice: 'Editable Showcase Concept · Update in src/data/profile.ts',
+    sampleNotice: 'Architectural Showcase · Update live demo URL in src/data/profile.ts',
     shortDescription:
       'Showcase combining Generative AI Essentials, Python ML pipelines, and Google UX Design—structured prompting with crisp visual guardrails.',
     fullDescription:
-      'Demonstrates the intersection of Generative AI, supervised Python ML workflows, and Enterprise Design Thinking. Features structured prompt pipelines, clean human-in-the-loop review states, and a Figma-to-React component library. Ready to customize with your own AI product details.',
-    image: '/images/projects/project-ai-design.webp',
+      'Demonstrates the intersection of Generative AI, supervised Python ML workflows, and Enterprise Design Thinking. Features structured prompt pipelines, clean human-in-the-loop review states, and a Figma-to-React component library.',
+    image: assetUrl('/images/projects/project-ai-design.webp'),
     technologies: ['Python', 'Generative AI', 'React', 'Figma', 'Framer Motion', 'Scikit-Learn'],
     keyFeatures: [
       'Structured AI orchestration with predictable JSON schemas',
@@ -379,7 +518,7 @@ export const PROJECTS: ProjectItem[] = [
   },
 ];
 
-export const CREDLY_BADGES: CredlyBadge[] = [
+const RAW_CREDLY_BADGES: CredlyBadge[] = [
   {
     id: 'badge-1',
     title: 'Enterprise Design Thinking Practitioner',
@@ -694,6 +833,102 @@ export const CREDLY_BADGES: CredlyBadge[] = [
   },
 ];
 
+export const CREDLY_BADGES: CredlyBadge[] = RAW_CREDLY_BADGES.map((badge) => ({
+  ...badge,
+  thumbnailUrl: credlyThumb(badge.imageUrl),
+}));
+
+/**
+ * Additional authentic professional certificates listed on your attached CV
+ * (outside the 34 Credly digital badges above). No fabricated badge images or URLs.
+ */
+export const CV_CERTIFICATES: CvCertificateItem[] = [
+  {
+    id: 'cv-atlassian-agile',
+    title: 'Atlassian Agile Project Management Professional Certificate',
+    issuer: 'Atlassian',
+    issuedDate: 'Jul 2026',
+    domain: 'Leadership & PM',
+  },
+  {
+    id: 'cv-atlassian-itsm',
+    title: 'Atlassian IT Service Management (ITSM) Professional Certificate',
+    issuer: 'Atlassian',
+    issuedDate: 'Jul 2026',
+    domain: 'IT & Operations',
+  },
+  {
+    id: 'cv-biz-comm',
+    title: 'Essential Business Communication Skills Professional Certificate',
+    issuer: 'LinkedIn Learning',
+    issuedDate: 'Jul 2026',
+    domain: 'Leadership & PM',
+  },
+  {
+    id: 'cv-nasp-sales',
+    title: 'Sales Foundations Professional Certificate',
+    issuer: 'National Association of Sales Professionals (NASP)',
+    issuedDate: 'Jul 2026',
+    domain: 'B2B Sales',
+  },
+  {
+    id: 'cv-pagerduty-devops',
+    title: 'DevOps Professional Certificate by PagerDuty and LinkedIn',
+    issuer: 'PagerDuty & LinkedIn',
+    issuedDate: 'Jun 2026',
+    domain: 'Cloud & DevOps',
+  },
+  {
+    id: 'cv-ms-azure',
+    title: 'Microsoft Azure Essentials Professional Certificate',
+    issuer: 'Microsoft & LinkedIn',
+    issuedDate: 'Jun 2026',
+    domain: 'Cloud & DevOps',
+  },
+  {
+    id: 'cv-ms-azure-ai',
+    title: 'Microsoft Azure AI Essentials Professional Certificate',
+    issuer: 'Microsoft & LinkedIn',
+    issuedDate: 'Jun 2026',
+    domain: 'AI & Automation',
+  },
+  {
+    id: 'cv-ms-365-copilot',
+    title: 'Microsoft 365 Copilot Essentials Professional Certificate',
+    issuer: 'Microsoft & LinkedIn',
+    issuedDate: 'Jun 2026',
+    domain: 'AI & Productivity',
+  },
+  {
+    id: 'cv-ama-genai',
+    title: 'Generative AI for Marketing Professional Certificate',
+    issuer: 'American Marketing Association',
+    issuedDate: 'Jun 2026',
+    domain: 'AI & Growth',
+  },
+  {
+    id: 'cv-ms-sw-dev',
+    title: 'Career Essentials in Software Development',
+    issuer: 'Microsoft & LinkedIn',
+    issuedDate: 'Jun 2026',
+    domain: 'Software Eng.',
+  },
+  {
+    id: 'cv-gh-copilot',
+    title: 'Career Essentials in GitHub Copilot Professional Certificate',
+    issuer: 'GitHub',
+    issuedDate: 'Jun 2026',
+    domain: 'AI & Engineering',
+  },
+  {
+    id: 'cv-navttc-mobile',
+    title: 'Mobile Application Development',
+    issuer: 'NAVTTC',
+    issuedDate: 'Dec 2024',
+    domain: 'Mobile Apps',
+  },
+];
+
 export const PROCESS_STAGES: ProcessStage[] = [
   {
     step: '01',
@@ -776,7 +1011,7 @@ export const TECH_ECOSYSTEM_GROUPS = [
     id: 'cloud',
     index: '04',
     title: 'Cloud & DevOps',
-    tools: ['Docker', 'Kubernetes', 'CI/CD', 'Linux & Bash', 'IBM Cloud', 'Observability'],
+    tools: ['Docker', 'Kubernetes', 'CI/CD', 'Linux & Bash', 'IBM / Azure', 'Observability'],
   },
   {
     id: 'design',
@@ -787,21 +1022,21 @@ export const TECH_ECOSYSTEM_GROUPS = [
   {
     id: 'ai',
     index: '06',
-    title: 'AI, Data & Quality',
-    tools: ['Generative AI', 'Supervised ML', 'SQL Databases', 'TDD', 'Git & GitHub', 'Agile Scrum'],
+    title: 'AI, Data & Leadership',
+    tools: ['Generative AI', 'Supervised ML', 'SQL Databases', 'TDD', 'Agile Scrum', 'B2B Growth'],
   },
 ];
 
 export const FAQS: FaqItem[] = [
   {
-    question: 'What types of products do you build at Nextcollab and independently?',
+    question: 'What types of products do you build at Nexvora Solutions and Nextcollab?',
     answer:
-      'I build end-to-end digital products: full-stack web applications (React, Node.js, Express, Django), cross-platform iOS and Android mobile apps (React Native, Flutter), and containerized cloud/DevOps systems designed to take ideas from concept to launch.',
+      'We build end-to-end digital products: full-stack web applications and custom SaaS (React, Node.js, Express, Django), CMS builds (WordPress/Shopify), cross-platform iOS and Android mobile apps (React Native, Flutter), AI automation workflows, and cloud/DevOps deployments.',
   },
   {
     question: 'How do you take an idea from concept to a launched product?',
     answer:
-      'I follow a structured 7-stage lifecycle: Discovery, System Architecture, UI/UX Prototyping in Figma, Full-Stack/Mobile Development, Test-Driven QA, Containerized CI/CD Deployment, and post-launch Observability & Iteration.',
+      'I follow a structured 7-stage lifecycle: Discovery, System Architecture, UI/UX Prototyping in Figma, Full-Stack/Mobile Development, Test-Driven QA, Containerized CI/CD Deployment, and post-launch Observability & Growth.',
   },
   {
     question: 'Do you handle both UI/UX design and backend infrastructure?',
@@ -811,24 +1046,23 @@ export const FAQS: FaqItem[] = [
   {
     question: 'Can you integrate Generative AI or machine learning features into existing apps?',
     answer:
-      'Yes. I build practical AI integrations—including structured LLM workflows, Python-based data pipelines, and supervised ML classification or regression endpoints—wrapped in clean APIs and responsive user interfaces.',
+      'Yes. I build practical AI integrations—including structured LLM workflows, automation pipelines, Python data services, and supervised ML classification or regression endpoints—wrapped in clean APIs and responsive interfaces.',
   },
   {
     question: 'How are your credentials verified?',
     answer:
-      'All 34 certifications shown on this portfolio link directly to official verification records hosted on Credly (credly.com/users/meerahmadkhan), including issue dates, issuing organizations, and skill tags.',
+      'All 34 digital badges shown on this portfolio link directly to official verification records hosted on Credly (credly.com/users/meerahmadkhan), alongside 12 additional professional certificates documented in my downloadable CV PDF from Atlassian, Microsoft, GitHub, PagerDuty, NASP, and NAVTTC.',
   },
   {
-    question: 'How can we start a conversation about a project or engineering role?',
+    question: 'How can we start a conversation about a project or partnership?',
     answer:
-      'Use the contact form below, message me directly on WhatsApp (+923058222405), call +923058222405, or email meerahmadkhanmeer@gmail.com to share your timeline, project type, and goals.',
+      'Use the contact form below, message me directly on WhatsApp (+923058222405), call +923058222405, or email meerahmadkhanameer@gmail.com to share your timeline, project scope, and goals.',
   },
 ];
 
 /**
  * Editable Freelance Marketplaces & Collaboration Channels.
- * Replace empty `profileUrl` values with your public Fiverr, Upwork, Freelancer, Slack,
- * or Discord links whenever ready; until customized, platform cards route cleanly to verified direct inquiries.
+ * Existing content, descriptions, links, and messaging preserved verbatim.
  */
 export const FREELANCE_PLATFORMS: FreelancePlatform[] = [
   {

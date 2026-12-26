@@ -2,7 +2,6 @@ import { FormEvent, useEffect, useState } from 'react';
 import {
   AlertCircle,
   ArrowUpRight,
-  Award,
   CheckCircle2,
   ExternalLink,
   Loader2,
@@ -13,6 +12,7 @@ import {
 } from 'lucide-react';
 import { PROFILE } from '@/data/profile';
 import { Reveal } from '@/components/ui/Reveal';
+import { SocialLinksBar } from '@/components/ui/SocialLinksBar';
 
 const PROJECT_TYPES = [
   'Full-Stack Web App',
@@ -112,7 +112,7 @@ export function ContactSection() {
       setStatus({
         type: 'error',
         message:
-          'Unable to submit the form right now. Please message me on WhatsApp or email meerahmadkhanmeer@gmail.com directly.',
+          'Unable to submit the form right now. Please message me on WhatsApp or email meerahmadkhanameer@gmail.com directly.',
       });
     } finally {
       setSubmitting(false);
@@ -124,7 +124,7 @@ export function ContactSection() {
       id="contact"
       className="section-energy-seam relative bg-transparent py-14 sm:py-20 lg:py-28"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="container-studio">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
           {/* Left Info Column */}
           <div className="min-w-0 lg:col-span-5">
@@ -137,9 +137,9 @@ export function ContactSection() {
                 <span className="text-gradient-brand">Let&apos;s build it.</span>
               </h2>
               <p className="mt-5 text-base leading-relaxed text-gray-300">
-                Whether you&apos;re launching a new product with Nextcollab,
-                modernizing an existing web/mobile architecture, or hiring for a
-                full-stack role, reach out directly below.
+                Whether you&apos;re launching a new product with Nexvora Solutions
+                or Nextcollab, modernizing an existing architecture, or discussing
+                a B2B partnership, reach out directly below.
               </p>
 
               <div className="mt-8 space-y-3.5">
@@ -223,26 +223,8 @@ export function ContactSection() {
                   </div>
                 </div>
 
-                <div className="flex flex-wrap gap-3 pt-2">
-                  <a
-                    href={PROFILE.social.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-outline-pill text-xs font-semibold"
-                  >
-                    <span>LinkedIn</span>
-                    <ExternalLink className="h-3.5 w-3.5 text-yellow-400" />
-                  </a>
-                  <a
-                    href={PROFILE.social.credly}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-outline-pill text-xs font-semibold"
-                  >
-                    <Award className="h-3.5 w-3.5 text-yellow-400" />
-                    <span>Credly Badges</span>
-                    <ExternalLink className="h-3.5 w-3.5" />
-                  </a>
+                <div className="pt-2">
+                  <SocialLinksBar />
                 </div>
               </div>
             </Reveal>

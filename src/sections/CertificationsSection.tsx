@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Award, Calendar, ExternalLink, ShieldCheck, X } from 'lucide-react';
-import { CREDLY_BADGES, PROFILE } from '@/data/profile';
+import { Award, Calendar, ExternalLink, FileCheck2, ShieldCheck, X } from 'lucide-react';
+import { CREDLY_BADGES, CV_CERTIFICATES, PROFILE } from '@/data/profile';
 import { BadgeCategory, CredlyBadge } from '@/types/portfolio';
 import { Reveal } from '@/components/ui/Reveal';
 
@@ -49,7 +49,7 @@ export function CertificationsSection() {
       id="certifications"
       className="section-energy-seam relative bg-transparent py-14 sm:py-20 lg:py-28"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="container-studio">
         <Reveal>
           <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end lg:gap-6">
             <div className="max-w-2xl">
@@ -131,7 +131,7 @@ export function CertificationsSection() {
                         </div>
                       ) : (
                         <img
-                          src={badge.imageUrl}
+                          src={badge.thumbnailUrl || badge.imageUrl}
                           alt={badge.title}
                           width={64}
                           height={64}
@@ -198,12 +198,61 @@ export function CertificationsSection() {
                   ? 'Show Featured 12 Badges'
                   : `View All ${filtered.length} Verified Badges`}
               </span>
-              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-yellow-400 text-xs font-bold text-gray-950">
+              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-yellow-400 text-xs font-bold text-[#0a0a0a]">
                 {showAll ? '−' : '+'}
               </span>
             </button>
           </div>
         )}
+
+        {/* Additional Authentic CV Credentials (2024–2026) */}
+        <div className="mt-14 border-t border-white/[0.08] pt-12">
+          <Reveal>
+            <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+              <div>
+                <span className="font-mono text-[11px] font-semibold tracking-[0.18em] text-yellow-400 uppercase">
+                  Additional CV Credentials · 2024 – 2026
+                </span>
+                <h3 className="mt-1.5 font-display text-2xl font-bold text-white sm:text-3xl">
+                  12 Professional Certificates from Atlassian, Microsoft, GitHub &amp; More
+                </h3>
+              </div>
+              <a
+                href={PROFILE.resumePdfUrl}
+                download="Meer-Ahmad-Khan-CV.pdf"
+                className="btn-outline-pill self-start text-xs"
+              >
+                <FileCheck2 className="h-3.5 w-3.5 text-yellow-400" />
+                <span>Verify on Full CV PDF</span>
+              </a>
+            </div>
+          </Reveal>
+
+          <div className="mt-6 grid gap-3.5 min-[480px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {CV_CERTIFICATES.map((cert, idx) => (
+              <Reveal key={cert.id} delay={Math.min(idx * 0.02, 0.14)}>
+                <article className="card-premium flex h-full flex-col justify-between rounded-2xl p-4 sm:p-5">
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="rounded-full border border-white/[0.1] bg-white/[0.04] px-2.5 py-0.5 font-mono text-[10px] font-medium text-gray-300">
+                        {cert.domain}
+                      </span>
+                      <span className="font-mono text-[10px] text-yellow-300">
+                        {cert.issuedDate}
+                      </span>
+                    </div>
+                    <h4 className="mt-3 font-display text-sm font-bold leading-snug text-white">
+                      {cert.title}
+                    </h4>
+                  </div>
+                  <p className="mt-3 border-t border-white/[0.08] pt-2.5 text-xs text-gray-400">
+                    Issuer: <span className="font-medium text-gray-200">{cert.issuer}</span>
+                  </p>
+                </article>
+              </Reveal>
+            ))}
+          </div>
+        </div>
       </div>
 
       {/* Badge Modal Portaled to Body */}

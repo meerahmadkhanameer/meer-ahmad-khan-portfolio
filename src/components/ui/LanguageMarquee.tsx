@@ -54,7 +54,7 @@ function MarqueeTrack({
           return (
             <div
               key={`${item.name}-${index}`}
-              className="flex shrink-0 items-center gap-2.5 rounded-2xl border border-white/[0.085] border-t-white/[0.14] bg-[#0b0c10]/92 px-3 py-2 text-white shadow-soft transition-colors duration-300 hover:-translate-y-0.5 hover:border-yellow-400/45 hover:bg-[#121319] sm:gap-3 sm:px-4 sm:py-2.5"
+              className="flex shrink-0 items-center gap-2.5 rounded-2xl border border-white/[0.09] border-t-white/[0.15] bg-[#09090d]/96 px-3 py-2 text-white shadow-soft transition-colors duration-300 hover:-translate-y-0.5 hover:border-yellow-400/50 hover:bg-[#121218] sm:gap-3 sm:px-4 sm:py-2.5"
             >
               <div className="flex h-7 w-7 items-center justify-center rounded-xl border border-white/[0.07] bg-[#07080b] sm:h-8 sm:w-8">
                 <Icon className={`h-3.5 w-3.5 sm:h-4 sm:w-4 ${item.accent}`} />
@@ -77,9 +77,9 @@ export function LanguageMarquee() {
   return (
     <div
       aria-label="Verified programming languages and technology stack marquee"
-      className="section-energy-seam relative z-10 border-b border-white/[0.07] bg-[#040507]/55 py-4 text-white backdrop-blur-[6px] sm:py-5"
+      className="section-energy-seam relative z-10 border-b border-white/[0.08] bg-[#030305]/92 py-4 text-white sm:py-5"
     >
-      <div className="mx-auto mb-3 flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+      <div className="container-studio mb-3 flex items-center justify-between">
         <span className="font-mono text-[11px] font-semibold tracking-[0.2em] text-yellow-400 uppercase">
           All Languages &amp; Engineering Stack
         </span>

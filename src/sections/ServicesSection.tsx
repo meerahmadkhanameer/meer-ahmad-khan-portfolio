@@ -33,7 +33,7 @@ export function ServicesSection() {
       id="services"
       className="section-energy-seam relative bg-transparent py-14 sm:py-20 lg:py-28"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="container-studio">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
           {/* Sticky Left Editorial Intro */}
           <div className="lg:col-span-5">
@@ -124,7 +124,7 @@ export function ServicesSection() {
                           transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
                           className="overflow-hidden"
                         >
-                          <div className="mt-5 rounded-2xl border border-white/10 bg-[#090a0c]/85 p-4">
+                          <div className="mt-5 rounded-2xl border border-white/10 bg-[#050508]/95 p-4">
                             <p className="mb-2.5 font-mono text-[11px] font-semibold tracking-wider text-gray-400 uppercase">
                               Key Deliverables
                             </p>

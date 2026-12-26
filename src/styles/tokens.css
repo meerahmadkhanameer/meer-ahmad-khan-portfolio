@@ -1,48 +1,58 @@
 :root {
   color-scheme: dark;
 
-  --sl-color-gray-50: hsl(0 0% 98%);
-  --sl-color-gray-100: hsl(240 5% 92%);
-  --sl-color-gray-200: hsl(240 5% 78%);
-  --sl-color-gray-300: hsl(240 5% 63%);
-  --sl-color-gray-400: hsl(240 4% 48%);
-  --sl-color-gray-500: hsl(240 4% 34%);
-  --sl-color-gray-600: hsl(240 5% 20%);
-  --sl-color-gray-700: hsl(240 6% 13%);
-  --sl-color-gray-800: hsl(240 6% 8%);
-  --sl-color-gray-900: hsl(240 8% 4%);
-  --sl-color-gray-950: hsl(240 10% 1.6%);
+  /* Nexvora-Inspired Deep Obsidian & Matte Charcoal Foundation */
+  --ink: #0a0a0a;
+  --charcoal: #121212;
+  --graphite: #1b1b1b;
+  --line-strong: #2a2a2a;
 
-  --sl-color-yellow-300: hsl(50 96% 68%);
-  --sl-color-yellow-400: hsl(48 96% 53%);
-  --sl-color-yellow-500: hsl(45 93% 47%);
+  --sl-color-gray-50: #f5f5f4;
+  --sl-color-gray-100: #ebebea;
+  --sl-color-gray-200: #d4d4d8;
+  --sl-color-gray-300: #a1a1aa;
+  --sl-color-gray-400: #87878f;
+  --sl-color-gray-500: #52525b;
+  --sl-color-gray-600: #2a2a2e;
+  --sl-color-gray-700: #1b1b1f;
+  --sl-color-gray-800: #121216;
+  --sl-color-gray-900: #0a0a0d;
+  --sl-color-gray-950: #030305;
+
+  /* Nexvora Logo Yellow (#F5ED00) Refined with Warm Amber Balance */
+  --sl-color-yellow-300: #fbf570;
+  --sl-color-yellow-400: #f5ed00;
+  --sl-color-yellow-500: #e5c100;
 
   --background: var(--sl-color-gray-950);
   --surface: var(--sl-color-gray-900);
   --surface-elevated: var(--sl-color-gray-800);
   --foreground: var(--sl-color-gray-50);
   --muted: var(--sl-color-gray-300);
-  --border: hsla(0, 0%, 100%, 0.08);
+  --border: rgba(255, 255, 255, 0.09);
 
   --accent: var(--sl-color-yellow-400);
   --accent-secondary: var(--sl-color-yellow-500);
+  --accent-glow: rgba(245, 237, 0, 0.14);
 
   --gradient-primary: linear-gradient(
     135deg,
-    hsl(48 96% 54%),
-    hsl(45 93% 48%)
+    #f5ed00 0%,
+    #facc15 62%,
+    #eab308 100%
   );
 
   --gradient-text: linear-gradient(
-    95deg,
-    hsl(0 0% 100%) 0%,
-    hsl(50 96% 72%) 52%,
-    hsl(45 93% 52%) 100%
+    96deg,
+    #ffffff 0%,
+    #fbf582 48%,
+    #f5ed00 100%
   );
 
+  /* Stronger Black Opacity Studio Surfaces */
   --gradient-dark-card: linear-gradient(
-    165deg,
-    hsla(240, 7%, 8.5%, 0.94),
-    hsla(240, 9%, 4.5%, 0.97)
+    172deg,
+    rgba(16, 16, 20, 0.96) 0%,
+    rgba(8, 8, 11, 0.985) 100%
   );
 }

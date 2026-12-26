@@ -7,6 +7,8 @@ import { Reveal } from '@/components/ui/Reveal';
 
 const CATEGORIES: SkillCategory[] = [
   'All',
+  'Leadership & PM',
+  'Sales & Growth',
   'Frontend',
   'Backend',
   'Mobile',
@@ -30,7 +32,7 @@ export function SkillsSection() {
       id="skills"
       className="section-energy-seam relative bg-transparent py-14 sm:py-20 lg:py-28"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="container-studio">
         <Reveal>
           <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end lg:gap-6">
             <div>
@@ -43,8 +45,8 @@ export function SkillsSection() {
               </h2>
             </div>
             <p className="max-w-md text-sm leading-relaxed text-gray-300">
-              Every skill listed here maps directly to your Credly skills wallet
-              and earned certifications—without arbitrary percentages.
+              Combining Credly-verified engineering credentials with executive
+              project management and B2B growth skills from your attached CV.
             </p>
           </div>
         </Reveal>

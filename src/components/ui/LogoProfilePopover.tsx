@@ -87,14 +87,15 @@ export function LogoProfilePopover({
         aria-controls={open ? dialogId : undefined}
         className="group flex min-w-0 items-center gap-2.5 text-left focus-visible:rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-400/70 sm:gap-3"
       >
+        {/* Existing Logo Lockup Trigger (formal dark-studio avatar inside rounded-xl container) */}
         <div
           aria-hidden="true"
-          className={`relative shrink-0 rounded-xl border border-white/12 bg-[#0e1015] shadow-soft transition-transform duration-300 group-hover:scale-105 group-hover:border-yellow-400/45 ${
+          className={`relative shrink-0 rounded-xl border border-white/14 bg-[#0a0a0d] shadow-soft transition-transform duration-300 group-hover:scale-105 group-hover:border-yellow-400/55 ${
             isHeader ? 'h-9 w-9 sm:h-10 sm:w-10' : 'h-11 w-11'
           }`}
         >
           <img
-            src={PROFILE.portraitUrl}
+            src={PROFILE.avatarUrl}
             alt=""
             width={44}
             height={44}
@@ -102,7 +103,7 @@ export function LogoProfilePopover({
           />
           <span
             className={`absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full bg-yellow-400 ${
-              isHeader ? 'ring-2 ring-[#070709]' : ''
+              isHeader ? 'ring-2 ring-[#050507]' : ''
             }`}
           />
         </div>
@@ -153,7 +154,7 @@ export function LogoProfilePopover({
               y: resolvedPlacement === 'bottom' ? -6 : 6,
             }}
             transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className={`absolute left-0 z-[70] w-[min(388px,calc(100vw-2rem))] rounded-2xl border border-white/[0.14] border-t-white/[0.24] bg-[#08090e]/[0.985] p-5 text-white shadow-[0_28px_72px_-12px_rgba(0,0,0,0.98)] backdrop-blur-2xl ${
+            className={`absolute left-0 z-[70] w-[min(392px,calc(100vw-2rem))] rounded-2xl border border-white/[0.14] border-t-white/[0.24] bg-[#060609]/[0.985] p-5 text-white shadow-[0_32px_78px_-12px_rgba(0,0,0,0.99)] backdrop-blur-xl ${
               resolvedPlacement === 'bottom' ? 'top-full mt-3' : 'bottom-full mb-3'
             }`}
           >
@@ -172,7 +173,7 @@ export function LogoProfilePopover({
               <div className="relative h-14 w-14 shrink-0">
                 <div className="h-full w-full overflow-hidden rounded-full border border-white/15 bg-[#12141a] shadow-soft">
                   <img
-                    src={PROFILE.portraitUrl}
+                    src={PROFILE.avatarUrl}
                     alt={`${PROFILE.fullName} portrait`}
                     width={56}
                     height={56}
@@ -194,11 +195,11 @@ export function LogoProfilePopover({
                   {PROFILE.fullName}
                 </p>
                 <p className="mt-0.5 text-xs font-medium text-gray-300">
-                  Full-Stack Developer | AI Automation Specialist
+                  Co-Founder, Nexvora (2027) · CEO, Nextcollab
                 </p>
                 <p className="mt-1 inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-400">
                   <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                  <span>Online · Open to Work</span>
+                  <span>Online · Open for Collaborations</span>
                 </p>
               </div>
             </div>
@@ -206,20 +207,35 @@ export function LogoProfilePopover({
             <div className="my-4 h-px bg-white/[0.08]" />
 
             <p className="text-[13px] leading-relaxed text-gray-300">
-              I build modern digital experiences, scalable web applications, and
-              intelligent AI-powered automation systems. Passionate about solving
-              real-world problems through technology, clean engineering, and
-              thoughtful design.
+              Leading Nexvora Solutions &amp; Nextcollab across custom software,
+              full-stack web &amp; mobile engineering, AI automation, and B2B
+              growth—taking ambitious ideas from planning to launch day.
             </p>
 
             {/* Skill Highlights */}
-            <div className="mt-3.5 flex flex-wrap gap-2">
+            <div className="mt-3.5 flex flex-wrap items-center gap-2">
               <span className="rounded-full border border-white/10 bg-white/[0.05] px-3 py-1 text-[11px] font-semibold text-gray-200">
-                Web Development
+                Web &amp; Mobile
               </span>
               <span className="rounded-full border border-white/10 bg-white/[0.05] px-3 py-1 text-[11px] font-semibold text-gray-200">
-                AI Automation
+                AI &amp; B2B Growth
               </span>
+              <a
+                href={PROFILE.social.nexvora}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center rounded-full border border-yellow-400/30 bg-[#0d0d12] px-2.5 py-1 transition-colors hover:border-yellow-400"
+                aria-label="Visit Nexvora Solutions (opens in a new tab)"
+              >
+                <img
+                  src={PROFILE.nexvoraLogoUrl}
+                  alt=""
+                  aria-hidden="true"
+                  width={65}
+                  height={12}
+                  className="h-3 w-auto object-contain"
+                />
+              </a>
             </div>
 
             {/* Action CTA */}

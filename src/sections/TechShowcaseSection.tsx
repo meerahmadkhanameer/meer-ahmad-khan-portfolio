@@ -18,7 +18,7 @@ export function TechShowcaseSection() {
       id="ecosystem"
       className="section-energy-seam relative bg-transparent py-14 sm:py-20 lg:py-28"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="container-studio">
         <Reveal>
           <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end lg:gap-6">
             <div className="max-w-2xl">

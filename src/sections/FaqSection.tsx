@@ -12,7 +12,7 @@ export function FaqSection() {
       id="faq"
       className="section-energy-seam relative bg-transparent py-14 sm:py-20 lg:py-28"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="container-studio">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
           {/* Sticky Left Heading */}
           <div className="lg:col-span-5">
@@ -42,8 +42,8 @@ export function FaqSection() {
                   <div
                     className={`rounded-2xl border transition-colors ${
                       isOpen
-                        ? 'border-yellow-400/35 border-t-yellow-300/45 bg-[#0c0d12]/94 shadow-soft'
-                        : 'border-white/[0.085] border-t-white/[0.13] bg-[#0a0b0f]/82 hover:border-white/25'
+                        ? 'border-yellow-400/38 border-t-yellow-300/48 bg-[#09090d]/[0.97] shadow-soft'
+                        : 'border-white/[0.09] border-t-white/[0.14] bg-[#07070a]/[0.94] hover:border-white/25'
                     }`}
                   >
                     <button

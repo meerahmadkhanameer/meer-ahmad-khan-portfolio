@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ArrowUpRight, Download, Menu, X } from 'lucide-react';
+import { PROFILE } from '@/data/profile';
 import { scrollToSection } from '@/hooks/useLenisScroll';
 import { useActiveSection } from '@/hooks/useActiveSection';
 import { LogoProfilePopover } from '@/components/ui/LogoProfilePopover';
@@ -51,11 +52,11 @@ export function Navbar() {
     <header
       className={`fixed left-0 right-0 top-0 z-50 transition-all duration-300 ${
         scrolled || mobileOpen
-          ? 'border-b border-white/[0.09] bg-[#050608]/92 py-2.5 text-white shadow-soft backdrop-blur-xl sm:py-3'
-          : 'border-b border-white/[0.05] bg-[#050608]/65 py-3 text-white backdrop-blur-md sm:py-4'
+          ? 'border-b border-white/[0.1] bg-[#040406]/96 py-2.5 text-white shadow-[0_18px_48px_-20px_rgba(0,0,0,0.98)] backdrop-blur-xl sm:py-3'
+          : 'border-b border-white/[0.06] bg-[#040406]/82 py-3 text-white backdrop-blur-md sm:py-4'
       }`}
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 sm:px-6 lg:px-8">
+      <div className="container-studio flex items-center justify-between gap-2">
         {/* Interactive Logo Face Avatar & Profile Popover Trigger */}
         <LogoProfilePopover placement="bottom" variant="header" />
 
@@ -85,22 +86,23 @@ export function Navbar() {
         </nav>
 
         {/* Actions */}
-        <div className="hidden items-center gap-3 md:flex">
+        <div className="hidden items-center gap-2.5 md:flex">
           <a
-            href="/api/resume?download=1"
-            className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.04] px-4 py-2 text-xs font-semibold text-gray-200 shadow-sm transition-all hover:border-yellow-400/50 hover:bg-white/[0.08] hover:text-white"
+            href={PROFILE.resumePdfUrl}
+            download="Meer-Ahmad-Khan-CV.pdf"
+            className="inline-flex items-center gap-2 rounded-full border border-white/14 bg-[#0b0b0f]/95 px-4 py-2 text-xs font-semibold text-gray-200 shadow-sm transition-all hover:border-yellow-400/55 hover:bg-[#14141a] hover:text-white"
           >
             <Download className="h-3.5 w-3.5 text-yellow-400" />
-            Resume
+            CV / Resume
           </a>
 
           <button
             type="button"
             onClick={() => handleNavClick('contact')}
-            className="inline-flex items-center gap-2.5 rounded-full bg-yellow-400 py-2 pl-4 pr-2 text-xs font-bold text-gray-950 shadow-soft transition-all hover:-translate-y-0.5 hover:bg-yellow-300"
+            className="inline-flex items-center gap-2.5 rounded-full bg-yellow-400 py-1.5 pl-4 pr-1.5 text-xs font-bold text-[#0a0a0a] shadow-soft transition-all hover:-translate-y-0.5 hover:bg-white"
           >
             <span>Start a Project</span>
-            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-gray-950 text-white">
+            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#0a0a0a] text-white">
               <ArrowUpRight className="h-3.5 w-3.5" />
             </span>
           </button>
@@ -149,11 +151,12 @@ export function Navbar() {
 
             <div className="mt-3 grid grid-cols-1 gap-2.5 border-t border-white/10 pt-4 sm:grid-cols-2">
               <a
-                href="/api/resume?download=1"
+                href={PROFILE.resumePdfUrl}
+                download="Meer-Ahmad-Khan-CV.pdf"
                 className="btn-outline-pill justify-center text-sm"
               >
                 <Download className="h-4 w-4 text-yellow-400" />
-                Download Resume
+                Download CV (PDF)
               </a>
               <button
                 type="button"

@@ -27,14 +27,14 @@ export function isSmtpConfigured(): boolean {
     process.env.SMTP_HOST &&
       process.env.SMTP_USER &&
       process.env.SMTP_PASS &&
-      (process.env.CONTACT_TO_EMAIL || 'meerahmadkhanmeer@gmail.com')
+      (process.env.CONTACT_TO_EMAIL || 'meerahmadkhanameer@gmail.com')
   );
 }
 
 export async function dispatchContactEmail(
   payload: ContactPayload
 ): Promise<EmailDispatchResult> {
-  const recipient = process.env.CONTACT_TO_EMAIL || 'meerahmadkhanmeer@gmail.com';
+  const recipient = process.env.CONTACT_TO_EMAIL || 'meerahmadkhanameer@gmail.com';
 
   if (!process.env.SMTP_HOST || !process.env.SMTP_USER || !process.env.SMTP_PASS) {
     console.info('[Portfolio Contact API] SMTP not configured; logged validated inquiry:', {
@@ -83,7 +83,7 @@ export async function dispatchContactEmail(
     ].join('\n'),
     html: `
       <div style="font-family:Inter,system-ui,sans-serif;max-width:600px;margin:0 auto;padding:24px;background:#070709;color:#f4f4f5;border-radius:16px;border:1px solid #27272a;">
-        <p style="margin:0 0 8px;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:#facc15;font-weight:700;">Meer Ahmad Khan · Portfolio Inquiry</p>
+        <p style="margin:0 0 8px;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:#f5ed00;font-weight:700;">Meer Ahmad Khan · Portfolio Inquiry</p>
         <h2 style="margin:0 0 18px;font-size:20px;color:#ffffff;">${safeSubject}</h2>
         <table style="width:100%;border-collapse:collapse;margin-bottom:18px;background:#101114;border-radius:12px;overflow:hidden;border:1px solid #27272a;">
           <tr><td style="padding:10px 14px;font-weight:600;color:#a1a1aa;width:130px;border-bottom:1px solid #27272a;">Name</td><td style="padding:10px 14px;border-bottom:1px solid #27272a;color:#ffffff;">${safeName}</td></tr>

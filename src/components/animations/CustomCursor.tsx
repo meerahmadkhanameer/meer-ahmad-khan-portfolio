@@ -1,81 +1,109 @@
-import { useEffect, useRef, useState } from 'react';
-import { motion, useMotionValue, useSpring } from 'framer-motion';
+import { useEffect, useRef } from 'react';
 
+/**
+ * Lightweight GPU-composited Custom Cursor:
+ * Uses direct transform3d interpolation with a sleeping rAF loop so zero CPU
+ * cycles are consumed when the mouse is idle (replacing Framer Motion springs).
+ */
 export function CustomCursor() {
-  const [enabled, setEnabled] = useState(false);
-  const lastTargetRef = useRef<EventTarget | null>(null);
-  const isHoverRef = useRef(false);
-
-  const cursorX = useMotionValue(-100);
-  const cursorY = useMotionValue(-100);
-  const ringScale = useSpring(1, { stiffness: 300, damping: 24 });
-  const dotScale = useSpring(1, { stiffness: 300, damping: 24 });
   const ringRef = useRef<HTMLDivElement | null>(null);
-
-  const ringX = useSpring(cursorX, { stiffness: 320, damping: 28, mass: 0.5 });
-  const ringY = useSpring(cursorY, { stiffness: 320, damping: 28, mass: 0.5 });
+  const dotRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const finePointer = window.matchMedia('(pointer: fine)').matches;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!finePointer || reduced) return;
 
-    setEnabled(true);
+    const ring = ringRef.current;
+    const dot = dotRef.current;
+    if (!ring || !dot) return;
 
-    const onMove = (e: MouseEvent) => {
-      cursorX.set(e.clientX);
-      cursorY.set(e.clientY);
+    let tx = -100;
+    let ty = -100;
+    let rx = -100;
+    let ry = -100;
+    let scale = 1;
+    let targetScale = 1;
+    let dotScale = 1;
+    let rafId = 0;
+    let lastTarget: EventTarget | null = null;
+    let isHover = false;
 
-      if (e.target !== lastTargetRef.current) {
-        lastTargetRef.current = e.target;
-        const target = e.target as HTMLElement | null;
-        const interactive = Boolean(
-          target?.closest('a, button, input, textarea, select, [role="button"]')
-        );
-        if (interactive !== isHoverRef.current) {
-          isHoverRef.current = interactive;
-          ringScale.set(interactive ? 1.55 : 1);
-          dotScale.set(interactive ? 0.65 : 1);
-          if (ringRef.current) {
-            ringRef.current.style.borderColor = interactive
-              ? 'hsla(48, 96%, 53%, 0.72)'
-              : 'hsla(0, 0%, 100%, 0.24)';
-          }
-        }
+    const tick = () => {
+      rafId = 0;
+      rx += (tx - rx) * 0.22;
+      ry += (ty - ry) * 0.22;
+      scale += (targetScale - scale) * 0.2;
+      const dScale = isHover ? 0.65 : 1;
+      dotScale += (dScale - dotScale) * 0.25;
+
+      dot.style.transform = `translate3d(${tx}px, ${ty}px, 0) scale(${dotScale.toFixed(3)})`;
+      ring.style.transform = `translate3d(${rx}px, ${ry}px, 0) scale(${scale.toFixed(3)})`;
+
+      if (
+        Math.abs(tx - rx) > 0.15 ||
+        Math.abs(ty - ry) > 0.15 ||
+        Math.abs(targetScale - scale) > 0.005
+      ) {
+        rafId = requestAnimationFrame(tick);
       }
     };
 
+    const wake = () => {
+      if (!rafId) rafId = requestAnimationFrame(tick);
+    };
+
+    const onMove = (e: MouseEvent) => {
+      tx = e.clientX;
+      ty = e.clientY;
+
+      if (e.target !== lastTarget) {
+        lastTarget = e.target;
+        const el = e.target as HTMLElement | null;
+        const interactive = Boolean(
+          el?.closest('a, button, input, textarea, select, [role="button"]')
+        );
+        if (interactive !== isHover) {
+          isHover = interactive;
+          targetScale = interactive ? 1.52 : 1;
+          ring.style.borderColor = interactive
+            ? 'rgba(245, 237, 0, 0.78)'
+            : 'rgba(255, 255, 255, 0.24)';
+        }
+      }
+      wake();
+    };
+
     const onLeave = () => {
-      cursorX.set(-100);
-      cursorY.set(-100);
+      tx = -100;
+      ty = -100;
+      wake();
     };
 
     window.addEventListener('mousemove', onMove, { passive: true });
     document.addEventListener('mouseleave', onLeave);
 
     return () => {
+      if (rafId) cancelAnimationFrame(rafId);
       window.removeEventListener('mousemove', onMove);
       document.removeEventListener('mouseleave', onLeave);
     };
-  }, [cursorX, cursorY, ringScale, dotScale]);
-
-  if (!enabled) return null;
+  }, []);
 
   return (
     <div className="pointer-events-none fixed inset-0 z-[90] hidden lg:block" aria-hidden="true">
-      <motion.div
+      <div
         ref={ringRef}
         style={{
-          x: ringX,
-          y: ringY,
-          scale: ringScale,
-          borderColor: 'hsla(0, 0%, 100%, 0.24)',
+          transform: 'translate3d(-100px, -100px, 0)',
+          borderColor: 'rgba(255, 255, 255, 0.24)',
         }}
-        className="-ml-4 -mt-4 h-8 w-8 rounded-full border transition-colors duration-150"
+        className="absolute -ml-4 -mt-4 h-8 w-8 rounded-full border transition-colors duration-150 will-change-transform"
       />
-      <motion.div
-        style={{ x: cursorX, y: cursorY, scale: dotScale }}
-        className="-ml-1 -mt-1 h-2 w-2 rounded-full bg-yellow-400"
+      <div
+        ref={dotRef}
+        style={{ transform: 'translate3d(-100px, -100px, 0)' }}
+        className="absolute -ml-1 -mt-1 h-2 w-2 rounded-full bg-yellow-400 will-change-transform"
       />
     </div>
   );

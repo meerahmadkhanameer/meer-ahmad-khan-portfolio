@@ -46,7 +46,7 @@ export function Preloader({ onComplete }: PreloaderProps) {
       }`}
       aria-hidden="true"
     >
-      <div className="flex items-center gap-3 rounded-full border border-white/12 bg-[#0b0c10]/95 px-4 py-2 text-white shadow-elevated">
+      <div className="flex items-center gap-3 rounded-full border border-white/14 bg-[#07070a]/98 px-4 py-2 text-white shadow-elevated">
         <div className="relative flex h-7 w-7 items-center justify-center rounded-lg border border-white/10 bg-[#121318]">
           <span className="font-display text-xs font-extrabold text-white">
             {PROFILE.initials}

@@ -1,5 +1,6 @@
 import { RefObject, useEffect, useRef } from 'react';
 import * as THREE from 'three';
+import { assetUrl } from '@/utils/asset';
 import {
   buildGlobalCurvedNetwork,
   buildOrbitalFiligreeShell,
@@ -85,44 +86,50 @@ const EARTH_FRAGMENT_SHADER = /* glsl */ `
     float ndotlKey = max(dot(bumpedNormal, keyDir), 0.0);
     float ndotlFill = max(dot(bumpedNormal, fillDir), 0.0);
 
-    // 1. Sleek Charcoal-Obsidian Oceans with GGX-inspired Satin Studio Specular Reflection
-    vec3 oceanDark = vec3(0.020, 0.024, 0.032);
-    vec3 oceanMid = vec3(0.068, 0.080, 0.102);
-    float basinGrad = clamp(0.18 + 0.82 * smoothstep(-0.35, 0.85, ndotlSmooth), 0.0, 1.0);
+    // 1. Deep Obsidian Oceans with Realistic Dual-Lobe Specular & Grazing Fresnel Depth
+    vec3 oceanDark = vec3(0.012, 0.015, 0.022);
+    vec3 oceanMid = vec3(0.056, 0.072, 0.098);
+    float basinGrad = clamp(0.16 + 0.84 * smoothstep(-0.32, 0.88, ndotlSmooth), 0.0, 1.0);
     vec3 oceanCol = mix(oceanDark, oceanMid, basinGrad);
 
     vec3 halfVec = normalize(keyDir + vDir);
     float ndoth = max(dot(nWorld, halfVec), 0.0);
-    float oceanBroadSheen = pow(ndoth, 16.0) * 0.14;
-    float oceanTightSpec = pow(ndoth, 78.0) * 0.19;
-    oceanCol += vec3(0.76, 0.82, 0.90) * (oceanBroadSheen + oceanTightSpec);
+    float oceanBroadSheen = pow(ndoth, 18.0) * 0.16;
+    float oceanTightSpec = pow(ndoth, 96.0) * 0.24;
+    float ndotvBase = clamp(dot(nWorld, vDir), 0.0, 1.0);
+    float oceanFresnel = pow(1.0 - ndotvBase, 3.6) * 0.14;
+    oceanCol += vec3(0.78, 0.84, 0.94) * (oceanBroadSheen + oceanTightSpec + oceanFresnel * basinGrad);
 
     // Subtle deep orbital bathymetry grid shimmer on lit oceans
     float oceanLattice =
-      smoothstep(0.92, 1.0, sin(pObj.y * 92.0) * cos(atan(pObj.x, pObj.z) * 140.0));
-    oceanCol += vec3(0.18, 0.22, 0.28) * oceanLattice * basinGrad * 0.18;
+      smoothstep(0.925, 1.0, sin(pObj.y * 94.0) * cos(atan(pObj.x, pObj.z) * 142.0));
+    oceanCol += vec3(0.18, 0.22, 0.30) * oceanLattice * basinGrad * 0.14;
 
     // 2. Sculptural Silver-White & Graphite Continents (high contrast mineral terrain)
     float texLuma = dot(dayTex, vec3(0.299, 0.587, 0.114));
     float highLatFrost = smoothstep(0.32, 0.86, abs(pObj.y));
-    float mineralAlbedo = clamp(0.24 + texLuma * 0.58 + elev * 0.42 + highLatFrost * 0.28, 0.14, 1.0);
+    float mineralAlbedo = clamp(0.22 + texLuma * 0.62 + elev * 0.44 + highLatFrost * 0.26, 0.14, 1.0);
 
-    float ridgeLit = smoothstep(0.02, 0.88, ndotlKey * 0.92 + ndotlFill * 0.38 + elev * 0.30);
-    float cavityAO = mix(0.56, 1.08, smoothstep(0.05, 0.65, elev + abs(crystalA) * 0.24));
-    vec3 landShadow = vec3(0.085, 0.098, 0.118);
-    vec3 landMid = vec3(0.46, 0.51, 0.58);
+    float ridgeLit = smoothstep(0.02, 0.90, ndotlKey * 0.95 + ndotlFill * 0.36 + elev * 0.28);
+    float cavityAO = mix(0.52, 1.10, smoothstep(0.05, 0.65, elev + abs(crystalA) * 0.24));
+    vec3 landShadow = vec3(0.068, 0.078, 0.096);
+    vec3 landMid = vec3(0.45, 0.50, 0.57);
     vec3 landHighlight = vec3(0.97, 0.98, 1.0);
 
-    vec3 landCol = mix(landShadow, landMid, smoothstep(0.0, 0.48, ridgeLit));
-    landCol = mix(landCol, landHighlight, smoothstep(0.40, 0.95, ridgeLit * mineralAlbedo));
-    landCol += vec3(0.68, 0.74, 0.82) * pow(ndotlFill, 1.2) * 0.42 * mineralAlbedo;
+    vec3 landCol = mix(landShadow, landMid, smoothstep(0.0, 0.46, ridgeLit));
+    landCol = mix(landCol, landHighlight, smoothstep(0.38, 0.94, ridgeLit * mineralAlbedo));
+    landCol += vec3(0.70, 0.76, 0.84) * pow(ndotlFill, 1.25) * 0.38 * mineralAlbedo;
     landCol *= cavityAO;
+
+    // Subtle solar-terminator atmospheric dusk warmth (realistic orbital twilight scattering)
+    float terminatorBand = exp(-pow((ndotlSmooth + 0.04) * 5.0, 2.0));
+    landCol += vec3(0.88, 0.64, 0.24) * terminatorBand * 0.11 * (0.35 + 0.65 * mineralAlbedo);
 
     // Delicate silver-white technology micro-dot matrix embedded across landmass surfaces
     float dotU = fract(vUv.x * 520.0) - 0.5;
     float dotV = fract(vUv.y * 260.0) - 0.5;
     float landDot = smoothstep(0.24, 0.06, length(vec2(dotU, dotV)));
-    landCol = mix(landCol, vec3(0.96, 0.98, 1.0), landDot * 0.18 * (0.35 + 0.65 * ridgeLit));
+    landCol = mix(landCol, vec3(0.97, 0.98, 1.0), landDot * 0.16 * (0.35 + 0.65 * ridgeLit));
 
     vec3 rawSurface = mix(landCol, oceanCol, oceanMask);
     vec3 surface = mix(oceanDark, rawSurface, uTexMix);
@@ -133,32 +140,32 @@ const EARTH_FRAGMENT_SHADER = /* glsl */ `
        abs(smoothstep(0.40, 0.84, maskU.r) - oceanMask)) * 2.2;
     float coastGlow = clamp(edgeDelta + smoothstep(0.22, 0.65, maskTex.b) * landMask * 0.42, 0.0, 1.0);
     float sparkleMask = smoothstep(0.15, 0.92, sin(pObj.x * 74.0 + pObj.z * 62.0) * cos(pObj.y * 82.0));
-    float twilightBoost = 0.42 + 0.78 * smoothstep(0.42, -0.35, ndotlSmooth);
+    float twilightBoost = 0.44 + 0.82 * smoothstep(0.40, -0.36, ndotlSmooth);
 
-    float cityIntensity = pow(cityLights, 0.74) * landMask * (0.58 + 0.68 * twilightBoost) * uTexMix;
+    float cityIntensity = pow(cityLights, 0.72) * landMask * (0.58 + 0.74 * twilightBoost) * uTexMix;
     float coastSpark = coastGlow * (0.28 + 0.72 * sparkleMask) * (0.35 + 0.65 * twilightBoost) * uTexMix;
-    float twinkle = 0.90 + 0.10 * sin(uTime * 1.55 + pObj.x * 26.0 + pObj.z * 21.0);
+    float twinkle = 0.91 + 0.09 * sin(uTime * 1.45 + pObj.x * 26.0 + pObj.z * 21.0);
 
-    vec3 deepAmber = vec3(1.0, 0.52, 0.12);
-    vec3 warmGold = vec3(1.0, 0.79, 0.34);
-    vec3 whiteCore = vec3(1.0, 0.96, 0.85);
-    vec3 cityCol = mix(deepAmber, mix(warmGold, whiteCore, smoothstep(0.52, 0.95, cityLights)), smoothstep(0.18, 0.62, cityLights));
+    vec3 deepAmber = vec3(1.0, 0.54, 0.10);
+    vec3 warmGold = vec3(0.98, 0.88, 0.24);
+    vec3 whiteCore = vec3(1.0, 0.98, 0.88);
+    vec3 cityCol = mix(deepAmber, mix(warmGold, whiteCore, smoothstep(0.50, 0.94, cityLights)), smoothstep(0.16, 0.60, cityLights));
 
-    surface += cityCol * cityIntensity * twinkle * 2.55;
-    surface += mix(deepAmber, warmGold, sparkleMask) * coastSpark * 0.88;
+    surface += cityCol * cityIntensity * twinkle * 2.65;
+    surface += mix(deepAmber, warmGold, sparkleMask) * coastSpark * 0.92;
 
-    // 4. Photographic Cool Silver-Platinum Fresnel Atmospheric Horizon Rim (non-cartoon)
+    // 4. Photographic Cool Platinum + Faint Warm Dusk Fresnel Atmospheric Horizon Rim
     float ndotv = clamp(dot(nWorld, vDir), 0.0, 1.0);
-    float rimSoft = pow(1.0 - ndotv, 3.0);
-    float rimRazor = pow(1.0 - ndotv, 6.8);
-    float keyWeight = smoothstep(-0.45, 0.65, ndotlSmooth);
+    float rimSoft = pow(1.0 - ndotv, 2.9);
+    float rimRazor = pow(1.0 - ndotv, 6.4);
+    float keyWeight = smoothstep(-0.46, 0.66, ndotlSmooth);
 
-    vec3 slateRim = vec3(0.42, 0.49, 0.60);
-    vec3 platinumRim = vec3(0.86, 0.91, 0.98);
-    vec3 limbTint = mix(slateRim, platinumRim, smoothstep(0.25, 0.82, keyWeight));
-    limbTint = mix(limbTint, vec3(1.0, 0.88, 0.64), smoothstep(0.55, 0.98, rimRazor) * keyWeight * 0.22);
+    vec3 slateRim = vec3(0.36, 0.45, 0.60);
+    vec3 platinumRim = vec3(0.88, 0.92, 0.99);
+    vec3 limbTint = mix(slateRim, platinumRim, smoothstep(0.24, 0.84, keyWeight));
+    limbTint = mix(limbTint, vec3(0.98, 0.90, 0.38), smoothstep(0.52, 0.98, rimRazor) * (0.14 + terminatorBand * 0.30));
 
-    surface += limbTint * (rimSoft * 0.52 + rimRazor * 0.78) * (0.28 + 0.72 * keyWeight);
+    surface += limbTint * (rimSoft * 0.56 + rimRazor * 0.82) * (0.28 + 0.72 * keyWeight);
 
     gl_FragColor = vec4(surface, 1.0);
   }
@@ -229,40 +236,13 @@ const ATMOSPHERE_FRAGMENT_SHADER = /* glsl */ `
     float corona = pow(clamp(0.62 - ndotv, 0.0, 1.0), 4.2);
     float keyArc = smoothstep(-0.42, 0.65, dot(nWorld, keyDir));
 
-    vec3 slateGlow = vec3(0.36, 0.42, 0.54);
-    vec3 silverGlow = vec3(0.84, 0.88, 0.96);
-    vec3 col = mix(slateGlow, silverGlow, clamp(corona * 1.4, 0.0, 1.0));
+    vec3 slateGlow = vec3(0.30, 0.39, 0.56);
+    vec3 silverGlow = vec3(0.88, 0.92, 1.0);
+    vec3 col = mix(slateGlow, silverGlow, clamp(corona * 1.45, 0.0, 1.0));
+    col = mix(col, vec3(0.98, 0.90, 0.36), clamp((1.0 - keyArc) * 0.14, 0.0, 0.14));
 
-    float alpha = corona * (0.14 + 0.58 * keyArc);
-    gl_FragColor = vec4(col, clamp(alpha, 0.0, 0.58));
-  }
-`;
-
-const SHOOTING_STAR_VERTEX = /* glsl */ `
-  attribute float aTrail;
-  attribute float aAlpha;
-  attribute vec3 aHeadColor;
-  varying float vTrail;
-  varying float vAlpha;
-  varying vec3 vHeadColor;
-
-  void main() {
-    vTrail = aTrail;
-    vAlpha = aAlpha;
-    vHeadColor = aHeadColor;
-    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-  }
-`;
-
-const SHOOTING_STAR_FRAGMENT = /* glsl */ `
-  varying float vTrail;
-  varying float vAlpha;
-  varying vec3 vHeadColor;
-
-  void main() {
-    float tailAlpha = pow(vTrail, 2.2);
-    vec3 col = mix(vec3(0.65, 0.65, 0.68), vHeadColor, pow(vTrail, 1.4));
-    gl_FragColor = vec4(col, tailAlpha * vAlpha * 0.82);
+    float alpha = corona * (0.16 + 0.62 * keyArc);
+    gl_FragColor = vec4(col, clamp(alpha, 0.0, 0.62));
   }
 `;
 
@@ -310,7 +290,9 @@ export function EarthNetworkWebGLBackground({
     let width = container.clientWidth || window.innerWidth;
     let height = container.clientHeight || window.innerHeight;
     let isMobile = width < 768;
-    const initialDpr = isMobile ? 1 : Math.min(window.devicePixelRatio || 1, 1.85);
+    const computeDpr = (w: number) =>
+      w < 768 ? 1 : w >= 2560 ? Math.min(window.devicePixelRatio || 1, 1.3) : Math.min(window.devicePixelRatio || 1, 1.55);
+    const initialDpr = computeDpr(width);
 
     renderer.setPixelRatio(initialDpr);
     renderer.setSize(width, height, false);
@@ -371,7 +353,7 @@ export function EarthNetworkWebGLBackground({
 
     // 1. Sculpted PBR-Inspired Dark Charcoal Ocean + Silver Continent + Gold Coastlines Sphere
     const earthRadius = 2.72;
-    const sphereSegs = isMobile ? 54 : 72;
+    const sphereSegs = isMobile ? 54 : 80;
     const earthGeo = new THREE.SphereGeometry(earthRadius, sphereSegs, sphereSegs);
     const earthMat = new THREE.ShaderMaterial({
       uniforms: {
@@ -404,10 +386,10 @@ export function EarthNetworkWebGLBackground({
     let texReadyAt = 0;
 
     Promise.all([
-      loadTex('/images/earth/earth-day.webp', THREE.SRGBColorSpace, true),
-      loadTex('/images/earth/earth-mask.webp', THREE.NoColorSpace, true),
-      loadTex('/images/earth/earth-lights.webp', THREE.NoColorSpace, true),
-      loadTex('/images/earth/earth-clouds.webp', THREE.NoColorSpace, true),
+      loadTex(assetUrl('/images/earth/earth-day.webp'), THREE.SRGBColorSpace, true),
+      loadTex(assetUrl('/images/earth/earth-mask.webp'), THREE.NoColorSpace, true),
+      loadTex(assetUrl('/images/earth/earth-lights.webp'), THREE.NoColorSpace, true),
+      loadTex(assetUrl('/images/earth/earth-clouds.webp'), THREE.NoColorSpace, true),
     ])
       .then(([dayTex, maskTex, lightsTex, cloudTex]) => {
         if (disposed) return;
@@ -472,50 +454,7 @@ export function EarthNetworkWebGLBackground({
     shellPivotB.add(outerFiligree.lines);
     shellPivotB.add(outerFiligree.nodes);
 
-    // 6. Subtle Companion Shooting Stars Across Deep Black Space
-    const meteorCount = 3;
-    const starTrailPositions = new Float32Array(meteorCount * 6);
-    const starTrailEnds = new Float32Array(meteorCount * 2);
-    const starTrailAlphas = new Float32Array(meteorCount * 2);
-    const starTrailColors = new Float32Array(meteorCount * 6);
-
-    const shootingStars = Array.from({ length: meteorCount }, (_, idx) => {
-      const col = idx % 2 === 0 ? new THREE.Color('#ffffff') : new THREE.Color('#fde047');
-      starTrailEnds[idx * 2] = 0.0;
-      starTrailEnds[idx * 2 + 1] = 1.0;
-      for (let v = 0; v < 2; v++) {
-        starTrailColors[(idx * 2 + v) * 3] = col.r;
-        starTrailColors[(idx * 2 + v) * 3 + 1] = col.g;
-        starTrailColors[(idx * 2 + v) * 3 + 2] = col.b;
-      }
-      const isLower = idx % 2 === 1;
-      return {
-        start: new THREE.Vector3(
-          -5.5 + idx * 2.2,
-          isLower ? -1.8 - idx * 0.3 : 1.9 + idx * 0.3,
-          -2.4 - idx * 0.9
-        ),
-        dir: new THREE.Vector3(1.0, isLower ? -0.22 : -0.28, 0.1).normalize(),
-        length: 1.35 + idx * 0.35,
-        speed: 2.85 + idx * 0.45,
-        life: 0,
-        delay: 1.0 + idx * 1.9,
-      };
-    });
-
-    const meteorsGeo = new THREE.BufferGeometry();
-    meteorsGeo.setAttribute('position', new THREE.BufferAttribute(starTrailPositions, 3));
-    meteorsGeo.setAttribute('aTrail', new THREE.BufferAttribute(starTrailEnds, 1));
-    meteorsGeo.setAttribute('aAlpha', new THREE.BufferAttribute(starTrailAlphas, 1));
-    meteorsGeo.setAttribute('aHeadColor', new THREE.BufferAttribute(starTrailColors, 3));
-    const meteorsMat = new THREE.ShaderMaterial({
-      vertexShader: SHOOTING_STAR_VERTEX,
-      fragmentShader: SHOOTING_STAR_FRAGMENT,
-      transparent: true,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false,
-    });
-    scene.add(new THREE.LineSegments(meteorsGeo, meteorsMat));
+    // 6. Shooting stars are rendered cleanly by GlobalAnimatedBackdrop's single rAF pass
 
     // Responsive positioning inside Hero Secure Box (#hero-earth-frame)
     const targetPos = new THREE.Vector3(1.4, 0, 0);
@@ -580,7 +519,7 @@ export function EarthNetworkWebGLBackground({
         width = nextW;
         height = nextH;
         isMobile = width < 768;
-        const nextDpr = isMobile ? 1 : Math.min(window.devicePixelRatio || 1, 1.85);
+        const nextDpr = computeDpr(width);
         camera.aspect = width / Math.max(height, 1);
         camera.updateProjectionMatrix();
         renderer.setPixelRatio(nextDpr);
@@ -599,7 +538,7 @@ export function EarthNetworkWebGLBackground({
       computeResponsiveLayout();
     };
 
-    computeResponsiveLayout();
+    syncCanvasAndLayout();
     globeGroup.position.copy(targetPos);
     globeGroup.scale.setScalar(targetScale);
 
@@ -609,7 +548,7 @@ export function EarthNetworkWebGLBackground({
     let isTabVisible = !document.hidden;
 
     const handlePointerMove = (e: PointerEvent) => {
-      if (!interactive || !isHeroVisible) return;
+      if (!interactive || !isHeroVisible || isMobile) return;
       pointerX = (e.clientX / width - 0.5) * 0.22;
       pointerY = (e.clientY / height - 0.5) * 0.14;
     };
@@ -620,20 +559,25 @@ export function EarthNetworkWebGLBackground({
 
     let rafId = 0;
     const clock = new THREE.Clock();
-    let prevElapsed = 0;
     let lastDrawTime = 0;
 
     const animate = (now = performance.now()) => {
       rafId = 0;
       if (disposed || !isHeroVisible || !isTabVisible) return;
 
-      if (isMobile && lastDrawTime !== 0 && now - lastDrawTime < 32) {
+      const minInterval = isMobile ? 33 : width >= 2560 ? 22 : 16;
+      if (lastDrawTime !== 0 && now - lastDrawTime < minInterval) {
         rafId = requestAnimationFrame(animate);
         return;
       }
       lastDrawTime = now;
 
-      syncCanvasAndLayout();
+      // Avoid forced synchronous layout reads (getBoundingClientRect) inside rAF loop
+      if (focusCenterRef.current !== lastFocusMode) {
+        lastFocusMode = focusCenterRef.current;
+        focusTransitionFrames = 18;
+        computeResponsiveLayout();
+      }
       if (focusTransitionFrames > 0) {
         globeGroup.position.lerp(targetPos, 0.34);
         const nextS = globeGroup.scale.x + (targetScale - globeGroup.scale.x) * 0.34;
@@ -651,8 +595,6 @@ export function EarthNetworkWebGLBackground({
       }
 
       const elapsed = clock.getElapsedTime();
-      const dt = Math.min(elapsed - prevElapsed, 0.05);
-      prevElapsed = elapsed;
 
       earthMat.uniforms.uTime.value = elapsed;
       geoNetwork.arcMat.uniforms.uTime.value = elapsed;
@@ -672,52 +614,6 @@ export function EarthNetworkWebGLBackground({
 
         globeGroup.rotation.y += (pointerX - globeGroup.rotation.y) * 0.035;
         globeGroup.rotation.x += (0.24 - pointerY - globeGroup.rotation.x) * 0.035;
-
-        const sPosAttr = meteorsGeo.attributes.position as THREE.BufferAttribute;
-        const sAlphaAttr = meteorsGeo.attributes.aAlpha as THREE.BufferAttribute;
-        for (let i = 0; i < shootingStars.length; i++) {
-          const st = shootingStars[i];
-          if (st.delay > 0) {
-            st.delay -= dt;
-            sAlphaAttr.setX(i * 2, 0);
-            sAlphaAttr.setX(i * 2 + 1, 0);
-            continue;
-          }
-          st.life += dt * 0.36;
-          if (st.life >= 1) {
-            st.life = 0;
-            st.delay = 2.6 + Math.random() * 4.2;
-            const upper = i % 2 === 0;
-            st.start.set(
-              -6.5 + Math.random() * 7.5,
-              upper ? 1.6 + Math.random() * 1.4 : -1.5 - Math.random() * 1.3,
-              -2.2 - Math.random() * 3.0
-            );
-            st.dir
-              .set(0.88 + Math.random() * 0.3, -0.22 - Math.random() * 0.22, 0.12)
-              .normalize();
-            sAlphaAttr.setX(i * 2, 0);
-            sAlphaAttr.setX(i * 2 + 1, 0);
-            continue;
-          }
-
-          const fade = Math.sin(st.life * Math.PI);
-          const travel = st.life * st.speed;
-          const headX = st.start.x + st.dir.x * travel;
-          const headY = st.start.y + st.dir.y * travel;
-          const headZ = st.start.z + st.dir.z * travel;
-          sPosAttr.setXYZ(
-            i * 2,
-            headX - st.dir.x * st.length,
-            headY - st.dir.y * st.length,
-            headZ - st.dir.z * st.length
-          );
-          sPosAttr.setXYZ(i * 2 + 1, headX, headY, headZ);
-          sAlphaAttr.setX(i * 2, fade);
-          sAlphaAttr.setX(i * 2 + 1, fade);
-        }
-        sPosAttr.needsUpdate = true;
-        sAlphaAttr.needsUpdate = true;
       }
 
       renderer.render(scene, camera);
@@ -729,7 +625,6 @@ export function EarthNetworkWebGLBackground({
 
     const scheduleAnimate = () => {
       if (prefersReducedMotion || rafId !== 0 || !isHeroVisible || !isTabVisible) return;
-      prevElapsed = clock.getElapsedTime();
       rafId = requestAnimationFrame(animate);
     };
 
@@ -825,8 +720,6 @@ export function EarthNetworkWebGLBackground({
       outerFiligree.lineMat.dispose();
       outerFiligree.nodeGeo.dispose();
       outerFiligree.nodeMat.dispose();
-      meteorsGeo.dispose();
-      meteorsMat.dispose();
       renderer.dispose();
 
       if (renderer.domElement.parentNode === container) {

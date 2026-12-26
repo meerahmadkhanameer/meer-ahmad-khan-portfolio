@@ -18,7 +18,7 @@ function inlineProductionCssPlugin(): Plugin {
         if (fileName.endsWith('.css') && asset.type === 'asset') {
           const cssContent = typeof asset.source === 'string' ? asset.source : Buffer.from(asset.source).toString('utf8');
           const escapedName = fileName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-          const linkRegex = new RegExp(`<link[^>]*rel=["']stylesheet["'][^>]*href=["']/?${escapedName}["'][^>]*>`, 'i');
+          const linkRegex = new RegExp(`<link[^>]*rel=["']stylesheet["'][^>]*href=["'][^"']*${escapedName}["'][^>]*>`, 'i');
           if (linkRegex.test(html)) {
             html = html.replace(linkRegex, `<style>${cssContent}</style>`);
             delete bundle[fileName];
@@ -31,6 +31,7 @@ function inlineProductionCssPlugin(): Plugin {
 }
 
 export default defineConfig({
+  base: process.env.VITE_BASE_PATH || '/',
   plugins: [react(), inlineProductionCssPlugin()],
   resolve: {
     alias: {
@@ -53,7 +54,7 @@ export default defineConfig({
     minify: 'esbuild',
     modulePreload: {
       resolveDependencies: (_filename, deps) =>
-        deps.filter((dep) => !dep.includes('motion') && !dep.includes('three')),
+        deps.filter((dep) => !dep.includes('motion') && !dep.includes('three') && !dep.includes('gsap')),
     },
     rollupOptions: {
       output: {

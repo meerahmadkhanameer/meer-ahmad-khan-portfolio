@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://meer-ahmad-khan-portfolio.vercel.app/sitemap.xml
+Sitemap: https://meerahmadkhan.online/sitemap.xml

@@ -2,11 +2,36 @@ export interface SocialLinks {
   linkedin: string;
   credly: string;
   github: string;
+  nexvora: string;
   website: string;
   email: string;
   phone: string;
   whatsapp: string;
   whatsappUrl: string;
+  /** Optional authentic social links — only rendered once populated with verified URLs. */
+  facebook?: string;
+  tiktok?: string;
+  youtube?: string;
+}
+
+export interface EducationItem {
+  institution: string;
+  degree: string;
+  duration: string;
+  status: string;
+}
+
+export interface LanguageItem {
+  name: string;
+  proficiency: string;
+}
+
+export interface CvCertificateItem {
+  id: string;
+  title: string;
+  issuer: string;
+  issuedDate: string;
+  domain: string;
 }
 
 export interface ProfileIdentity {
@@ -16,10 +41,16 @@ export interface ProfileIdentity {
   initials: string;
   headline: string;
   company: string;
+  companyUrl: string;
+  secondaryCompany: string;
   roleTitle: string;
+  roleBadge: string;
   location: string;
   portraitUrl: string;
+  avatarUrl: string;
+  nexvoraLogoUrl: string;
   credlyAvatarUrl: string;
+  resumePdfUrl: string;
   availabilityLabel: string;
   shortIntro: string;
   aboutStory: string[];
@@ -32,6 +63,8 @@ export interface ProfileIdentity {
     label: string;
     source: string;
   }[];
+  education: EducationItem[];
+  languages: LanguageItem[];
   social: SocialLinks;
   verificationNotes: {
     linkedInNote: string;
@@ -64,7 +97,9 @@ export type SkillCategory =
   | 'Databases'
   | 'Cloud & DevOps'
   | 'UI/UX & Product'
-  | 'AI & Engineering';
+  | 'AI & Engineering'
+  | 'Leadership & PM'
+  | 'Sales & Growth';
 
 export interface SkillItem {
   name: string;
@@ -76,14 +111,16 @@ export interface SkillItem {
 export interface ExperienceItem {
   id: string;
   company: string;
+  companyUrl?: string;
   position: string;
   duration: string;
   location: string;
-  statusTag: 'Verified via Credly' | 'Editable Template';
+  statusTag: 'Verified via Credly' | 'Verified via CV & Web' | 'Verified via CV' | 'Editable Template';
   summary: string;
   responsibilities: string[];
   technologies: string[];
   achievements: string[];
+  logoUrl?: string;
   needsReview?: boolean;
 }
 
@@ -126,6 +163,7 @@ export interface CredlyBadge {
   expirationDate?: string;
   badgeUrl: string;
   imageUrl: string;
+  thumbnailUrl?: string;
   category: Exclude<BadgeCategory, 'All'>;
   featured?: boolean;
 }

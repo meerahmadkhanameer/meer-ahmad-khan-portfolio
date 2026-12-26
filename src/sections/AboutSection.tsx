@@ -1,4 +1,4 @@
-import { CheckCircle2, Compass, Lightbulb, Target } from 'lucide-react';
+import { CheckCircle2, Compass, ExternalLink, GraduationCap, Languages, Lightbulb, Target } from 'lucide-react';
 import { PROFILE } from '@/data/profile';
 import { Reveal } from '@/components/ui/Reveal';
 import { TiltCard } from '@/components/ui/TiltCard';
@@ -9,41 +9,63 @@ export function AboutSection() {
       id="about"
       className="section-energy-seam relative bg-transparent py-14 sm:py-20 lg:py-28"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="container-studio">
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
           {/* Portrait & Verified Identity Column */}
           <Reveal className="lg:col-span-5">
             <TiltCard maxTilt={5}>
-              <div className="relative overflow-hidden rounded-3xl border border-white/[0.11] border-t-white/[0.18] bg-[#0b0c10] p-2.5 shadow-elevated sm:p-3">
-                <div className="relative aspect-[4/4.2] overflow-hidden rounded-2xl bg-[#0b0c10] sm:aspect-[4/4.5]">
+              <div className="relative overflow-hidden rounded-3xl border border-white/[0.12] border-t-white/[0.2] bg-[#08080b] p-2.5 shadow-elevated sm:p-3">
+                <div className="relative aspect-[4/4.2] overflow-hidden rounded-2xl bg-[#08080b] sm:aspect-[4/4.4]">
                   <img
                     src={PROFILE.portraitUrl}
                     alt={`${PROFILE.fullName} — ${PROFILE.roleTitle}`}
-                    width={460}
-                    height={529}
+                    width={512}
+                    height={512}
                     loading="lazy"
                     decoding="async"
                     className="h-full w-full object-cover object-top transition-transform duration-700 hover:scale-[1.03]"
                   />
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050608]/95 via-transparent to-[#050608]/25" />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#030305]/96 via-transparent to-[#030305]/20" />
 
-                  <div className="absolute bottom-3 left-3 right-3 rounded-2xl border border-white/12 border-t-white/20 bg-[#08090d]/94 p-3.5 text-white backdrop-blur-md sm:bottom-4 sm:left-4 sm:right-4 sm:p-4">
+                  <div className="absolute bottom-3 left-3 right-3 rounded-2xl border border-white/[0.14] border-t-white/[0.22] bg-[#060609]/[0.96] p-3.5 text-white shadow-elevated sm:bottom-4 sm:left-4 sm:right-4 sm:p-4">
                     <div className="flex items-center justify-between gap-2">
                       <div>
                         <p className="font-display text-base font-bold text-white">
                           {PROFILE.fullName}
                         </p>
                         <p className="text-xs text-gray-300">
-                          {PROFILE.roleTitle} · {PROFILE.location}
+                          {PROFILE.roleBadge} · {PROFILE.location}
                         </p>
                       </div>
-                      <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-yellow-400/25 bg-yellow-400/10 px-2.5 py-1 font-mono text-[10px] font-semibold text-yellow-300">
+                      <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-yellow-400/30 bg-yellow-400/12 px-2.5 py-1 font-mono text-[10px] font-semibold text-yellow-300">
                         <CheckCircle2 className="h-3 w-3" />
-                        Credly Verified
+                        Verified
                       </span>
                     </div>
                   </div>
                 </div>
+
+                {/* Nexvora 2027 Co-Founder Spotlight Strip */}
+                <a
+                  href={PROFILE.social.nexvora}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-2.5 flex items-center justify-between gap-3 rounded-2xl border border-white/[0.09] bg-[#0c0c10] px-4 py-3 transition-colors hover:border-yellow-400/50"
+                >
+                  <div className="flex min-w-0 items-center gap-3">
+                    <img
+                      src={PROFILE.nexvoraLogoUrl}
+                      alt="Nexvora Solutions"
+                      width={86}
+                      height={16}
+                      className="h-4 w-auto shrink-0 object-contain"
+                    />
+                    <span className="truncate font-mono text-[11px] text-gray-300">
+                      Co-Founder · 2027
+                    </span>
+                  </div>
+                  <ExternalLink className="h-3.5 w-3.5 shrink-0 text-yellow-400" />
+                </a>
               </div>
             </TiltCard>
           </Reveal>
@@ -134,6 +156,53 @@ export function AboutSection() {
                 ))}
               </div>
             </Reveal>
+
+            {/* CV Education & Languages Row */}
+            <div className="mt-4 grid gap-4 md:grid-cols-2">
+              <Reveal delay={0.32}>
+                <div className="card-premium h-full rounded-2xl p-5">
+                  <div className="flex items-center gap-2.5">
+                    <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-yellow-400/25 bg-yellow-400/10 text-yellow-400">
+                      <GraduationCap className="h-4 w-4" />
+                    </div>
+                    <h3 className="font-display text-sm font-bold text-white">Education</h3>
+                  </div>
+                  <ul className="mt-3.5 space-y-2.5">
+                    {PROFILE.education.map((edu) => (
+                      <li key={edu.institution} className="border-l-2 border-yellow-400/40 pl-3">
+                        <p className="text-xs font-semibold text-white">{edu.degree}</p>
+                        <p className="text-[11.5px] text-gray-300">{edu.institution}</p>
+                        <p className="font-mono text-[10px] text-gray-400">{edu.duration}</p>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </Reveal>
+
+              <Reveal delay={0.36}>
+                <div className="card-premium h-full rounded-2xl p-5">
+                  <div className="flex items-center gap-2.5">
+                    <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/12 bg-white/5 text-white">
+                      <Languages className="h-4 w-4 text-yellow-400" />
+                    </div>
+                    <h3 className="font-display text-sm font-bold text-white">Languages</h3>
+                  </div>
+                  <ul className="mt-3.5 space-y-2">
+                    {PROFILE.languages.map((lang) => (
+                      <li
+                        key={lang.name}
+                        className="flex items-center justify-between gap-2 rounded-xl border border-white/[0.07] bg-[#08080c] px-3 py-2 text-xs"
+                      >
+                        <span className="font-semibold text-white">{lang.name}</span>
+                        <span className="font-mono text-[10.5px] text-gray-400">
+                          {lang.proficiency}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </Reveal>
+            </div>
           </div>
         </div>
       </div>

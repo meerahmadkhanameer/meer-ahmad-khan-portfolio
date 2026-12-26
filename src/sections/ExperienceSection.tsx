@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Briefcase, Calendar, Edit3, MapPin, ShieldCheck } from 'lucide-react';
+import { Briefcase, Calendar, ExternalLink, MapPin, ShieldCheck } from 'lucide-react';
 import { EXPERIENCE } from '@/data/profile';
 import { Reveal } from '@/components/ui/Reveal';
 
@@ -42,7 +42,7 @@ export function ExperienceSection() {
       id="experience"
       className="section-energy-seam relative bg-transparent py-14 sm:py-20 lg:py-28"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="container-studio">
         <Reveal>
           <div className="max-w-2xl">
             <span className="section-eyebrow">
@@ -53,8 +53,8 @@ export function ExperienceSection() {
               <span className="text-gradient-brand">timeline</span>.
             </h2>
             <p className="mt-4 text-base text-gray-300">
-              Grounded in verified Credly records, with an editable template slot
-              ready for your private LinkedIn employment dates and past roles.
+              Verified leadership, software delivery, B2B sales, and freelance
+              experience sourced from Nexvora Solutions, Credly, and your CV.
             </p>
           </div>
         </Reveal>
@@ -78,7 +78,7 @@ export function ExperienceSection() {
                 >
                   {/* Timeline Node */}
                   <span
-                    className={`absolute -left-[22px] top-7 flex h-3.5 w-3.5 items-center justify-center rounded-full ring-4 ring-[#060709] sm:-left-[33px] sm:top-8 sm:h-4 sm:w-4 ${
+                    className={`absolute -left-[22px] top-7 flex h-3.5 w-3.5 items-center justify-center rounded-full ring-4 ring-[#030305] sm:-left-[33px] sm:top-8 sm:h-4 sm:w-4 ${
                       item.needsReview ? 'bg-gray-400' : 'bg-yellow-400'
                     }`}
                   />
@@ -86,22 +86,36 @@ export function ExperienceSection() {
                   <div className="flex flex-wrap items-start justify-between gap-4">
                     <div>
                       <div className="flex flex-wrap items-center gap-2.5">
-                        <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-[#09090b] px-3 py-1 font-mono text-[11px] font-semibold text-white">
-                          <Briefcase className="h-3 w-3 text-yellow-400" />
-                          {item.company}
-                        </span>
-                        <span
-                          className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-mono text-[11px] font-semibold ${
-                            item.needsReview
-                              ? 'border border-white/15 bg-white/5 text-gray-300'
-                              : 'border border-yellow-400/25 bg-yellow-400/10 text-yellow-300'
-                          }`}
-                        >
-                          {item.needsReview ? (
-                            <Edit3 className="h-3 w-3" />
-                          ) : (
-                            <ShieldCheck className="h-3 w-3" />
-                          )}
+                        {item.companyUrl ? (
+                          <a
+                            href={item.companyUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`${item.company} website (opens in a new tab)`}
+                            className="inline-flex items-center gap-2 rounded-full border border-yellow-400/35 bg-[#07070a] px-3.5 py-1.5 font-mono text-[11px] font-semibold text-white transition-colors hover:border-yellow-400"
+                          >
+                            {item.logoUrl ? (
+                              <img
+                                src={item.logoUrl}
+                                alt=""
+                                aria-hidden="true"
+                                width={75}
+                                height={14}
+                                className="h-3.5 w-auto object-contain"
+                              />
+                            ) : (
+                              <Briefcase className="h-3 w-3 text-yellow-400" aria-hidden="true" />
+                            )}
+                            <ExternalLink className="h-3 w-3 text-yellow-400" aria-hidden="true" />
+                          </a>
+                        ) : (
+                          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-[#07070a] px-3 py-1 font-mono text-[11px] font-semibold text-white">
+                            <Briefcase className="h-3 w-3 text-yellow-400" />
+                            {item.company}
+                          </span>
+                        )}
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-yellow-400/28 bg-yellow-400/10 px-3 py-1 font-mono text-[11px] font-semibold text-yellow-300">
+                          <ShieldCheck className="h-3 w-3" />
                           {item.statusTag}
                         </span>
                       </div>

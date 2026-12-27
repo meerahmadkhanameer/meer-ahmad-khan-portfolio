@@ -77,7 +77,11 @@ export function ServicesSection() {
 
               return (
                 <Reveal key={service.id} delay={idx * 0.05}>
-                  <article className="card-premium rounded-2xl p-5 sm:rounded-3xl sm:p-7">
+                  <article
+                    className={`card-premium rounded-2xl p-5 sm:rounded-3xl sm:p-7 ${
+                      isExpanded ? 'border-yellow-400/32 border-t-yellow-300/42' : ''
+                    }`}
+                  >
                     <div className="flex flex-wrap items-start justify-between gap-3 sm:flex-nowrap sm:gap-4">
                       <div className="flex min-w-0 flex-1 items-center gap-3.5 sm:gap-4">
                         <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-white/10 bg-[#09090b] text-yellow-400 shadow-soft sm:h-12 sm:w-12">
@@ -124,7 +128,7 @@ export function ServicesSection() {
                           transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
                           className="overflow-hidden"
                         >
-                          <div className="mt-5 rounded-2xl border border-white/10 bg-[#050508]/95 p-4">
+                          <div className="mt-5 rounded-2xl border border-white/[0.1] bg-[#040407]/70 p-4 backdrop-blur-md">
                             <p className="mb-2.5 font-mono text-[11px] font-semibold tracking-wider text-gray-400 uppercase">
                               Key Deliverables
                             </p>

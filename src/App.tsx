@@ -2,7 +2,9 @@ import { ComponentType, LazyExoticComponent, Suspense, lazy, useEffect, useRef, 
 import { useLenisScroll } from '@/hooks/useLenisScroll';
 import { Preloader } from '@/components/animations/Preloader';
 import { ScrollProgress } from '@/components/animations/ScrollProgress';
+import { CardSpotlight } from '@/components/animations/CardSpotlight';
 import { LanguageMarquee } from '@/components/ui/LanguageMarquee';
+import { SectionRail } from '@/components/ui/SectionRail';
 import { Navbar } from '@/components/layout/Navbar';
 import { HeroSection } from '@/sections/HeroSection';
 
@@ -182,7 +184,9 @@ export function App() {
       )}
       <Preloader />
       <ScrollProgress />
+      <CardSpotlight />
       <Navbar />
+      <SectionRail />
 
       <main className="relative z-10 overflow-x-clip">
         <HeroSection />

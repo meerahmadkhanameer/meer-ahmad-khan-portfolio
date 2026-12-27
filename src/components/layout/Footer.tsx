@@ -100,7 +100,7 @@ export function Footer() {
                   href={PROFILE.social.nexvora}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2.5 rounded-xl border border-white/[0.1] bg-[#0a0a0e]/96 px-3.5 py-2 transition-colors hover:border-yellow-400/55"
+                  className="inline-flex items-center gap-2.5 rounded-xl border border-white/[0.12] bg-[#07070c]/74 px-3.5 py-2 backdrop-blur-md transition-all hover:border-yellow-400/55 hover:bg-[#101018]/88"
                 >
                   <img
                     src={PROFILE.nexvoraLogoUrl}

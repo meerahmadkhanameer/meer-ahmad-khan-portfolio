@@ -267,7 +267,7 @@ export function ContactSection() {
                       placeholder="e.g. Alex Morgan"
                       value={form.name}
                       onChange={(e) => setForm({ ...form, name: e.target.value })}
-                      className="w-full rounded-xl border border-white/10 bg-[#09090b]/90 px-4 py-3 text-sm text-white placeholder:text-gray-500 transition-colors focus:border-yellow-400 focus:bg-[#09090b] focus:outline-none"
+                      className="w-full rounded-xl border border-white/12 bg-[#06060a]/72 px-4 py-3 text-sm text-white placeholder:text-gray-500 backdrop-blur-sm transition-colors focus:border-yellow-400 focus:bg-[#09090e]/90 focus:outline-none"
                     />
                     {fieldErrors.name && (
                       <p className="mt-1 text-xs text-yellow-300">{fieldErrors.name}</p>
@@ -288,7 +288,7 @@ export function ContactSection() {
                       placeholder="you@company.com"
                       value={form.email}
                       onChange={(e) => setForm({ ...form, email: e.target.value })}
-                      className="w-full rounded-xl border border-white/10 bg-[#09090b]/90 px-4 py-3 text-sm text-white placeholder:text-gray-500 transition-colors focus:border-yellow-400 focus:bg-[#09090b] focus:outline-none"
+                      className="w-full rounded-xl border border-white/12 bg-[#06060a]/72 px-4 py-3 text-sm text-white placeholder:text-gray-500 backdrop-blur-sm transition-colors focus:border-yellow-400 focus:bg-[#09090e]/90 focus:outline-none"
                     />
                     {fieldErrors.email && (
                       <p className="mt-1 text-xs text-yellow-300">{fieldErrors.email}</p>
@@ -311,7 +311,7 @@ export function ContactSection() {
                       placeholder="New SaaS / Mobile MVP Build"
                       value={form.subject}
                       onChange={(e) => setForm({ ...form, subject: e.target.value })}
-                      className="w-full rounded-xl border border-white/10 bg-[#09090b]/90 px-4 py-3 text-sm text-white placeholder:text-gray-500 transition-colors focus:border-yellow-400 focus:bg-[#09090b] focus:outline-none"
+                      className="w-full rounded-xl border border-white/12 bg-[#06060a]/72 px-4 py-3 text-sm text-white placeholder:text-gray-500 backdrop-blur-sm transition-colors focus:border-yellow-400 focus:bg-[#09090e]/90 focus:outline-none"
                     />
                     {fieldErrors.subject && (
                       <p className="mt-1 text-xs text-yellow-300">
@@ -333,7 +333,7 @@ export function ContactSection() {
                       onChange={(e) =>
                         setForm({ ...form, projectType: e.target.value })
                       }
-                      className="w-full rounded-xl border border-white/10 bg-[#09090b]/90 px-4 py-3 text-sm text-white transition-colors focus:border-yellow-400 focus:bg-[#09090b] focus:outline-none"
+                      className="w-full rounded-xl border border-white/12 bg-[#06060a]/72 px-4 py-3 text-sm text-white backdrop-blur-sm transition-colors focus:border-yellow-400 focus:bg-[#09090e]/90 focus:outline-none"
                     >
                       {PROJECT_TYPES.map((type) => (
                         <option key={type} value={type} className="bg-[#101114] text-white">
@@ -358,7 +358,7 @@ export function ContactSection() {
                     placeholder="Tell me about your product goals, target platforms, or engineering needs..."
                     value={form.message}
                     onChange={(e) => setForm({ ...form, message: e.target.value })}
-                    className="w-full resize-y rounded-xl border border-white/10 bg-[#09090b]/90 px-4 py-3 text-sm text-white placeholder:text-gray-500 transition-colors focus:border-yellow-400 focus:bg-[#09090b] focus:outline-none"
+                    className="w-full resize-y rounded-xl border border-white/12 bg-[#06060a]/72 px-4 py-3 text-sm text-white placeholder:text-gray-500 backdrop-blur-sm transition-colors focus:border-yellow-400 focus:bg-[#09090e]/90 focus:outline-none"
                   />
                   {fieldErrors.message && (
                     <p className="mt-1 text-xs text-yellow-300">{fieldErrors.message}</p>

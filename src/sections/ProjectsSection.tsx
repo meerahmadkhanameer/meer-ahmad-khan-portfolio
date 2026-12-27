@@ -58,7 +58,7 @@ export function ProjectsSection() {
               </h2>
             </div>
 
-            <div className="flex items-start gap-2.5 rounded-2xl border border-white/[0.11] bg-[#09090d]/96 px-4 py-3 text-xs text-gray-300 lg:max-w-sm">
+            <div className="flex items-start gap-2.5 rounded-2xl border border-white/[0.13] bg-[#07070b]/70 px-4 py-3 text-xs text-gray-200 backdrop-blur-md lg:max-w-sm">
               <Info className="mt-0.5 h-4 w-4 shrink-0 text-yellow-400" />
               <p>
                 These showcase templates demonstrate verified capabilities and are
@@ -254,7 +254,7 @@ export function ProjectsSection() {
                   exit={{ opacity: 0, scale: 0.94, y: 20 }}
                   transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
                   onClick={(e) => e.stopPropagation()}
-                  className="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-3xl border border-white/14 bg-[#07070a] text-white shadow-elevated"
+                  className="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-3xl border border-white/16 bg-[#06060a]/92 text-white shadow-elevated backdrop-blur-2xl"
                 >
                   <div className="relative aspect-[16/9] w-full overflow-hidden bg-gray-950">
                     <img

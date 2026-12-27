@@ -154,7 +154,7 @@ export function LogoProfilePopover({
               y: resolvedPlacement === 'bottom' ? -6 : 6,
             }}
             transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className={`absolute left-0 z-[70] w-[min(392px,calc(100vw-2rem))] rounded-2xl border border-white/[0.14] border-t-white/[0.24] bg-[#060609]/[0.985] p-5 text-white shadow-[0_32px_78px_-12px_rgba(0,0,0,0.99)] backdrop-blur-xl ${
+            className={`absolute left-0 z-[70] w-[min(392px,calc(100vw-2rem))] rounded-2xl border border-white/[0.16] border-t-white/[0.28] bg-[#050509]/88 p-5 text-white shadow-[0_32px_78px_-12px_rgba(0,0,0,0.99)] backdrop-blur-2xl ${
               resolvedPlacement === 'bottom' ? 'top-full mt-3' : 'bottom-full mb-3'
             }`}
           >

@@ -40,10 +40,10 @@ export function FaqSection() {
               return (
                 <Reveal key={faq.question} delay={idx * 0.04}>
                   <div
-                    className={`rounded-2xl border transition-colors ${
+                    className={`rounded-2xl border backdrop-blur-md transition-all duration-300 ${
                       isOpen
-                        ? 'border-yellow-400/38 border-t-yellow-300/48 bg-[#09090d]/[0.97] shadow-soft'
-                        : 'border-white/[0.09] border-t-white/[0.14] bg-[#07070a]/[0.94] hover:border-white/25'
+                        ? 'border-yellow-400/42 border-t-yellow-300/52 bg-[#08080e]/78 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_20px_48px_-18px_rgba(0,0,0,0.92)]'
+                        : 'border-white/[0.1] border-t-white/[0.16] bg-[#06060a]/64 hover:border-white/25 hover:bg-[#0a0a10]/76'
                     }`}
                   >
                     <button

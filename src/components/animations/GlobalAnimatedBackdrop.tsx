@@ -539,21 +539,21 @@ export function GlobalAnimatedBackdrop() {
       className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#010103] select-none"
       style={{
         backgroundImage:
-          'radial-gradient(circle at 20% 24%, rgba(245, 237, 0, 0.028), transparent 40%), radial-gradient(circle at 76% 48%, rgba(255, 255, 255, 0.012), transparent 45%), radial-gradient(circle at 82% 84%, rgba(245, 237, 0, 0.024), transparent 42%)',
+          'radial-gradient(circle at 18% 22%, rgba(245, 237, 0, 0.042), transparent 42%), radial-gradient(circle at 78% 46%, rgba(255, 255, 255, 0.018), transparent 46%), radial-gradient(circle at 82% 84%, rgba(245, 237, 0, 0.036), transparent 44%)',
       }}
       aria-hidden="true"
     >
       {/* Subtle Architectural Hairline Grid Overlay (Masked Cleanly at Edges) */}
       <div
-        className="pointer-events-none absolute inset-0 opacity-55 sm:opacity-70"
+        className="pointer-events-none absolute inset-0 opacity-65 sm:opacity-80"
         style={{
           backgroundImage:
-            'linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px)',
+            'linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px)',
           backgroundSize: '64px 64px',
           maskImage:
-            'radial-gradient(ellipse 84% 76% at 50% 45%, rgba(0,0,0,0.75) 22%, transparent 90%)',
+            'radial-gradient(ellipse 86% 78% at 50% 45%, rgba(0,0,0,0.85) 22%, transparent 92%)',
           WebkitMaskImage:
-            'radial-gradient(ellipse 84% 76% at 50% 45%, rgba(0,0,0,0.75) 22%, transparent 90%)',
+            'radial-gradient(ellipse 86% 78% at 50% 45%, rgba(0,0,0,0.85) 22%, transparent 92%)',
         }}
       />
 

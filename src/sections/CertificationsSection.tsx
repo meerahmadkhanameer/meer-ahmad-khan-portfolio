@@ -126,7 +126,7 @@ export function CertificationsSection() {
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex h-16 w-16 items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-white/95 p-1.5">
                       {failedImages[badge.id] ? (
-                        <div className="flex h-full w-full flex-col items-center justify-center rounded-xl bg-gray-900 text-yellow-400">
+                        <div className="flex h-full w-full items-center justify-center rounded-xl border border-white/10 bg-[#050508]/75 text-yellow-400">
                           <Award className="h-6 w-6" />
                         </div>
                       ) : (
@@ -275,7 +275,7 @@ export function CertificationsSection() {
                   animate={{ opacity: 1, scale: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.94, y: 16 }}
                   onClick={(e) => e.stopPropagation()}
-                  className="relative w-full max-w-lg rounded-3xl border border-white/12 bg-[#0c0d10] p-6 text-white shadow-elevated sm:p-8"
+                  className="relative w-full max-w-lg rounded-3xl border border-white/16 bg-[#06060a]/92 p-6 text-white shadow-elevated backdrop-blur-2xl sm:p-8"
                 >
                   <button
                     type="button"

@@ -246,7 +246,7 @@ export function ProcessSection() {
           <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end lg:gap-8">
             <div className="max-w-2xl lg:max-w-[700px]">
               <span className="section-eyebrow">08 · Engineering Process</span>
-              <h2 className="mt-3.5 font-display text-[1.95rem] font-extrabold leading-[1.06] tracking-tight text-white sm:text-4xl lg:text-[2.85rem]">
+              <h2 className="mt-3 font-display text-[1.65rem] font-extrabold leading-[1.08] tracking-tight text-white sm:text-[2.05rem] lg:text-[2.4rem]">
                 <span className="block">From raw concept</span>
                 <span className="mt-0.5 block">
                   to <span className="text-gradient-brand">observable production.</span>
@@ -254,7 +254,7 @@ export function ProcessSection() {
               </h2>
             </div>
 
-            <p className="max-w-sm text-sm leading-relaxed text-zinc-400 lg:pb-1">
+            <p className="max-w-sm text-[13.5px] leading-relaxed text-zinc-400 lg:pb-1">
               A seven-stage lifecycle balancing human-centered UX discovery with
               automated CI/CD and post-launch reliability.
             </p>
@@ -318,7 +318,7 @@ export function ProcessSection() {
                       />
                     </div>
 
-                    <h3 className="mt-3.5 font-display text-lg font-bold tracking-tight text-white">
+                    <h3 className="mt-3 font-display text-[16.5px] font-bold tracking-tight text-white">
                       {stage.title}
                     </h3>
 

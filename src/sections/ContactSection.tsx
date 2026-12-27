@@ -2,7 +2,9 @@ import { FormEvent, useEffect, useState } from 'react';
 import {
   AlertCircle,
   ArrowUpRight,
+  Check,
   CheckCircle2,
+  Copy,
   ExternalLink,
   Loader2,
   Mail,
@@ -44,11 +46,22 @@ const INITIAL_FORM: FormState = {
 export function ContactSection() {
   const [form, setForm] = useState<FormState>(INITIAL_FORM);
   const [submitting, setSubmitting] = useState(false);
+  const [emailCopied, setEmailCopied] = useState(false);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<{
     type: 'success' | 'error';
     message: string;
   } | null>(null);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(PROFILE.social.email);
+      setEmailCopied(true);
+      window.setTimeout(() => setEmailCopied(false), 2000);
+    } catch {
+      // Clipboard API unavailable in restricted context
+    }
+  };
 
   useEffect(() => {
     const win = window as Window & {
@@ -132,37 +145,58 @@ export function ContactSection() {
               <span className="section-eyebrow">
                 10 · Contact &amp; Inquiries
               </span>
-              <h2 className="mt-3.5 font-display text-[1.75rem] font-extrabold leading-[1.1] tracking-tight text-white sm:text-4xl lg:text-5xl">
+              <h2 className="mt-3 font-display text-[1.6rem] font-extrabold leading-[1.1] tracking-tight text-white sm:text-[2rem] lg:text-[2.35rem]">
                 Have a product in mind?{' '}
                 <span className="text-gradient-brand">Let&apos;s build it.</span>
               </h2>
-              <p className="mt-5 text-base leading-relaxed text-gray-300">
+              <p className="mt-4 text-[14px] leading-relaxed text-gray-300 sm:text-[14.5px]">
                 Whether you&apos;re launching a new product with Nexvora Solutions
                 or Nextcollab, modernizing an existing architecture, or discussing
                 a B2B partnership, reach out directly below.
               </p>
 
-              <div className="mt-8 space-y-3.5">
-                {/* Clickable Email Card */}
-                <a
-                  href={`mailto:${PROFILE.social.email}`}
-                  className="card-premium flex items-center justify-between gap-4 rounded-2xl p-4"
-                >
-                  <div className="flex min-w-0 items-center gap-4">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-yellow-400/20 bg-yellow-400/10 text-yellow-400">
-                      <Mail className="h-5 w-5" />
+              <div className="mt-7 space-y-3">
+                {/* Clickable Email Card with One-Click Copy Button */}
+                <div className="card-premium flex items-center justify-between gap-2.5 rounded-2xl p-4">
+                  <a
+                    href={`mailto:${PROFILE.social.email}`}
+                    className="group flex min-w-0 flex-1 items-center gap-3.5"
+                  >
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-yellow-400/20 bg-yellow-400/10 text-yellow-400 transition-transform duration-200 group-hover:scale-105">
+                      <Mail className="h-4 w-4" />
                     </div>
                     <div className="min-w-0">
-                      <p className="font-mono text-[11px] text-gray-400 uppercase">
+                      <p className="font-mono text-[10.5px] text-gray-400 uppercase">
                         Direct Email
                       </p>
-                      <p className="truncate font-display text-sm font-bold text-white">
+                      <p className="truncate font-display text-[13.5px] font-bold text-white transition-colors group-hover:text-yellow-200">
                         {PROFILE.social.email}
                       </p>
                     </div>
-                  </div>
-                  <ArrowUpRight className="h-4 w-4 shrink-0 text-gray-400" />
-                </a>
+                  </a>
+                  <button
+                    type="button"
+                    onClick={handleCopyEmail}
+                    aria-label={emailCopied ? 'Email copied to clipboard' : 'Copy email address'}
+                    className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1.5 font-mono text-[10.5px] font-semibold transition-all duration-200 ${
+                      emailCopied
+                        ? 'border-emerald-400/50 bg-emerald-500/15 text-emerald-300'
+                        : 'border-white/12 bg-white/[0.04] text-gray-200 hover:border-yellow-400/55 hover:text-yellow-300'
+                    }`}
+                  >
+                    {emailCopied ? (
+                      <>
+                        <Check className="h-3 w-3" />
+                        <span>Copied</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="h-3 w-3" />
+                        <span>Copy</span>
+                      </>
+                    )}
+                  </button>
+                </div>
 
                 {/* Clickable Phone Card */}
                 <a

@@ -70,11 +70,11 @@ export function ExperienceSection() {
             <span className="section-eyebrow">
               04 · Professional Experience
             </span>
-            <h2 className="mt-3.5 font-display text-[1.75rem] font-extrabold leading-[1.12] tracking-tight text-white sm:text-4xl">
+            <h2 className="mt-3 font-display text-[1.6rem] font-extrabold leading-[1.12] tracking-tight text-white sm:text-[2rem] lg:text-[2.25rem]">
               Leadership &amp; engineering{' '}
               <span className="text-gradient-brand">timeline</span>.
             </h2>
-            <p className="mt-4 text-base text-gray-300">
+            <p className="mt-3.5 text-[14px] leading-relaxed text-gray-300 sm:text-[14.5px]">
               Verified leadership, software delivery, B2B sales, and freelance
               experience sourced from Nexvora Solutions, Credly, and your CV.
             </p>
@@ -142,7 +142,7 @@ export function ExperienceSection() {
                         </span>
                       </div>
 
-                      <h3 className="mt-3 font-display text-xl font-bold text-white sm:text-2xl">
+                      <h3 className="mt-3 font-display text-lg font-bold text-white sm:text-[1.25rem]">
                         {item.position}
                       </h3>
                     </div>
@@ -159,7 +159,7 @@ export function ExperienceSection() {
                     </div>
                   </div>
 
-                  <p className="mt-4 text-sm leading-relaxed text-gray-300 sm:text-[15px]">
+                  <p className="mt-3.5 text-[13.5px] leading-relaxed text-gray-300 sm:text-[14px]">
                     {item.summary}
                   </p>
 

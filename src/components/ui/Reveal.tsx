@@ -70,9 +70,9 @@ export function Reveal({ children, delay = 0, className = '', y = 14 }: RevealPr
     <motion.div
       ref={ref}
       initial={false}
-      animate={revealed ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: Math.max(y, 16), scale: 0.986 }}
+      animate={revealed ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: Math.max(y, 14), scale: 0.99 }}
       transition={{
-        duration: 0.58,
+        duration: 0.54,
         delay: revealed ? delay : 0,
         ease: [0.22, 1, 0.36, 1],
       }}

@@ -111,22 +111,22 @@ export function LogoProfilePopover({
         <div className="min-w-0">
           {isHeader ? (
             <>
-              <span className="block truncate font-display text-[13px] font-bold leading-tight text-white transition-colors group-hover:text-yellow-100 sm:text-sm">
+              <span className="block truncate font-display text-[12.5px] font-bold leading-tight text-white transition-colors group-hover:text-yellow-100 sm:text-[13px]">
                 {PROFILE.fullName}
               </span>
               <span
                 aria-hidden="true"
-                className="hidden font-mono text-[11px] text-gray-400 sm:block"
+                className="hidden font-mono text-[10.5px] text-gray-400 sm:block"
               >
                 @{PROFILE.handle}
               </span>
             </>
           ) : (
             <>
-              <p className="font-display text-base font-bold text-white transition-colors group-hover:text-yellow-100">
+              <p className="font-display text-[15px] font-bold text-white transition-colors group-hover:text-yellow-100">
                 {PROFILE.fullName}
               </p>
-              <p aria-hidden="true" className="font-mono text-xs text-gray-400">
+              <p aria-hidden="true" className="font-mono text-[11px] text-gray-400">
                 {PROFILE.roleTitle} · @{PROFILE.handle}
               </p>
             </>

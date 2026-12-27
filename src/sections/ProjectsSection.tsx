@@ -52,7 +52,7 @@ export function ProjectsSection() {
               <span className="section-eyebrow">
                 05 · Featured Architecture &amp; Portfolio
               </span>
-              <h2 className="mt-3.5 font-display text-[1.75rem] font-extrabold leading-[1.12] tracking-tight text-white sm:text-4xl lg:text-5xl">
+              <h2 className="mt-3 font-display text-[1.6rem] font-extrabold leading-[1.12] tracking-tight text-white sm:text-[2rem] lg:text-[2.35rem]">
                 Product blueprints engineered for{' '}
                 <span className="text-gradient-brand">real-world scale</span>.
               </h2>
@@ -69,38 +69,44 @@ export function ProjectsSection() {
           </div>
         </Reveal>
 
-        {/* Category Tabs — Horizontal Rail on Mobile */}
-        <div
-          role="tablist"
-          aria-label="Filter projects by category"
-          className="no-scrollbar -mx-4 mt-7 flex gap-2 overflow-x-auto px-4 pb-1 sm:mt-9 md:mx-0 md:flex-wrap md:overflow-visible md:px-0 md:pb-0"
-        >
-          {PROJECT_CATEGORIES.map((cat) => {
-            const active = category === cat;
-            return (
-              <button
-                key={cat}
-                role="tab"
-                type="button"
-                aria-selected={active}
-                onClick={() => setCategory(cat)}
-                className={`relative shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-xs font-semibold transition-colors sm:text-sm ${
-                  active
-                    ? 'text-gray-950'
-                    : 'border border-white/10 bg-[#0d0e12]/90 text-gray-300 hover:border-yellow-400/40 hover:text-white'
-                }`}
-              >
-                {active && (
-                  <motion.span
-                    layoutId="project-filter-pill"
-                    transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                    className="absolute inset-0 rounded-full bg-yellow-400 shadow-soft"
-                  />
-                )}
-                <span className="relative z-10">{cat}</span>
-              </button>
-            );
-          })}
+        {/* Category Tabs + Compact Project Count Indicator */}
+        <div className="mt-7 flex flex-col gap-3 sm:mt-8 md:flex-row md:items-center md:justify-between">
+          <div
+            role="tablist"
+            aria-label="Filter projects by category"
+            className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 md:mx-0 md:flex-wrap md:overflow-visible md:px-0 md:pb-0"
+          >
+            {PROJECT_CATEGORIES.map((cat) => {
+              const active = category === cat;
+              return (
+                <button
+                  key={cat}
+                  role="tab"
+                  type="button"
+                  aria-selected={active}
+                  onClick={() => setCategory(cat)}
+                  className={`relative shrink-0 whitespace-nowrap rounded-full px-3.5 py-1.5 text-[11.5px] font-semibold transition-colors sm:text-[13px] ${
+                    active
+                      ? 'text-gray-950'
+                      : 'border border-white/10 bg-[#0d0e12]/90 text-gray-300 hover:border-yellow-400/40 hover:text-white'
+                  }`}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="project-filter-pill"
+                      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                      className="absolute inset-0 rounded-full bg-yellow-400 shadow-soft"
+                    />
+                  )}
+                  <span className="relative z-10">{cat}</span>
+                </button>
+              );
+            })}
+          </div>
+          <p className="shrink-0 font-mono text-[11px] text-gray-400">
+            Showing <span className="font-semibold text-white">{filteredProjects.length}</span> of{' '}
+            {PROJECTS.length} blueprints
+          </p>
         </div>
 
         {/* Asymmetrical Editorial Grid */}
@@ -172,10 +178,10 @@ export function ProjectsSection() {
                   }`}
                 >
                   <div>
-                    <h3 className="font-display text-xl font-bold text-white sm:text-2xl">
+                    <h3 className="font-display text-lg font-bold text-white sm:text-[1.25rem]">
                       {project.title}
                     </h3>
-                    <p className="mt-3 text-sm leading-relaxed text-gray-300">
+                    <p className="mt-2.5 text-[13.5px] leading-relaxed text-gray-300">
                       {project.shortDescription}
                     </p>
 
@@ -195,10 +201,10 @@ export function ProjectsSection() {
                     <button
                       type="button"
                       onClick={() => setSelectedProject(project)}
-                      className="inline-flex items-center gap-2 text-sm font-bold text-white transition-colors hover:text-yellow-300"
+                      className="group/btn inline-flex items-center gap-1.5 text-[13px] font-bold text-white transition-colors hover:text-yellow-300"
                     >
                       <span>View Architecture Details</span>
-                      <ArrowUpRight className="h-4 w-4 text-yellow-400" />
+                      <ArrowUpRight className="h-4 w-4 text-yellow-400 transition-transform duration-200 group-hover/btn:-translate-y-0.5 group-hover/btn:translate-x-0.5" />
                     </button>
 
                     <div className="flex items-center gap-2">

@@ -21,11 +21,11 @@ export function FaqSection() {
                 <span className="section-eyebrow">
                   11 · Frequently Asked Questions
                 </span>
-                <h2 className="mt-3.5 font-display text-[1.75rem] font-extrabold leading-[1.12] tracking-tight text-white sm:text-4xl lg:text-5xl">
+                <h2 className="mt-3 font-display text-[1.6rem] font-extrabold leading-[1.12] tracking-tight text-white sm:text-[2rem] lg:text-[2.35rem]">
                   Questions,{' '}
                   <span className="text-gradient-brand">answered.</span>
                 </h2>
-                <p className="mt-4 text-base leading-relaxed text-gray-300">
+                <p className="mt-3.5 text-[14px] leading-relaxed text-gray-300 sm:text-[14.5px]">
                   Clear answers on how I collaborate, verify credentials, and
                   ship web, mobile, and cloud systems.
                 </p>
@@ -52,7 +52,7 @@ export function FaqSection() {
                       aria-expanded={isOpen}
                       className="flex w-full items-center justify-between gap-3 px-4 py-4 text-left sm:gap-4 sm:px-6 sm:py-5"
                     >
-                      <span className="font-display text-sm font-bold text-white sm:text-lg">
+                      <span className="font-display text-[14px] font-bold text-white sm:text-[16px]">
                         {faq.question}
                       </span>
                       <span

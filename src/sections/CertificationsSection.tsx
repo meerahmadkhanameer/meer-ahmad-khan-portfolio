@@ -64,11 +64,11 @@ export function CertificationsSection() {
               <span className="section-eyebrow">
                 06 · Verified Certifications &amp; Credly Badges
               </span>
-              <h2 className="mt-3.5 font-display text-[1.75rem] font-extrabold leading-[1.12] tracking-tight text-white sm:text-4xl">
+              <h2 className="mt-3 font-display text-[1.6rem] font-extrabold leading-[1.12] tracking-tight text-white sm:text-[2rem] lg:text-[2.25rem]">
                 <span className="text-gradient-brand">34 verified credentials</span>{' '}
                 from IBM, Google &amp; Coursera.
               </h2>
-              <p className="mt-3 text-base text-gray-300">
+              <p className="mt-3 text-[14px] text-gray-300 sm:text-[14.5px]">
                 Every certificate and digital badge below is verified on Credly
                 with its official issuer, issue date, and live verification link.
               </p>
@@ -102,7 +102,7 @@ export function CertificationsSection() {
                 type="button"
                 aria-selected={active}
                 onClick={() => setCategory(cat)}
-                className={`relative shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-xs font-semibold transition-colors sm:text-sm ${
+                className={`relative shrink-0 whitespace-nowrap rounded-full px-3.5 py-1.5 text-[11.5px] font-semibold transition-colors sm:text-[13px] ${
                   active
                     ? 'text-gray-950'
                     : 'border border-white/10 bg-[#0d0e12]/90 text-gray-300 hover:border-yellow-400/40 hover:text-white'
@@ -226,7 +226,7 @@ export function CertificationsSection() {
                 <span className="font-mono text-[11px] font-semibold tracking-[0.18em] text-yellow-400 uppercase">
                   Additional CV Credentials · 2024 – 2026
                 </span>
-                <h3 className="mt-1.5 font-display text-2xl font-bold text-white sm:text-3xl">
+                <h3 className="mt-1.5 font-display text-xl font-bold text-white sm:text-2xl">
                   12 Professional Certificates from Atlassian, Microsoft, GitHub &amp; More
                 </h3>
               </div>

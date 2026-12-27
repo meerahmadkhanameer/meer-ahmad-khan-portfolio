@@ -1,6 +1,9 @@
+import { useState } from 'react';
 import {
   ArrowUp,
   ArrowUpRight,
+  Check,
+  Copy,
   ExternalLink,
   Mail,
   MessageCircle,
@@ -24,6 +27,18 @@ const QUICK_LINKS = [
 ];
 
 export function Footer() {
+  const [emailCopied, setEmailCopied] = useState(false);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(PROFILE.social.email);
+      setEmailCopied(true);
+      window.setTimeout(() => setEmailCopied(false), 2000);
+    } catch {
+      // Clipboard API unavailable
+    }
+  };
+
   const scrollToTop = () => {
     const lenis = (window as Window & { __lenis?: { scrollTo: (t: number) => void } })
       .__lenis;
@@ -55,7 +70,7 @@ export function Footer() {
               <span className="font-mono text-[11px] font-semibold tracking-[0.2em] text-yellow-400 uppercase">
                 Nexvora (2027) &amp; Nextcollab · Open for Partnerships
               </span>
-              <h2 className="mt-2 font-display text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
+              <h2 className="mt-2 font-display text-xl font-extrabold tracking-tight text-white sm:text-2xl">
                 Have a project in mind?{' '}
                 <span className="text-gray-400">Let&apos;s build it right.</span>
               </h2>
@@ -91,7 +106,7 @@ export function Footer() {
             <div className="md:col-span-2 lg:col-span-5">
               <LogoProfilePopover placement="top" variant="footer" />
 
-              <p className="mt-5 max-w-md text-sm leading-relaxed text-gray-400">
+              <p className="mt-4 max-w-md text-[13px] leading-relaxed text-gray-400">
                 {PROFILE.shortIntro}
               </p>
 
@@ -142,14 +157,29 @@ export function Footer() {
               <p className="font-mono text-xs font-semibold tracking-wider text-yellow-400 uppercase">
                 Direct Contact &amp; Profiles
               </p>
-              <div className="mt-4 flex flex-col gap-3 text-sm">
-                <a
-                  href={`mailto:${PROFILE.social.email}`}
-                  className="inline-flex items-center gap-2 text-gray-300 transition-colors hover:text-yellow-400"
-                >
-                  <Mail className="h-4 w-4 shrink-0 text-yellow-400" />
-                  <span className="truncate">{PROFILE.social.email}</span>
-                </a>
+              <div className="mt-4 flex flex-col gap-3 text-[13px]">
+                <div className="flex items-center justify-between gap-2">
+                  <a
+                    href={`mailto:${PROFILE.social.email}`}
+                    className="inline-flex min-w-0 items-center gap-2 text-gray-300 transition-colors hover:text-yellow-400"
+                  >
+                    <Mail className="h-4 w-4 shrink-0 text-yellow-400" />
+                    <span className="truncate">{PROFILE.social.email}</span>
+                  </a>
+                  <button
+                    type="button"
+                    onClick={handleCopyEmail}
+                    aria-label={emailCopied ? 'Email copied to clipboard' : 'Copy email address'}
+                    className={`inline-flex shrink-0 items-center gap-1 rounded-full border px-2 py-0.5 font-mono text-[10px] font-semibold transition-colors ${
+                      emailCopied
+                        ? 'border-emerald-400/50 bg-emerald-500/15 text-emerald-300'
+                        : 'border-white/12 text-gray-400 hover:border-yellow-400/55 hover:text-yellow-300'
+                    }`}
+                  >
+                    {emailCopied ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
+                    <span>{emailCopied ? 'Copied' : 'Copy'}</span>
+                  </button>
+                </div>
                 <a
                   href={`tel:${PROFILE.social.phone}`}
                   className="inline-flex items-center gap-2 text-gray-300 transition-colors hover:text-yellow-400"

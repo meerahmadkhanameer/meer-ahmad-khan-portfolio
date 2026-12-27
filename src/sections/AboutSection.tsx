@@ -1,7 +1,8 @@
-import { CheckCircle2, Compass, ExternalLink, GraduationCap, Languages, Lightbulb, Target } from 'lucide-react';
+import { ArrowUpRight, CheckCircle2, Compass, ExternalLink, GraduationCap, Languages, Lightbulb, Target } from 'lucide-react';
 import { PROFILE } from '@/data/profile';
 import { Reveal } from '@/components/ui/Reveal';
 import { TiltCard } from '@/components/ui/TiltCard';
+import { scrollToSection } from '@/hooks/useLenisScroll';
 
 export function AboutSection() {
   return (
@@ -76,13 +77,13 @@ export function AboutSection() {
               <span className="section-eyebrow">
                 01 · About Me
               </span>
-              <h2 className="mt-3.5 font-display text-[1.75rem] font-extrabold leading-[1.12] tracking-tight text-white sm:text-4xl lg:text-[2.65rem]">
+              <h2 className="mt-3 font-display text-[1.6rem] font-extrabold leading-[1.12] tracking-tight text-white sm:text-[2rem] lg:text-[2.3rem]">
                 Bridging thoughtful UI/UX with{' '}
                 <span className="text-gradient-brand">production-grade engineering</span>.
               </h2>
             </Reveal>
 
-            <Reveal delay={0.08} className="mt-6 space-y-4 text-base leading-relaxed text-gray-300">
+            <Reveal delay={0.08} className="mt-5 space-y-3.5 text-[14px] leading-relaxed text-gray-300 sm:text-[14.5px]">
               {PROFILE.aboutStory.map((paragraph, idx) => (
                 <p key={idx}>{paragraph}</p>
               ))}
@@ -133,27 +134,43 @@ export function AboutSection() {
               </Reveal>
             </div>
 
-            {/* Verified Credentials Metrics Strip */}
+            {/* Verified Credentials Metrics Strip (Interactive Quick-Jump Navigation) */}
             <Reveal delay={0.28}>
-              <div className="card-premium mt-7 grid grid-cols-2 gap-4 rounded-2xl p-4 sm:mt-8 sm:grid-cols-3 sm:p-5">
-                {PROFILE.verifiedMetrics.map((metric, idx) => (
-                  <div
-                    key={metric.label}
-                    className={`${
-                      idx === 2 ? 'col-span-2 border-t border-white/10 pt-3 sm:col-span-1 sm:border-t-0 sm:pt-0' : ''
-                    } sm:border-r sm:border-white/10 sm:pr-4 last:border-r-0`}
-                  >
-                    <p className="font-display text-2xl font-extrabold text-gradient-brand">
-                      {metric.value}
-                    </p>
-                    <p className="mt-0.5 text-xs font-semibold text-white">
-                      {metric.label}
-                    </p>
-                    <p className="font-mono text-[10px] text-gray-400">
-                      Source: {metric.source}
-                    </p>
-                  </div>
-                ))}
+              <div className="card-premium mt-7 grid grid-cols-2 gap-3.5 rounded-2xl p-4 sm:mt-8 sm:grid-cols-3 sm:p-5">
+                {PROFILE.verifiedMetrics.map((metric, idx) => {
+                  const targetSection =
+                    metric.label.toLowerCase().includes('badge') ||
+                    metric.label.toLowerCase().includes('cert')
+                      ? 'certifications'
+                      : idx === 1
+                        ? 'skills'
+                        : 'experience';
+                  return (
+                    <button
+                      key={metric.label}
+                      type="button"
+                      onClick={() => scrollToSection(targetSection)}
+                      className={`group rounded-xl p-1 text-left transition-colors hover:bg-white/[0.03] ${
+                        idx === 2
+                          ? 'col-span-2 border-t border-white/10 pt-3 sm:col-span-1 sm:border-t-0 sm:pt-1'
+                          : ''
+                      } sm:border-r sm:border-white/10 sm:pr-4 last:border-r-0`}
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <p className="font-display text-xl font-extrabold text-gradient-brand sm:text-[1.4rem]">
+                          {metric.value}
+                        </p>
+                        <ArrowUpRight className="mt-0.5 h-3.5 w-3.5 shrink-0 text-gray-500 transition-all duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-yellow-400" />
+                      </div>
+                      <p className="mt-0.5 text-xs font-semibold text-white transition-colors group-hover:text-yellow-200">
+                        {metric.label}
+                      </p>
+                      <p className="font-mono text-[10px] text-gray-400">
+                        Source: {metric.source}
+                      </p>
+                    </button>
+                  );
+                })}
               </div>
             </Reveal>
 

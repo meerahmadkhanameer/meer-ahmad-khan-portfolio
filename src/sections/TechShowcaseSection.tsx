@@ -25,12 +25,12 @@ export function TechShowcaseSection() {
               <span className="section-eyebrow">
                 09 · Technology Ecosystem
               </span>
-              <h2 className="mt-3.5 font-display text-[1.75rem] font-extrabold leading-[1.12] tracking-tight text-white sm:text-4xl">
+              <h2 className="mt-3 font-display text-[1.6rem] font-extrabold leading-[1.12] tracking-tight text-white sm:text-[2rem] lg:text-[2.25rem]">
                 Modern stack.{' '}
                 <span className="text-gradient-brand">Zero unnecessary bloat.</span>
               </h2>
             </div>
-            <p className="max-w-md text-sm leading-relaxed text-gray-300">
+            <p className="max-w-md text-[13.5px] leading-relaxed text-gray-300">
               A balanced six-pillar engineering ecosystem covering browser UI,
               server APIs, mobile runtimes, containers, UX tooling, and AI.
             </p>
@@ -58,7 +58,7 @@ export function TechShowcaseSection() {
                       </motion.div>
                     </div>
 
-                    <h3 className="mt-4 font-display text-xl font-bold text-white">
+                    <h3 className="mt-3.5 font-display text-[18px] font-bold text-white">
                       {group.title}
                     </h3>
 

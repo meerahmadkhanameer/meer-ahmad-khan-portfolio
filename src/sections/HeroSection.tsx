@@ -187,13 +187,13 @@ export function HeroSection() {
             </span>
           </div>
 
-          <p className="animate-hero-rise animate-hero-delay-1 mt-5 font-mono text-xs font-semibold tracking-[0.2em] text-yellow-400 uppercase sm:mt-6">
+          <p className="animate-hero-rise animate-hero-delay-1 mt-4 font-mono text-[11px] font-semibold tracking-[0.18em] text-yellow-400 uppercase sm:mt-5">
             {PROFILE.fullName} · {PROFILE.secondaryCompany} CEO
           </p>
 
           <h1
-            className="mt-3 font-display font-extrabold leading-[1.02] tracking-[-0.038em] text-white"
-            style={{ fontSize: 'clamp(2.2rem, 4.15vw, 3.85rem)' }}
+            className="mt-2.5 font-display font-extrabold leading-[1.04] tracking-[-0.034em] text-white"
+            style={{ fontSize: 'clamp(1.95rem, 3.45vw, 3.2rem)' }}
           >
             Building{' '}
             <span className="text-gradient-brand">software &amp; AI</span>{' '}
@@ -201,33 +201,33 @@ export function HeroSection() {
           </h1>
 
           {/* Animated Verified Specialty Strip */}
-          <div className="animate-hero-rise animate-hero-delay-2 mt-5 flex flex-wrap items-center gap-3 text-sm sm:text-base">
+          <div className="animate-hero-rise animate-hero-delay-2 mt-4 flex flex-wrap items-center gap-2.5 text-xs sm:mt-5 sm:text-[14px]">
             <span className="font-medium text-gray-400">Focused on:</span>
-            <div className="relative grid min-h-[40px] min-w-0 max-w-full items-center overflow-hidden rounded-xl border border-white/[0.11] bg-[#0a0a0e]/96 px-3.5 py-2 sm:min-h-[42px] sm:min-w-[285px]">
+            <div className="relative grid min-h-[36px] min-w-0 max-w-full items-center overflow-hidden rounded-xl border border-white/[0.11] bg-[#0a0a0e]/96 px-3 py-1.5 sm:min-h-[38px] sm:min-w-[265px]">
               <span
                 key={specialtyIdx}
-                className="animate-specialty-fade col-start-1 row-start-1 inline-flex items-center font-display text-sm font-bold leading-tight text-yellow-300 sm:text-base"
+                className="animate-specialty-fade col-start-1 row-start-1 inline-flex items-center font-display text-[13px] font-bold leading-tight text-yellow-300 sm:text-[14.5px]"
               >
                 {PROFILE.specialties[specialtyIdx]}
               </span>
             </div>
           </div>
 
-          <p className="animate-hero-rise animate-hero-delay-2 mt-5 max-w-2xl text-sm leading-relaxed text-gray-300 sm:mt-6 sm:text-[1.05rem]">
+          <p className="animate-hero-rise animate-hero-delay-2 mt-4 max-w-xl text-[13.5px] leading-relaxed text-gray-300 sm:mt-5 sm:text-[0.96rem]">
             {PROFILE.shortIntro}
           </p>
 
           {/* CTA Action Row */}
-          <div className="animate-hero-rise animate-hero-delay-3 mt-7 grid grid-cols-1 gap-2.5 min-[375px]:grid-cols-2 sm:mt-8 sm:flex sm:flex-wrap sm:items-center sm:gap-3.5">
+          <div className="animate-hero-rise animate-hero-delay-3 mt-6 grid grid-cols-1 gap-2.5 min-[375px]:grid-cols-2 sm:mt-7 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
             <MagneticButton className="w-full sm:w-auto">
               <button
                 type="button"
                 onClick={() => scrollToSection('projects')}
-                className="btn-primary-pill h-full w-full justify-between whitespace-nowrap !gap-2 !py-2 !pl-4 !pr-2 text-xs sm:w-auto sm:justify-start sm:!gap-3 sm:!py-[0.62rem] sm:!pl-[1.45rem] sm:!pr-[0.58rem] sm:text-sm"
+                className="btn-primary-pill h-full w-full justify-between whitespace-nowrap !gap-2 !py-2 !pl-4 !pr-2 text-xs sm:w-auto sm:justify-start sm:!gap-2.5 sm:!py-[0.55rem] sm:!pl-[1.32rem] sm:!pr-[0.52rem] sm:text-[13px]"
               >
                 <span>View My Work</span>
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#0a0a0a] text-white">
-                  <ArrowUpRight className="h-4 w-4" />
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#0a0a0a] text-white sm:h-7 sm:w-7">
+                  <ArrowUpRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                 </span>
               </button>
             </MagneticButton>
@@ -237,14 +237,14 @@ export function HeroSection() {
                 href={PROFILE.social.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-dark-pill h-full w-full justify-between whitespace-nowrap !gap-2 !py-2 !pl-4 !pr-2 text-xs sm:w-auto sm:justify-start sm:!gap-3 sm:!py-[0.62rem] sm:!pl-[1.45rem] sm:!pr-[0.58rem] sm:text-sm"
+                className="btn-dark-pill h-full w-full justify-between whitespace-nowrap !gap-2 !py-2 !pl-4 !pr-2 text-xs sm:w-auto sm:justify-start sm:!gap-2.5 sm:!py-[0.55rem] sm:!pl-[1.32rem] sm:!pr-[0.52rem] sm:text-[13px]"
               >
                 <span className="inline-flex items-center gap-1.5 sm:gap-2">
-                  <MessageCircle className="h-3.5 w-3.5 shrink-0 text-yellow-400 sm:h-4 sm:w-4" />
+                  <MessageCircle className="h-3.5 w-3.5 shrink-0 text-yellow-400" />
                   <span>WhatsApp Me</span>
                 </span>
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white text-[#0a0a0a]">
-                  <ArrowUpRight className="h-4 w-4" />
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white text-[#0a0a0a] sm:h-7 sm:w-7">
+                  <ArrowUpRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                 </span>
               </a>
             </MagneticButton>
@@ -252,9 +252,9 @@ export function HeroSection() {
             <a
               href={PROFILE.resumePdfUrl}
               download="Meer-Ahmad-Khan-CV.pdf"
-              className="btn-outline-pill justify-center whitespace-nowrap text-xs min-[375px]:col-span-2 sm:col-span-1 sm:w-auto sm:text-sm"
+              className="btn-outline-pill justify-center whitespace-nowrap text-xs min-[375px]:col-span-2 sm:col-span-1 sm:w-auto sm:text-[13px]"
             >
-              <Download className="h-4 w-4 text-yellow-400" />
+              <Download className="h-3.5 w-3.5 text-yellow-400 sm:h-4 sm:w-4" />
               <span>Download CV (PDF)</span>
             </a>
           </div>

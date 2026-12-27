@@ -49,12 +49,12 @@ export function SkillsSection() {
               <span className="section-eyebrow">
                 03 · Verified Technical Skills
               </span>
-              <h2 className="mt-3.5 font-display text-[1.75rem] font-extrabold leading-[1.12] tracking-tight text-white sm:text-4xl">
+              <h2 className="mt-3 font-display text-[1.6rem] font-extrabold leading-[1.12] tracking-tight text-white sm:text-[2rem] lg:text-[2.25rem]">
                 Tools &amp; technologies backed by{' '}
                 <span className="text-gradient-brand">real credentials</span>.
               </h2>
             </div>
-            <p className="max-w-md text-sm leading-relaxed text-gray-300">
+            <p className="max-w-md text-[13.5px] leading-relaxed text-gray-300">
               Combining Credly-verified engineering credentials with executive
               project management and B2B growth skills from your attached CV.
             </p>
@@ -76,7 +76,7 @@ export function SkillsSection() {
                 type="button"
                 aria-selected={isSelected}
                 onClick={() => setActiveCategory(category)}
-                className={`relative shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-xs font-semibold transition-colors sm:text-sm ${
+                className={`relative shrink-0 whitespace-nowrap rounded-full px-3.5 py-1.5 text-[11.5px] font-semibold transition-colors sm:text-[13px] ${
                   isSelected
                     ? 'text-gray-950'
                     : 'border border-white/10 bg-[#0d0e12]/90 text-gray-300 hover:border-yellow-400/40 hover:text-white'

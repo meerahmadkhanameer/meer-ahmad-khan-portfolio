@@ -106,11 +106,11 @@ export function FreelanceSection() {
               <span className="section-eyebrow">
                 07 · Freelance &amp; Collaboration Hub
               </span>
-              <h2 className="mt-3.5 font-display text-[1.75rem] font-extrabold leading-[1.1] tracking-tight text-white sm:text-4xl lg:text-[2.75rem]">
+              <h2 className="mt-3 font-display text-[1.6rem] font-extrabold leading-[1.1] tracking-tight text-white sm:text-[2rem] lg:text-[2.35rem]">
                 Hire across trusted platforms &amp;{' '}
                 <span className="text-gradient-brand">live dev channels</span>.
               </h2>
-              <p className="mt-4 max-w-2xl text-sm leading-relaxed text-gray-300 sm:text-base">
+              <p className="mt-3.5 max-w-2xl text-[13.5px] leading-relaxed text-gray-300 sm:text-[14.5px]">
                 Available for remote client builds, technical partnerships, and AI automation contracts worldwide—work through leading freelance marketplaces or directly inside Slack, Discord, LinkedIn, and WhatsApp ({PROFILE.social.phone}).
               </p>
 
@@ -233,7 +233,7 @@ export function FreelanceSection() {
                         </div>
                         <div>
                           <div className="flex items-center gap-2">
-                            <h3 className="font-display text-lg font-bold text-white">
+                            <h3 className="font-display text-[16.5px] font-bold text-white">
                               {platform.name}
                             </h3>
                             <span

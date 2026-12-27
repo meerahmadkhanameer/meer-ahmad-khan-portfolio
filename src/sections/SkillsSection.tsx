@@ -1,9 +1,11 @@
 import { useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Award, CheckCircle2 } from 'lucide-react';
+import { Award, CheckCircle2, ChevronDown } from 'lucide-react';
 import { SKILLS } from '@/data/profile';
 import { SkillCategory } from '@/types/portfolio';
 import { Reveal } from '@/components/ui/Reveal';
+
+const INITIAL_SKILL_COUNT = 12;
 
 const CATEGORIES: SkillCategory[] = [
   'All',
@@ -21,11 +23,19 @@ const CATEGORIES: SkillCategory[] = [
 
 export function SkillsSection() {
   const [activeCategory, setActiveCategory] = useState<SkillCategory>('All');
+  const [showAllSkills, setShowAllSkills] = useState(false);
 
   const filteredSkills = useMemo(() => {
     if (activeCategory === 'All') return SKILLS;
     return SKILLS.filter((skill) => skill.category === activeCategory);
   }, [activeCategory]);
+
+  const visibleSkills = useMemo(() => {
+    if (showAllSkills || activeCategory !== 'All') return filteredSkills;
+    return filteredSkills.slice(0, INITIAL_SKILL_COUNT);
+  }, [filteredSkills, showAllSkills, activeCategory]);
+
+  const remainingCount = filteredSkills.length - INITIAL_SKILL_COUNT;
 
   return (
     <section
@@ -91,14 +101,14 @@ export function SkillsSection() {
           className="mt-6 grid gap-3.5 min-[480px]:grid-cols-2 sm:mt-8 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4"
         >
           <AnimatePresence mode="popLayout">
-            {filteredSkills.map((skill) => (
+            {visibleSkills.map((skill) => (
               <motion.div
                 layout
                 key={skill.name}
-                initial={{ opacity: 0, scale: 0.96 }}
-                animate={{ opacity: 1, scale: 1 }}
+                initial={{ opacity: 0, scale: 0.96, y: 8 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.95 }}
-                transition={{ duration: 0.25 }}
+                transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
                 className="card-premium group flex flex-col justify-between rounded-2xl p-5"
               >
                 <div>
@@ -129,6 +139,31 @@ export function SkillsSection() {
             ))}
           </AnimatePresence>
         </motion.div>
+
+        {/* See More / See Less Controls on 'All' View */}
+        {activeCategory === 'All' && remainingCount > 0 && (
+          <div className="mt-8 flex justify-center sm:mt-10">
+            <button
+              type="button"
+              onClick={() => setShowAllSkills((prev) => !prev)}
+              aria-expanded={showAllSkills}
+              className="btn-see-more"
+            >
+              <span>
+                {showAllSkills
+                  ? 'See Less Skills'
+                  : `See More Skills (+${remainingCount})`}
+              </span>
+              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-yellow-400 text-[#0a0a0a]">
+                <ChevronDown
+                  className={`h-4 w-4 transition-transform duration-300 ${
+                    showAllSkills ? 'rotate-180' : ''
+                  }`}
+                />
+              </span>
+            </button>
+          </div>
+        )}
       </div>
     </section>
   );

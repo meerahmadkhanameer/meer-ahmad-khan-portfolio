@@ -93,7 +93,7 @@ function DeferredSection({
           io.disconnect();
         }
       },
-      { rootMargin: '80px 0px', threshold: 0 }
+      { rootMargin: '420px 0px', threshold: 0 }
     );
     io.observe(el);
 

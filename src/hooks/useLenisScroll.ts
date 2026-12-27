@@ -1,6 +1,25 @@
 import { useEffect } from 'react';
 import type Lenis from 'lenis';
 
+type ScrollSyncCallback = () => void;
+
+const scrollSyncListeners = new Set<ScrollSyncCallback>();
+
+/**
+ * Allows ScrollTrigger or other scroll-linked visual modules to stay
+ * phase-locked to Lenis without importing heavy libraries into the main chunk.
+ */
+export function subscribeLenisScroll(cb: ScrollSyncCallback): () => void {
+  scrollSyncListeners.add(cb);
+  return () => {
+    scrollSyncListeners.delete(cb);
+  };
+}
+
+function getHeaderOffset(): number {
+  return window.innerWidth >= 1024 ? -96 : -80;
+}
+
 export function useLenisScroll() {
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia(
@@ -20,19 +39,23 @@ export function useLenisScroll() {
       if (cancelled) return;
 
       const lenis = new LenisCtor({
-        duration: 0.85,
-        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        lerp: 0.088,
         orientation: 'vertical',
         gestureOrientation: 'vertical',
         smoothWheel: true,
-        wheelMultiplier: 1.0,
-        touchMultiplier: 1.4,
+        syncTouch: false,
+        wheelMultiplier: 0.94,
+        touchMultiplier: 1.2,
         autoRaf: true,
+      });
+
+      lenis.on('scroll', () => {
+        scrollSyncListeners.forEach((cb) => cb());
       });
 
       lenisInstance = lenis;
       (window as Window & { __lenis?: Lenis }).__lenis = lenis;
-    }, 280);
+    }, 180);
 
     return () => {
       cancelled = true;
@@ -50,27 +73,29 @@ export function scrollToSection(id: string) {
 
     window.dispatchEvent(new CustomEvent('portfolio:anchor-navigate', { detail: id }));
 
+    const offset = getHeaderOffset();
     const lenis = (window as Window & { __lenis?: Lenis }).__lenis;
     const performJump = (dur: number) => {
       const current = document.getElementById(id);
       if (!current) return;
       if (lenis) {
         lenis.scrollTo(current, {
-          offset: -84,
+          offset,
           duration: dur,
+          easing: (t) => 1 - Math.pow(1 - t, 3.2),
           onComplete: () => {
             window.dispatchEvent(new CustomEvent('portfolio:anchor-navigate', { detail: id }));
           },
         });
       } else {
-        const top = current.getBoundingClientRect().top + window.scrollY - 84;
+        const top = current.getBoundingClientRect().top + window.scrollY + offset;
         window.scrollTo({ top, behavior: 'smooth' });
       }
     };
 
-    performJump(0.75);
+    performJump(0.95);
 
-    // Keep tracking target position cleanly while lazy below-the-fold sections mount on cold load
+    // Track target gently while lazy below-the-fold sections finish mounting on cold jump
     let userInterrupted = false;
     const cancelTrack = () => {
       userInterrupted = true;
@@ -87,8 +112,9 @@ export function scrollToSection(id: string) {
             window.clearTimeout(settleTimer);
             settleTimer = window.setTimeout(() => {
               const current = document.getElementById(id);
-              if (!userInterrupted && current && Math.abs(current.getBoundingClientRect().top - 84) > 32) {
-                performJump(0.42);
+              const desired = -offset;
+              if (!userInterrupted && current && Math.abs(current.getBoundingClientRect().top - desired) > 36) {
+                performJump(0.45);
               }
             }, 90);
           })
@@ -103,7 +129,7 @@ export function scrollToSection(id: string) {
       window.clearTimeout(settleTimer);
       window.removeEventListener('wheel', cancelTrack);
       window.removeEventListener('touchstart', cancelTrack);
-    }, 1500);
+    }, 1600);
 
     return true;
   };
@@ -111,6 +137,6 @@ export function scrollToSection(id: string) {
   if (!scrollTarget()) {
     window.setTimeout(() => {
       scrollTarget();
-    }, 220);
+    }, 200);
   }
 }

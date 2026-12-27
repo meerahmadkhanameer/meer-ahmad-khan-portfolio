@@ -30,18 +30,21 @@ const EARTH_VERTEX_SHADER = /* glsl */ `
 `;
 
 /**
- * Physically Inspired Sculpted Technology Earth Shader:
- * - Deep charcoal-obsidian oceans with broad metallic/GGX studio specular falloff
- * - Sculpted silver-white & graphite mineral continental relief with micro-crystalline facets
- * - Luminous warm amber/gold city clusters + intricate sparkling golden coastal shorelines
- * - Subtle continental micro-dot infrastructure lattice and crisp platinum Fresnel horizon
+ * Photorealistic Obsidian-Studio Earth Shader:
+ * - Deep oceanic basins with dual-lobe GGX sun-glint specular & Fresnel depth
+ * - Authentic continent topography & desaturated earth-day albedo detail
+ * - Real-time projected cloud shadows across continents & sunlit oceans
+ * - Golden-amber urban clusters, delicate sparkling coastal shorelines & twilight dusk scatter
+ * - Subtle high-latitude atmospheric aurora shimmer & crisp optical horizon rim
  */
 const EARTH_FRAGMENT_SHADER = /* glsl */ `
   uniform float uTime;
   uniform float uTexMix;
+  uniform float uCloudShift;
   uniform sampler2D uDayTex;
   uniform sampler2D uMaskTex;
   uniform sampler2D uLightsTex;
+  uniform sampler2D uCloudTex;
 
   varying vec3 vNormalWorld;
   varying vec3 vPositionObj;
@@ -53,29 +56,40 @@ const EARTH_FRAGMENT_SHADER = /* glsl */ `
     vec3 vDir = normalize(vViewDir);
     vec3 pObj = normalize(vPositionObj);
 
-    // 3-point celestial studio lighting rig (top-left key + front-right silver fill sculpting Africa/Europe)
-    vec3 keyDir = normalize(vec3(-0.56, 0.58, 0.58));
-    vec3 fillDir = normalize(vec3(0.84, 0.34, 0.42));
+    // 3-point celestial studio lighting rig (top-left warm key + front-right cool fill + soft rim)
+    vec3 keyDir = normalize(vec3(-0.56, 0.56, 0.61));
+    vec3 fillDir = normalize(vec3(0.84, 0.32, 0.44));
 
     vec3 dayTex = texture2D(uDayTex, vUv).rgb;
     vec3 maskTex = texture2D(uMaskTex, vUv).rgb;
     float cityLights = texture2D(uLightsTex, vUv).r;
 
+    // Sample drifting clouds offset toward sunlight to project realistic cloud shadows onto the surface
+    vec2 cloudShadowUv = vec2(fract(vUv.x - uCloudShift + 0.0065), clamp(vUv.y + 0.0055, 0.001, 0.999));
+    float cloudShadowTex = texture2D(uCloudTex, cloudShadowUv).r;
+    float cloudShadow = 1.0 - smoothstep(0.32, 0.88, cloudShadowTex) * 0.36;
+
     float oceanMask = smoothstep(0.40, 0.84, maskTex.r);
     float landMask = 1.0 - oceanMask;
 
-    // Multi-texel topographic finite-difference + crystalline mountain facets for sculpted 3D relief
-    float epsU = 0.0011;
-    float epsV = 0.0022;
+    // Multi-texel topographic finite-difference relief (higher fidelity terrain sculpting)
+    float epsU = 0.00095;
+    float epsV = 0.0019;
     vec3 maskR = texture2D(uMaskTex, vec2(fract(vUv.x + epsU), vUv.y)).rgb;
+    vec3 maskL = texture2D(uMaskTex, vec2(fract(vUv.x - epsU), vUv.y)).rgb;
     vec3 maskU = texture2D(uMaskTex, vec2(vUv.x, clamp(vUv.y + epsV, 0.001, 0.999))).rgb;
+    vec3 maskD = texture2D(uMaskTex, vec2(vUv.x, clamp(vUv.y - epsV, 0.001, 0.999))).rgb;
 
-    float elev = clamp((maskTex.g - 0.40) / 0.42, 0.0, 1.0);
-    float crystalA = sin(pObj.x * 165.0 + pObj.z * 145.0) * cos(pObj.y * 170.0 - pObj.x * 110.0);
-    float crystalB = sin(pObj.y * 215.0 - pObj.z * 195.0) * cos(pObj.x * 135.0 + pObj.y * 150.0);
+    float elev = clamp((maskTex.g - 0.39) / 0.43, 0.0, 1.0);
+    // Fine natural rock micro-relief (replaces harsh geometric faceting)
+    float fineRidgeA = sin(pObj.x * 130.0 + pObj.z * 112.0) * cos(pObj.y * 138.0 - pObj.x * 94.0);
+    float fineRidgeB = sin(pObj.y * 176.0 - pObj.z * 154.0) * cos(pObj.x * 118.0 + pObj.y * 128.0);
+    float dayLumaR = dot(texture2D(uDayTex, vec2(fract(vUv.x + epsU), vUv.y)).rgb, vec3(0.299, 0.587, 0.114));
+    float dayLumaU = dot(texture2D(uDayTex, vec2(vUv.x, clamp(vUv.y + epsV, 0.001, 0.999))).rgb, vec3(0.299, 0.587, 0.114));
+    float texLuma = dot(dayTex, vec3(0.299, 0.587, 0.114));
 
-    float dHdu = ((maskR.g - maskTex.g) * 7.2 + crystalA * (0.058 + elev * 0.105)) * landMask;
-    float dHdv = ((maskU.g - maskTex.g) * 7.2 + crystalB * (0.058 + elev * 0.105)) * landMask;
+    float dHdu = (((maskR.g - maskL.g) * 5.2) + ((dayLumaR - texLuma) * 2.6) + fineRidgeA * (0.028 + elev * 0.055)) * landMask;
+    float dHdv = (((maskU.g - maskD.g) * 5.2) + ((dayLumaU - texLuma) * 2.6) + fineRidgeB * (0.028 + elev * 0.055)) * landMask;
 
     vec3 upRef = abs(nWorld.y) < 0.99 ? vec3(0.0, 1.0, 0.0) : vec3(1.0, 0.0, 0.0);
     vec3 tangent = normalize(cross(upRef, nWorld));
@@ -85,87 +99,104 @@ const EARTH_FRAGMENT_SHADER = /* glsl */ `
     float ndotlSmooth = dot(nWorld, keyDir);
     float ndotlKey = max(dot(bumpedNormal, keyDir), 0.0);
     float ndotlFill = max(dot(bumpedNormal, fillDir), 0.0);
+    float dayShade = smoothstep(-0.22, 0.72, ndotlSmooth);
 
-    // 1. Deep Obsidian Oceans with Realistic Dual-Lobe Specular & Grazing Fresnel Depth
-    vec3 oceanDark = vec3(0.012, 0.015, 0.022);
-    vec3 oceanMid = vec3(0.056, 0.072, 0.098);
-    float basinGrad = clamp(0.16 + 0.84 * smoothstep(-0.32, 0.88, ndotlSmooth), 0.0, 1.0);
-    vec3 oceanCol = mix(oceanDark, oceanMid, basinGrad);
+    // 1. Deep Photographic Obsidian-Slate Oceans with Sun-Glint Specular & Bathymetry Depth
+    vec3 oceanAbyss = vec3(0.009, 0.012, 0.019);
+    vec3 oceanShelf = vec3(0.058, 0.078, 0.108);
+    float shelfHint = smoothstep(0.08, 0.45, maskTex.b);
+    float basinGrad = clamp(0.14 + 0.86 * smoothstep(-0.30, 0.88, ndotlSmooth), 0.0, 1.0);
+    vec3 oceanCol = mix(oceanAbyss, oceanShelf, basinGrad * (0.82 + shelfHint * 0.28));
 
+    // Realistic ocean sun-glint (soft wide sheen + razor solar highlight modulated by cloud shadow)
     vec3 halfVec = normalize(keyDir + vDir);
     float ndoth = max(dot(nWorld, halfVec), 0.0);
-    float oceanBroadSheen = pow(ndoth, 18.0) * 0.16;
-    float oceanTightSpec = pow(ndoth, 96.0) * 0.24;
+    float oceanBroadSheen = pow(ndoth, 14.0) * 0.16;
+    float oceanSolarGlint = pow(ndoth, 112.0) * 0.34;
     float ndotvBase = clamp(dot(nWorld, vDir), 0.0, 1.0);
-    float oceanFresnel = pow(1.0 - ndotvBase, 3.6) * 0.14;
-    oceanCol += vec3(0.78, 0.84, 0.94) * (oceanBroadSheen + oceanTightSpec + oceanFresnel * basinGrad);
+    float oceanFresnel = pow(1.0 - ndotvBase, 3.4) * 0.17;
+    oceanCol += vec3(0.84, 0.89, 0.96) * (oceanBroadSheen + oceanSolarGlint) * (0.35 + 0.65 * cloudShadow);
+    oceanCol += vec3(0.56, 0.68, 0.84) * oceanFresnel * basinGrad;
 
-    // Subtle deep orbital bathymetry grid shimmer on lit oceans
+    // Very faint orbital coordinate bathymetry on sunlit oceans (preserves tech identity)
     float oceanLattice =
-      smoothstep(0.925, 1.0, sin(pObj.y * 94.0) * cos(atan(pObj.x, pObj.z) * 142.0));
-    oceanCol += vec3(0.18, 0.22, 0.30) * oceanLattice * basinGrad * 0.14;
+      smoothstep(0.935, 1.0, sin(pObj.y * 96.0) * cos(atan(pObj.x, pObj.z) * 144.0));
+    oceanCol += vec3(0.18, 0.23, 0.31) * oceanLattice * basinGrad * 0.11;
 
-    // 2. Sculptural Silver-White & Graphite Continents (high contrast mineral terrain)
-    float texLuma = dot(dayTex, vec3(0.299, 0.587, 0.114));
-    float highLatFrost = smoothstep(0.32, 0.86, abs(pObj.y));
-    float mineralAlbedo = clamp(0.22 + texLuma * 0.62 + elev * 0.44 + highLatFrost * 0.26, 0.14, 1.0);
+    // 2. Photographic Desaturated Silver-Graphite Continents with Subtle Natural Albedo & Relief AO
+    float highLatFrost = smoothstep(0.42, 0.88, abs(pObj.y));
+    float mineralAlbedo = clamp(0.18 + texLuma * 0.72 + elev * 0.36 + highLatFrost * 0.28, 0.12, 1.0);
 
-    float ridgeLit = smoothstep(0.02, 0.90, ndotlKey * 0.95 + ndotlFill * 0.36 + elev * 0.28);
-    float cavityAO = mix(0.52, 1.10, smoothstep(0.05, 0.65, elev + abs(crystalA) * 0.24));
-    vec3 landShadow = vec3(0.068, 0.078, 0.096);
-    vec3 landMid = vec3(0.45, 0.50, 0.57);
-    vec3 landHighlight = vec3(0.97, 0.98, 1.0);
+    float ridgeLit = smoothstep(0.01, 0.92, ndotlKey * 0.96 + ndotlFill * 0.34 + elev * 0.24);
+    float cavityAO = mix(0.48, 1.08, smoothstep(0.04, 0.68, elev + texLuma * 0.32));
 
-    vec3 landCol = mix(landShadow, landMid, smoothstep(0.0, 0.46, ridgeLit));
-    landCol = mix(landCol, landHighlight, smoothstep(0.38, 0.94, ridgeLit * mineralAlbedo));
-    landCol += vec3(0.70, 0.76, 0.84) * pow(ndotlFill, 1.25) * 0.38 * mineralAlbedo;
-    landCol *= cavityAO;
+    vec3 landShadow = vec3(0.046, 0.054, 0.069);
+    vec3 landMid = vec3(0.41, 0.46, 0.54);
+    vec3 landHighlight = vec3(0.96, 0.97, 0.99);
 
-    // Subtle solar-terminator atmospheric dusk warmth (realistic orbital twilight scattering)
-    float terminatorBand = exp(-pow((ndotlSmooth + 0.04) * 5.0, 2.0));
-    landCol += vec3(0.88, 0.64, 0.24) * terminatorBand * 0.11 * (0.35 + 0.65 * mineralAlbedo);
+    vec3 landCol = mix(landShadow, landMid, smoothstep(0.0, 0.45, ridgeLit));
+    landCol = mix(landCol, landHighlight, smoothstep(0.36, 0.94, ridgeLit * mineralAlbedo));
+    // Whisper of authentic muted color variation from real Earth texture (kept monochrome-elegant)
+    vec3 mutedEarthTint = mix(vec3(texLuma), dayTex, 0.18);
+    landCol = mix(landCol, landCol * (0.78 + mutedEarthTint * 0.42), 0.52);
+    landCol += vec3(0.68, 0.75, 0.84) * pow(ndotlFill, 1.35) * 0.32 * mineralAlbedo;
+    landCol *= cavityAO * mix(1.0, cloudShadow, dayShade);
 
-    // Delicate silver-white technology micro-dot matrix embedded across landmass surfaces
+    // Polar ice-sheet crispness on sunlit latitudes
+    float polarSnow = smoothstep(0.74, 0.94, abs(pObj.y) + texLuma * 0.16) * (0.28 + 0.72 * dayShade);
+    landCol = mix(landCol, vec3(0.86, 0.90, 0.96), polarSnow * 0.42);
+
+    // Subtle solar-terminator twilight scattering band along day-night boundary
+    float terminatorBand = exp(-pow((ndotlSmooth + 0.05) * 4.6, 2.0));
+    landCol += vec3(0.92, 0.66, 0.22) * terminatorBand * 0.14 * (0.35 + 0.65 * mineralAlbedo);
+
+    // Delicate silver technology micro-dot matrix on landmasses
     float dotU = fract(vUv.x * 520.0) - 0.5;
     float dotV = fract(vUv.y * 260.0) - 0.5;
-    float landDot = smoothstep(0.24, 0.06, length(vec2(dotU, dotV)));
-    landCol = mix(landCol, vec3(0.97, 0.98, 1.0), landDot * 0.16 * (0.35 + 0.65 * ridgeLit));
+    float landDot = smoothstep(0.22, 0.05, length(vec2(dotU, dotV)));
+    landCol = mix(landCol, vec3(0.96, 0.98, 1.0), landDot * 0.12 * (0.32 + 0.68 * ridgeLit));
 
     vec3 rawSurface = mix(landCol, oceanCol, oceanMask);
-    vec3 surface = mix(oceanDark, rawSurface, uTexMix);
+    vec3 surface = mix(oceanAbyss, rawSurface, uTexMix);
 
-    // 3. Illuminated Warm Golden-Amber Coastlines & Concentrated Urban Light Hubs
+    // 3. Illuminated Warm Golden-Amber Urban Light Hubs & Sparkling Coastal Shorelines
     float edgeDelta =
       (abs(smoothstep(0.40, 0.84, maskR.r) - oceanMask) +
        abs(smoothstep(0.40, 0.84, maskU.r) - oceanMask)) * 2.2;
-    float coastGlow = clamp(edgeDelta + smoothstep(0.22, 0.65, maskTex.b) * landMask * 0.42, 0.0, 1.0);
+    float coastGlow = clamp(edgeDelta + smoothstep(0.22, 0.65, maskTex.b) * landMask * 0.40, 0.0, 1.0);
     float sparkleMask = smoothstep(0.15, 0.92, sin(pObj.x * 74.0 + pObj.z * 62.0) * cos(pObj.y * 82.0));
-    float twilightBoost = 0.44 + 0.82 * smoothstep(0.40, -0.36, ndotlSmooth);
+    float nightBoost = 0.42 + 0.95 * smoothstep(0.36, -0.38, ndotlSmooth);
 
-    float cityIntensity = pow(cityLights, 0.72) * landMask * (0.58 + 0.74 * twilightBoost) * uTexMix;
-    float coastSpark = coastGlow * (0.28 + 0.72 * sparkleMask) * (0.35 + 0.65 * twilightBoost) * uTexMix;
-    float twinkle = 0.91 + 0.09 * sin(uTime * 1.45 + pObj.x * 26.0 + pObj.z * 21.0);
+    float cityIntensity = pow(cityLights, 0.70) * landMask * (0.52 + 0.82 * nightBoost) * uTexMix;
+    float coastSpark = coastGlow * (0.26 + 0.74 * sparkleMask) * (0.34 + 0.66 * nightBoost) * uTexMix;
+    float twinkle = 0.90 + 0.10 * sin(uTime * 1.45 + pObj.x * 26.0 + pObj.z * 21.0);
 
-    vec3 deepAmber = vec3(1.0, 0.54, 0.10);
-    vec3 warmGold = vec3(0.98, 0.88, 0.24);
+    vec3 deepAmber = vec3(1.0, 0.52, 0.09);
+    vec3 warmGold = vec3(0.98, 0.88, 0.22);
     vec3 whiteCore = vec3(1.0, 0.98, 0.88);
-    vec3 cityCol = mix(deepAmber, mix(warmGold, whiteCore, smoothstep(0.50, 0.94, cityLights)), smoothstep(0.16, 0.60, cityLights));
+    vec3 cityCol = mix(deepAmber, mix(warmGold, whiteCore, smoothstep(0.48, 0.92, cityLights)), smoothstep(0.16, 0.58, cityLights));
 
-    surface += cityCol * cityIntensity * twinkle * 2.65;
-    surface += mix(deepAmber, warmGold, sparkleMask) * coastSpark * 0.92;
+    surface += cityCol * cityIntensity * twinkle * 2.85;
+    surface += mix(deepAmber, warmGold, sparkleMask) * coastSpark * 0.96;
 
-    // 4. Photographic Cool Platinum + Faint Warm Dusk Fresnel Atmospheric Horizon Rim
+    // Subtle high-latitude orbital aurora ribbon along polar night rim (whisper-soft, realistic)
+    float auroraBand = exp(-pow((abs(pObj.y) - 0.86) * 14.0, 2.0));
+    float auroraWave = 0.5 + 0.5 * sin(atan(pObj.x, pObj.z) * 5.0 + uTime * 0.35);
+    float nightSide = smoothstep(0.15, -0.45, ndotlSmooth);
+    surface += vec3(0.96, 0.88, 0.26) * auroraBand * auroraWave * nightSide * 0.09 * uTexMix;
+
+    // 4. Photographic Inner Rayleigh/Platinum Fresnel Horizon Limb
     float ndotv = clamp(dot(nWorld, vDir), 0.0, 1.0);
-    float rimSoft = pow(1.0 - ndotv, 2.9);
-    float rimRazor = pow(1.0 - ndotv, 6.4);
-    float keyWeight = smoothstep(-0.46, 0.66, ndotlSmooth);
+    float rimWide = pow(1.0 - ndotv, 2.6);
+    float rimSharp = pow(1.0 - ndotv, 6.2);
+    float keyWeight = smoothstep(-0.46, 0.68, ndotlSmooth);
 
-    vec3 slateRim = vec3(0.36, 0.45, 0.60);
-    vec3 platinumRim = vec3(0.88, 0.92, 0.99);
-    vec3 limbTint = mix(slateRim, platinumRim, smoothstep(0.24, 0.84, keyWeight));
-    limbTint = mix(limbTint, vec3(0.98, 0.90, 0.38), smoothstep(0.52, 0.98, rimRazor) * (0.14 + terminatorBand * 0.30));
+    vec3 slateRim = vec3(0.32, 0.44, 0.62);
+    vec3 platinumRim = vec3(0.90, 0.94, 1.0);
+    vec3 limbTint = mix(slateRim, platinumRim, smoothstep(0.22, 0.84, keyWeight));
+    limbTint = mix(limbTint, vec3(0.98, 0.86, 0.34), smoothstep(0.50, 0.98, rimSharp) * (0.14 + terminatorBand * 0.34));
 
-    surface += limbTint * (rimSoft * 0.56 + rimRazor * 0.82) * (0.28 + 0.72 * keyWeight);
+    surface += limbTint * (rimWide * 0.48 + rimSharp * 0.92) * (0.26 + 0.74 * keyWeight);
 
     gl_FragColor = vec4(surface, 1.0);
   }
@@ -187,6 +218,8 @@ const CLOUD_VERTEX_SHADER = /* glsl */ `
 
 const CLOUD_FRAGMENT_SHADER = /* glsl */ `
   uniform float uTexMix;
+  uniform float uOpacityScale;
+  uniform float uUvOffset;
   uniform sampler2D uCloudTex;
 
   varying vec3 vNormalWorld;
@@ -196,18 +229,43 @@ const CLOUD_FRAGMENT_SHADER = /* glsl */ `
   void main() {
     vec3 nWorld = normalize(vNormalWorld);
     vec3 vDir = normalize(vViewDir);
-    vec3 keyDir = normalize(vec3(-0.56, 0.58, 0.58));
+    vec3 keyDir = normalize(vec3(-0.56, 0.56, 0.61));
 
-    float density = texture2D(uCloudTex, vUv).r;
+    vec2 sampleUv = vec2(fract(vUv.x + uUvOffset), vUv.y);
+    float density = texture2D(uCloudTex, sampleUv).r;
     float ndotl = dot(nWorld, keyDir);
-    float light = 0.14 + 0.86 * smoothstep(-0.35, 0.75, ndotl);
+    float light = 0.14 + 0.86 * smoothstep(-0.34, 0.76, ndotl);
+    float duskBand = exp(-pow((ndotl + 0.04) * 4.5, 2.0));
     float ndotv = clamp(dot(nWorld, vDir), 0.0, 1.0);
-    float limbFade = smoothstep(0.02, 0.36, ndotv);
+    float limbFade = smoothstep(0.02, 0.34, ndotv);
 
-    float wispAlpha = smoothstep(0.32, 0.88, density) * 0.20 * light * limbFade * uTexMix;
-    vec3 wispCol = mix(vec3(0.42, 0.48, 0.58), vec3(0.90, 0.94, 0.98), light);
+    float wispAlpha = smoothstep(0.30, 0.88, density) * uOpacityScale * light * limbFade * uTexMix;
+    vec3 baseCol = mix(vec3(0.38, 0.44, 0.54), vec3(0.94, 0.96, 1.0), light);
+    vec3 wispCol = mix(baseCol, vec3(0.98, 0.84, 0.52), duskBand * 0.24);
 
     gl_FragColor = vec4(wispCol, wispAlpha);
+  }
+`;
+
+const INNER_HORIZON_FRAGMENT_SHADER = /* glsl */ `
+  varying vec3 vNormalWorld;
+  varying vec3 vViewDir;
+
+  void main() {
+    vec3 nWorld = normalize(vNormalWorld);
+    vec3 vDir = normalize(vViewDir);
+    vec3 keyDir = normalize(vec3(-0.56, 0.56, 0.61));
+
+    float ndotv = clamp(dot(nWorld, vDir), 0.0, 1.0);
+    float scatter = pow(1.0 - ndotv, 4.6);
+    float ndotl = dot(nWorld, keyDir);
+    float daySide = smoothstep(-0.38, 0.62, ndotl);
+    float dusk = exp(-pow((ndotl + 0.05) * 4.4, 2.0));
+
+    vec3 rayleigh = mix(vec3(0.42, 0.56, 0.78), vec3(0.92, 0.96, 1.0), scatter);
+    vec3 col = mix(rayleigh, vec3(0.98, 0.86, 0.36), dusk * 0.22);
+    float alpha = scatter * (0.12 + 0.54 * daySide);
+    gl_FragColor = vec4(col, clamp(alpha, 0.0, 0.58));
   }
 `;
 
@@ -351,28 +409,32 @@ export function EarthNetworkWebGLBackground({
         );
       });
 
-    // 1. Sculpted PBR-Inspired Dark Charcoal Ocean + Silver Continent + Gold Coastlines Sphere
+    // 1. Sculpted PBR-Inspired Dark Charcoal Ocean + Realistic Continents + Cloud Shadows + Gold Lights
     const earthRadius = 2.72;
-    const sphereSegs = isMobile ? 54 : 80;
+    const sphereSegs = isMobile ? 54 : 84;
     const earthGeo = new THREE.SphereGeometry(earthRadius, sphereSegs, sphereSegs);
     const earthMat = new THREE.ShaderMaterial({
       uniforms: {
         uTime: { value: 0 },
         uTexMix: { value: 0 },
+        uCloudShift: { value: 0 },
         uDayTex: { value: fallbackTex },
         uMaskTex: { value: fallbackTex },
         uLightsTex: { value: fallbackTex },
+        uCloudTex: { value: fallbackTex },
       },
       vertexShader: EARTH_VERTEX_SHADER,
       fragmentShader: EARTH_FRAGMENT_SHADER,
     });
     spinPivot.add(new THREE.Mesh(earthGeo, earthMat));
 
-    // 2. Subtle Independent Rotating Silver-Wisp Cloud Sphere (Parallax Over Oceans)
+    // 2. Dual-Layer Parallax Clouds (Lower Cumulus Deck + High Wispy Cirrus Layer)
     const cloudGeo = new THREE.SphereGeometry(earthRadius * 1.012, sphereSegs, sphereSegs);
     const cloudMat = new THREE.ShaderMaterial({
       uniforms: {
         uTexMix: { value: 0 },
+        uOpacityScale: { value: 0.24 },
+        uUvOffset: { value: 0.0 },
         uCloudTex: { value: fallbackTex },
       },
       vertexShader: CLOUD_VERTEX_SHADER,
@@ -381,6 +443,23 @@ export function EarthNetworkWebGLBackground({
       depthWrite: false,
     });
     cloudPivot.add(new THREE.Mesh(cloudGeo, cloudMat));
+
+    const cirrusGeo = new THREE.SphereGeometry(earthRadius * 1.02, isMobile ? 40 : 64, isMobile ? 40 : 64);
+    const cirrusMat = new THREE.ShaderMaterial({
+      uniforms: {
+        uTexMix: { value: 0 },
+        uOpacityScale: { value: 0.12 },
+        uUvOffset: { value: 0.34 },
+        uCloudTex: { value: fallbackTex },
+      },
+      vertexShader: CLOUD_VERTEX_SHADER,
+      fragmentShader: CLOUD_FRAGMENT_SHADER,
+      transparent: true,
+      depthWrite: false,
+    });
+    const cirrusMesh = new THREE.Mesh(cirrusGeo, cirrusMat);
+    cirrusMesh.visible = !isMobile;
+    cloudPivot.add(cirrusMesh);
 
     let disposed = false;
     let texReadyAt = 0;
@@ -396,15 +475,27 @@ export function EarthNetworkWebGLBackground({
         earthMat.uniforms.uDayTex.value = dayTex;
         earthMat.uniforms.uMaskTex.value = maskTex;
         earthMat.uniforms.uLightsTex.value = lightsTex;
+        earthMat.uniforms.uCloudTex.value = cloudTex;
         cloudMat.uniforms.uCloudTex.value = cloudTex;
+        cirrusMat.uniforms.uCloudTex.value = cloudTex;
         texReadyAt = performance.now();
       })
       .catch(() => {
         // Fallback sculpted charcoal sphere remains visible cleanly
       });
 
-    // 3. Soft Volumetric Silver-Slate Atmospheric Halo
-    const atmoGeo = new THREE.SphereGeometry(earthRadius * 1.084, 52, 52);
+    // 3. Dual-Layer Atmospheric Scattering (Crisp Inner Optical Horizon + Wide Outer Corona)
+    const innerHorizonGeo = new THREE.SphereGeometry(earthRadius * 1.024, 56, 56);
+    const innerHorizonMat = new THREE.ShaderMaterial({
+      vertexShader: ATMOSPHERE_VERTEX_SHADER,
+      fragmentShader: INNER_HORIZON_FRAGMENT_SHADER,
+      blending: THREE.AdditiveBlending,
+      transparent: true,
+      depthWrite: false,
+    });
+    globeGroup.add(new THREE.Mesh(innerHorizonGeo, innerHorizonMat));
+
+    const atmoGeo = new THREE.SphereGeometry(earthRadius * 1.096, 56, 56);
     const atmoMat = new THREE.ShaderMaterial({
       vertexShader: ATMOSPHERE_VERTEX_SHADER,
       fragmentShader: ATMOSPHERE_FRAGMENT_SHADER,
@@ -589,14 +680,17 @@ export function EarthNetworkWebGLBackground({
       }
 
       if (texReadyAt > 0 && earthMat.uniforms.uTexMix.value < 1) {
-        const mixVal = Math.min(1, (now - texReadyAt) / 380);
+        const mixVal = Math.min(1, (now - texReadyAt) / 420);
         earthMat.uniforms.uTexMix.value = mixVal;
         cloudMat.uniforms.uTexMix.value = mixVal;
+        cirrusMat.uniforms.uTexMix.value = mixVal;
       }
 
       const elapsed = clock.getElapsedTime();
 
       earthMat.uniforms.uTime.value = elapsed;
+      earthMat.uniforms.uCloudShift.value = elapsed * 0.00075;
+      cirrusMat.uniforms.uUvOffset.value = 0.34 + elapsed * 0.0014;
       geoNetwork.arcMat.uniforms.uTime.value = elapsed;
       geoNetwork.packetMat.uniforms.uTime.value = elapsed;
       geoNetwork.hubMat.uniforms.uTime.value = elapsed;
@@ -606,7 +700,7 @@ export function EarthNetworkWebGLBackground({
       outerFiligree.nodeMat.uniforms.uTime.value = elapsed;
 
       if (!prefersReducedMotion) {
-        // Multi-speed rotational parallax: planet + drifting cloud shell + outer filigree shells
+        // Multi-speed rotational parallax: planet + drifting cloud decks + outer filigree shells
         spinPivot.rotation.y = 5.04 + elapsed * 0.015;
         cloudPivot.rotation.y = 5.04 + elapsed * 0.0195;
         shellPivotA.rotation.y = -elapsed * 0.009;
@@ -704,6 +798,10 @@ export function EarthNetworkWebGLBackground({
       earthMat.dispose();
       cloudGeo.dispose();
       cloudMat.dispose();
+      cirrusGeo.dispose();
+      cirrusMat.dispose();
+      innerHorizonGeo.dispose();
+      innerHorizonMat.dispose();
       atmoGeo.dispose();
       atmoMat.dispose();
       geoNetwork.arcGeo.dispose();

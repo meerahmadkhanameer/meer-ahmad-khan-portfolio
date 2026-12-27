@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Award, Calendar, ExternalLink, FileCheck2, ShieldCheck, X } from 'lucide-react';
+import { Award, Calendar, ChevronDown, ExternalLink, FileCheck2, ShieldCheck, X } from 'lucide-react';
 import { CREDLY_BADGES, CV_CERTIFICATES, PROFILE } from '@/data/profile';
 import { BadgeCategory, CredlyBadge } from '@/types/portfolio';
 import { Reveal } from '@/components/ui/Reveal';
@@ -15,9 +15,12 @@ const BADGE_CATEGORIES: BadgeCategory[] = [
   'AI, Python & Data',
 ];
 
+const INITIAL_CV_CERT_COUNT = 8;
+
 export function CertificationsSection() {
   const [category, setCategory] = useState<BadgeCategory>('All');
   const [showAll, setShowAll] = useState(false);
+  const [showAllCvCerts, setShowAllCvCerts] = useState(false);
   const [activeBadge, setActiveBadge] = useState<CredlyBadge | null>(null);
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
 
@@ -43,6 +46,11 @@ export function CertificationsSection() {
     if (showAll || category !== 'All') return filtered;
     return filtered.slice(0, 12);
   }, [filtered, showAll, category]);
+
+  const visibleCvCertificates = showAllCvCerts
+    ? CV_CERTIFICATES
+    : CV_CERTIFICATES.slice(0, INITIAL_CV_CERT_COUNT);
+  const remainingCvCerts = CV_CERTIFICATES.length - INITIAL_CV_CERT_COUNT;
 
   return (
     <section
@@ -185,21 +193,26 @@ export function CertificationsSection() {
           ))}
         </div>
 
-        {/* Toggle All 34 */}
+        {/* See More / See Less Credly Badges */}
         {category === 'All' && filtered.length > 12 && (
           <div className="mt-10 flex justify-center">
             <button
               type="button"
               onClick={() => setShowAll((prev) => !prev)}
-              className="btn-dark-pill px-6 py-3 text-sm"
+              aria-expanded={showAll}
+              className="btn-see-more"
             >
               <span>
                 {showAll
-                  ? 'Show Featured 12 Badges'
-                  : `View All ${filtered.length} Verified Badges`}
+                  ? 'See Less Badges'
+                  : `See More Badges (+${filtered.length - 12})`}
               </span>
-              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-yellow-400 text-xs font-bold text-[#0a0a0a]">
-                {showAll ? '−' : '+'}
+              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-yellow-400 text-[#0a0a0a]">
+                <ChevronDown
+                  className={`h-4 w-4 transition-transform duration-300 ${
+                    showAll ? 'rotate-180' : ''
+                  }`}
+                />
               </span>
             </button>
           </div>
@@ -229,7 +242,7 @@ export function CertificationsSection() {
           </Reveal>
 
           <div className="mt-6 grid gap-3.5 min-[480px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {CV_CERTIFICATES.map((cert, idx) => (
+            {visibleCvCertificates.map((cert, idx) => (
               <Reveal key={cert.id} delay={Math.min(idx * 0.02, 0.14)}>
                 <article className="card-premium flex h-full flex-col justify-between rounded-2xl p-4 sm:p-5">
                   <div>
@@ -252,6 +265,30 @@ export function CertificationsSection() {
               </Reveal>
             ))}
           </div>
+
+          {remainingCvCerts > 0 && (
+            <div className="mt-8 flex justify-center">
+              <button
+                type="button"
+                onClick={() => setShowAllCvCerts((prev) => !prev)}
+                aria-expanded={showAllCvCerts}
+                className="btn-see-more"
+              >
+                <span>
+                  {showAllCvCerts
+                    ? 'See Less Certificates'
+                    : `See More Certificates (+${remainingCvCerts})`}
+                </span>
+                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-yellow-400 text-[#0a0a0a]">
+                  <ChevronDown
+                    className={`h-4 w-4 transition-transform duration-300 ${
+                      showAllCvCerts ? 'rotate-180' : ''
+                    }`}
+                  />
+                </span>
+              </button>
+            </div>
+          )}
         </div>
       </div>
 

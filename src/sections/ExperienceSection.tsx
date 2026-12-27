@@ -1,21 +1,34 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Briefcase, Calendar, ExternalLink, MapPin, ShieldCheck } from 'lucide-react';
+import { Briefcase, Calendar, ChevronDown, ExternalLink, MapPin, ShieldCheck } from 'lucide-react';
 import { EXPERIENCE } from '@/data/profile';
 import { Reveal } from '@/components/ui/Reveal';
+import { subscribeLenisScroll } from '@/hooks/useLenisScroll';
 
 gsap.registerPlugin(ScrollTrigger);
+
+const INITIAL_EXPERIENCE_COUNT = 3;
 
 export function ExperienceSection() {
   const timelineRef = useRef<HTMLDivElement | null>(null);
   const progressRef = useRef<HTMLDivElement | null>(null);
+  const [showAllRoles, setShowAllRoles] = useState(false);
+
+  const visibleExperience = showAllRoles
+    ? EXPERIENCE
+    : EXPERIENCE.slice(0, INITIAL_EXPERIENCE_COUNT);
+  const remainingRoles = EXPERIENCE.length - INITIAL_EXPERIENCE_COUNT;
 
   useEffect(() => {
     const prefersReduced = window.matchMedia(
       '(prefers-reduced-motion: reduce)'
     ).matches;
     if (prefersReduced || !timelineRef.current || !progressRef.current) return;
+
+    const unsubscribeLenis = subscribeLenisScroll(() => {
+      ScrollTrigger.update();
+    });
 
     const ctx = gsap.context(() => {
       gsap.fromTo(
@@ -26,16 +39,25 @@ export function ExperienceSection() {
           ease: 'none',
           scrollTrigger: {
             trigger: timelineRef.current,
-            start: 'top 75%',
-            end: 'bottom 65%',
-            scrub: 0.4,
+            start: 'top 76%',
+            end: 'bottom 68%',
+            scrub: 0.35,
           },
         }
       );
     }, timelineRef);
 
-    return () => ctx.revert();
+    return () => {
+      unsubscribeLenis();
+      ctx.revert();
+    };
   }, []);
+
+  useEffect(() => {
+    // Re-measure GSAP ScrollTrigger rail height smoothly when expanding/collapsing roles
+    const timer = window.setTimeout(() => ScrollTrigger.refresh(), 220);
+    return () => window.clearTimeout(timer);
+  }, [showAllRoles]);
 
   return (
     <section
@@ -69,7 +91,7 @@ export function ExperienceSection() {
           />
 
           <div className="space-y-6 sm:space-y-8">
-            {EXPERIENCE.map((item, idx) => (
+            {visibleExperience.map((item, idx) => (
               <Reveal key={item.id} delay={idx * 0.08}>
                 <article
                   className={`card-premium relative rounded-2xl p-5 sm:rounded-3xl sm:p-8 ${
@@ -186,6 +208,31 @@ export function ExperienceSection() {
             ))}
           </div>
         </div>
+
+        {/* See More / See Less Experience Timeline Toggle */}
+        {remainingRoles > 0 && (
+          <div className="mt-9 flex justify-center sm:mt-11">
+            <button
+              type="button"
+              onClick={() => setShowAllRoles((prev) => !prev)}
+              aria-expanded={showAllRoles}
+              className="btn-see-more"
+            >
+              <span>
+                {showAllRoles
+                  ? 'See Less Experience'
+                  : `See More Experience (+${remainingRoles} Roles)`}
+              </span>
+              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-yellow-400 text-[#0a0a0a]">
+                <ChevronDown
+                  className={`h-4 w-4 transition-transform duration-300 ${
+                    showAllRoles ? 'rotate-180' : ''
+                  }`}
+                />
+              </span>
+            </button>
+          </div>
+        )}
       </div>
     </section>
   );

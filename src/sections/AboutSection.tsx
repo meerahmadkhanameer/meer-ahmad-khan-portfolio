@@ -14,7 +14,7 @@ export function AboutSection() {
           {/* Portrait & Verified Identity Column */}
           <Reveal className="lg:col-span-5">
             <TiltCard maxTilt={5}>
-              <div className="relative overflow-hidden rounded-3xl border border-white/[0.14] border-t-white/[0.24] bg-[#06060a]/72 p-2.5 shadow-elevated backdrop-blur-xl sm:p-3">
+              <div className="relative overflow-hidden rounded-3xl border border-white/[0.12] border-t-white/[0.2] bg-[#08080b] p-2.5 shadow-elevated sm:p-3">
                 <div className="relative aspect-[4/4.2] overflow-hidden rounded-2xl bg-[#08080b] sm:aspect-[4/4.4]">
                   <img
                     src={PROFILE.portraitUrl}
@@ -25,9 +25,9 @@ export function AboutSection() {
                     decoding="async"
                     className="h-full w-full object-cover object-top transition-transform duration-700 hover:scale-[1.03]"
                   />
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#030305]/92 via-transparent to-[#030305]/18" />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#030305]/96 via-transparent to-[#030305]/20" />
 
-                  <div className="absolute bottom-3 left-3 right-3 rounded-2xl border border-white/[0.16] border-t-white/[0.26] bg-[#050509]/76 p-3.5 text-white shadow-elevated backdrop-blur-xl sm:bottom-4 sm:left-4 sm:right-4 sm:p-4">
+                  <div className="absolute bottom-3 left-3 right-3 rounded-2xl border border-white/[0.14] border-t-white/[0.22] bg-[#060609]/[0.96] p-3.5 text-white shadow-elevated sm:bottom-4 sm:left-4 sm:right-4 sm:p-4">
                     <div className="flex items-center justify-between gap-2">
                       <div>
                         <p className="font-display text-base font-bold text-white">
@@ -50,7 +50,7 @@ export function AboutSection() {
                   href={PROFILE.social.nexvora}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-2.5 flex items-center justify-between gap-3 rounded-2xl border border-white/[0.12] bg-[#08080d]/72 px-4 py-3 backdrop-blur-md transition-all hover:border-yellow-400/55 hover:bg-[#101018]/86"
+                  className="mt-2.5 flex items-center justify-between gap-3 rounded-2xl border border-white/[0.09] bg-[#0c0c10] px-4 py-3 transition-colors hover:border-yellow-400/50"
                 >
                   <div className="flex min-w-0 items-center gap-3">
                     <img

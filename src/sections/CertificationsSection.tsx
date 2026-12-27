@@ -302,7 +302,7 @@ export function CertificationsSection() {
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 onClick={() => setActiveBadge(null)}
-                className="fixed inset-0 z-[80] flex items-center justify-center bg-[#040507]/82 p-4 backdrop-blur-md"
+                className="fixed inset-0 z-[80] flex items-center justify-center bg-[#040507]/90 p-4"
               >
                 <motion.div
                   role="dialog"
@@ -312,7 +312,7 @@ export function CertificationsSection() {
                   animate={{ opacity: 1, scale: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.94, y: 16 }}
                   onClick={(e) => e.stopPropagation()}
-                  className="relative w-full max-w-lg rounded-3xl border border-white/16 bg-[#06060a]/92 p-6 text-white shadow-elevated backdrop-blur-2xl sm:p-8"
+                  className="relative w-full max-w-lg rounded-3xl border border-white/12 bg-[#0c0d10] p-6 text-white shadow-elevated sm:p-8"
                 >
                   <button
                     type="button"

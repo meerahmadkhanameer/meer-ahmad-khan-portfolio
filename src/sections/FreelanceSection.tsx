@@ -187,7 +187,7 @@ export function FreelanceSection() {
                   })}
                 </div>
 
-                <div className="mt-5 rounded-2xl border border-white/[0.1] bg-[#040407]/70 p-4 backdrop-blur-md">
+                <div className="mt-5 rounded-2xl border border-white/[0.09] bg-[#050508]/96 p-4">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <h3 className="font-display text-base font-bold text-white">
                       {activeModel.label}
@@ -225,7 +225,7 @@ export function FreelanceSection() {
                   <div>
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex items-center gap-3">
-                        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-white/14 bg-[#060609]/80 shadow-soft backdrop-blur-md transition-transform duration-300 group-hover:scale-105 group-hover:border-yellow-400/55">
+                        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-white/12 bg-[#060609] shadow-soft transition-transform duration-300 group-hover:scale-105 group-hover:border-yellow-400/50">
                           <PlatformEmblem
                             id={platform.id}
                             accentClass={platform.accentTextClass}

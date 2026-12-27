@@ -111,19 +111,19 @@ export function HeroSection() {
         }`}
         style={{
           background:
-            'linear-gradient(96deg, rgba(2, 2, 5, 0.86) 0%, rgba(3, 3, 7, 0.44) 46%, transparent 76%)',
+            'linear-gradient(96deg, rgba(2, 2, 4, 0.94) 0%, rgba(3, 3, 6, 0.62) 45%, transparent 76%)',
         }}
       />
       <div
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'linear-gradient(180deg, rgba(2, 2, 5, 0.36) 0%, transparent 18%, transparent 80%, rgba(2, 2, 5, 0.62) 100%)',
+            'linear-gradient(180deg, rgba(2, 2, 4, 0.45) 0%, transparent 18%, transparent 82%, rgba(2, 2, 4, 0.72) 100%)',
         }}
       />
 
       {/* Toggle to View Full Unobstructed 3D Real-Space Earth (desktop bottom-right corner; inline on mobile/tablet hero) */}
-      <div className="relative z-30 mx-auto flex max-w-7xl justify-end px-4 pt-2 sm:px-6 lg:pointer-events-none lg:absolute lg:bottom-6 lg:left-auto lg:right-8 lg:w-auto lg:px-0 lg:pt-0">
+      <div className="relative z-30 mx-auto flex max-w-7xl justify-end px-4 pt-2 sm:px-6 lg:pointer-events-none lg:absolute lg:bottom-5 lg:left-auto lg:right-8 lg:w-auto lg:px-0 lg:pt-0">
         <button
           type="button"
           onClick={() => {
@@ -136,7 +136,7 @@ export function HeroSection() {
             });
           }}
           aria-pressed={pureBackdropView}
-          className="pointer-events-auto inline-flex items-center gap-2 rounded-full border border-white/[0.16] bg-[#050509]/70 px-3 py-1.5 font-mono text-[10.5px] font-semibold text-gray-100 shadow-soft backdrop-blur-xl transition-all hover:border-yellow-400/65 hover:bg-[#0c0c13]/85 hover:text-white sm:px-3.5 sm:text-[11px]"
+          className="pointer-events-auto inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#09090b]/92 px-3 py-1.5 font-mono text-[10.5px] font-semibold text-gray-200 shadow-soft transition-all hover:border-yellow-400/60 hover:text-white sm:px-3.5 sm:text-[11px]"
         >
           {pureBackdropView ? (
             <>
@@ -161,12 +161,9 @@ export function HeroSection() {
       >
         {/* Left Editorial Column */}
         <div className="min-w-0 lg:col-span-6 lg:min-h-[690px] lg:pt-3">
-          {/* Nexvora Co-Founder 2027 Identity Pill (Smoked Frosted Glass) */}
-          <div className="animate-hero-rise inline-flex min-h-[34px] flex-wrap items-center gap-2.5 rounded-full border border-white/[0.14] border-t-white/[0.22] bg-[#06060a]/68 px-3.5 py-1.5 text-xs font-medium text-gray-100 shadow-soft backdrop-blur-xl sm:px-4">
-            <span className="relative flex h-2 w-2 items-center justify-center">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-yellow-400 opacity-60" />
-              <span className="relative h-2 w-2 rounded-full bg-yellow-400 shadow-accent-glow" />
-            </span>
+          {/* Nexvora Co-Founder 2027 Identity Pill */}
+          <div className="animate-hero-rise inline-flex min-h-[34px] flex-wrap items-center gap-2.5 rounded-full border border-white/[0.12] bg-[#08080b]/96 px-3.5 py-1.5 text-xs font-medium text-gray-200 shadow-soft transition-colors duration-300 hover:border-yellow-400/40 sm:px-4">
+            <span className="h-2 w-2 rounded-full bg-yellow-400 shadow-accent-glow" />
             <a
               href={PROFILE.social.nexvora}
               target="_blank"
@@ -183,7 +180,7 @@ export function HeroSection() {
                 className="h-3 w-auto object-contain opacity-95"
               />
             </a>
-            <span className="text-white/25">|</span>
+            <span className="text-white/20">|</span>
             <span className="inline-flex items-center gap-1 text-gray-300">
               <MapPin className="h-3.5 w-3.5 text-yellow-400" />
               {PROFILE.location}
@@ -206,7 +203,7 @@ export function HeroSection() {
           {/* Animated Verified Specialty Strip */}
           <div className="animate-hero-rise animate-hero-delay-2 mt-5 flex flex-wrap items-center gap-3 text-sm sm:text-base">
             <span className="font-medium text-gray-400">Focused on:</span>
-            <div className="relative grid min-h-[40px] min-w-0 max-w-full items-center overflow-hidden rounded-xl border border-white/[0.13] border-t-white/[0.2] bg-[#07070b]/68 px-3.5 py-2 backdrop-blur-lg sm:min-h-[42px] sm:min-w-[285px]">
+            <div className="relative grid min-h-[40px] min-w-0 max-w-full items-center overflow-hidden rounded-xl border border-white/[0.11] bg-[#0a0a0e]/96 px-3.5 py-2 sm:min-h-[42px] sm:min-w-[285px]">
               <span
                 key={specialtyIdx}
                 className="animate-specialty-fade col-start-1 row-start-1 inline-flex items-center font-display text-sm font-bold leading-tight text-yellow-300 sm:text-base"
@@ -291,20 +288,12 @@ export function HeroSection() {
             id="hero-earth-frame"
             className="relative mx-auto aspect-[4/3.8] w-full max-w-[366px] sm:aspect-[4/3.5] sm:max-w-[540px] lg:aspect-square lg:max-w-[588px]"
           >
-            {/* Main Smoked-Glass Secure Box Border + Subtle Orbital Ring + Precision Golden Corners */}
-            <div className="pointer-events-none absolute inset-0 z-10 overflow-hidden rounded-3xl border border-[#f5ed00]/26 bg-[#020205]/18 shadow-[0_0_58px_-18px_rgba(245,237,0,0.22),inset_0_1px_0_rgba(255,248,160,0.16)] transition-all duration-500">
-              <div
-                aria-hidden="true"
-                className="animate-spin-slow absolute inset-[8%] rounded-full border border-dashed border-[#f5ed00]/15"
-              />
-              <div
-                aria-hidden="true"
-                className="animate-spin-reverse-slow absolute inset-[16%] rounded-full border border-white/[0.06]"
-              />
-              <span className="absolute -left-px -top-px h-7 w-7 rounded-tl-3xl border-l-2 border-t-2 border-[#f5ed00] drop-shadow-[0_0_8px_rgba(245,237,0,0.55)]" />
-              <span className="absolute -right-px -top-px h-7 w-7 rounded-tr-3xl border-r-2 border-t-2 border-[#f5ed00] drop-shadow-[0_0_8px_rgba(245,237,0,0.55)]" />
-              <span className="absolute -bottom-px -left-px h-7 w-7 rounded-bl-3xl border-b-2 border-l-2 border-[#f5ed00] drop-shadow-[0_0_8px_rgba(245,237,0,0.55)]" />
-              <span className="absolute -bottom-px -right-px h-7 w-7 rounded-br-3xl border-b-2 border-r-2 border-[#f5ed00] drop-shadow-[0_0_8px_rgba(245,237,0,0.55)]" />
+            {/* Main Secure Box Border + Glowing Curved Golden Corner Accents */}
+            <div className="pointer-events-none absolute inset-0 z-10 rounded-3xl border border-[#f5ed00]/26 bg-[#030306]/42 shadow-[0_0_52px_-16px_rgba(245,237,0,0.2),inset_0_1px_0_rgba(255,248,160,0.12)] transition-shadow duration-500">
+              <span className="absolute -left-px -top-px h-6 w-6 rounded-tl-3xl border-l-2 border-t-2 border-[#f5ed00] drop-shadow-[0_0_6px_rgba(245,237,0,0.5)]" />
+              <span className="absolute -right-px -top-px h-6 w-6 rounded-tr-3xl border-r-2 border-t-2 border-[#f5ed00] drop-shadow-[0_0_6px_rgba(245,237,0,0.5)]" />
+              <span className="absolute -bottom-px -left-px h-6 w-6 rounded-bl-3xl border-b-2 border-l-2 border-[#f5ed00] drop-shadow-[0_0_6px_rgba(245,237,0,0.5)]" />
+              <span className="absolute -bottom-px -right-px h-6 w-6 rounded-br-3xl border-b-2 border-r-2 border-[#f5ed00] drop-shadow-[0_0_6px_rgba(245,237,0,0.5)]" />
             </div>
 
             {/* Secure Box Top Header Bar */}
@@ -374,21 +363,6 @@ export function HeroSection() {
           </div>
         </div>
       </div>
-
-      {/* Subtle Animated Scroll-Down Cue */}
-      <button
-        type="button"
-        onClick={() => scrollToSection('about')}
-        aria-label="Scroll to About section"
-        className={`group relative z-20 mx-auto mt-8 hidden flex-col items-center gap-1.5 font-mono text-[10px] tracking-[0.2em] text-gray-400 uppercase transition-opacity duration-300 hover:text-yellow-300 lg:mt-6 lg:flex ${
-          pureBackdropView ? 'pointer-events-none opacity-0' : 'opacity-100'
-        }`}
-      >
-        <span>Scroll</span>
-        <span className="relative h-7 w-px overflow-hidden bg-white/15">
-          <span className="animate-scroll-cue absolute inset-x-0 top-0 h-3 bg-gradient-to-b from-transparent via-[#f5ed00] to-white" />
-        </span>
-      </button>
     </section>
   );
 }

@@ -77,7 +77,7 @@ export function SocialLinksBar({ compact = false, className = '' }: SocialLinksB
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`${item.label} (opens in a new tab)`}
-          className={`group inline-flex items-center gap-1.5 rounded-full border border-white/[0.13] bg-[#07070c]/68 font-medium text-gray-100 backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-yellow-400/65 hover:bg-[#14141d]/86 hover:text-yellow-300 ${
+          className={`group inline-flex items-center gap-1.5 rounded-full border border-white/[0.11] bg-[#0a0a0e]/95 font-medium text-gray-200 transition-all duration-300 hover:-translate-y-0.5 hover:border-yellow-400/60 hover:bg-[#14141b] hover:text-yellow-300 active:translate-y-0 active:scale-[0.96] ${
             compact ? 'px-2.5 py-1.5 text-[11px]' : 'px-3.5 py-2 text-xs'
           }`}
         >

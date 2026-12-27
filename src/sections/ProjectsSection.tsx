@@ -58,7 +58,7 @@ export function ProjectsSection() {
               </h2>
             </div>
 
-            <div className="flex items-start gap-2.5 rounded-2xl border border-white/[0.13] bg-[#07070b]/70 px-4 py-3 text-xs text-gray-200 backdrop-blur-md lg:max-w-sm">
+            <div className="flex items-start gap-2.5 rounded-2xl border border-white/[0.11] bg-[#09090d]/96 px-4 py-3 text-xs text-gray-300 lg:max-w-sm">
               <Info className="mt-0.5 h-4 w-4 shrink-0 text-yellow-400" />
               <p>
                 These showcase templates demonstrate verified capabilities and are
@@ -243,7 +243,7 @@ export function ProjectsSection() {
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 onClick={() => setSelectedProject(null)}
-                className="fixed inset-0 z-[80] flex items-center justify-center bg-[#040507]/82 p-4 backdrop-blur-md"
+                className="fixed inset-0 z-[80] flex items-center justify-center bg-[#040507]/90 p-4"
               >
                 <motion.div
                   role="dialog"
@@ -254,7 +254,7 @@ export function ProjectsSection() {
                   exit={{ opacity: 0, scale: 0.94, y: 20 }}
                   transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
                   onClick={(e) => e.stopPropagation()}
-                  className="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-3xl border border-white/16 bg-[#06060a]/92 text-white shadow-elevated backdrop-blur-2xl"
+                  className="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-3xl border border-white/14 bg-[#07070a] text-white shadow-elevated"
                 >
                   <div className="relative aspect-[16/9] w-full overflow-hidden bg-gray-950">
                     <img
@@ -269,7 +269,7 @@ export function ProjectsSection() {
                       type="button"
                       onClick={() => setSelectedProject(null)}
                       aria-label="Close project details"
-                      className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-[#09090b]/85 text-white backdrop-blur-md transition-colors hover:bg-yellow-400 hover:text-gray-950"
+                      className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-[#09090b] text-white transition-all duration-200 hover:scale-105 hover:bg-yellow-400 hover:text-gray-950 active:scale-95"
                     >
                       <X className="h-5 w-5" />
                     </button>

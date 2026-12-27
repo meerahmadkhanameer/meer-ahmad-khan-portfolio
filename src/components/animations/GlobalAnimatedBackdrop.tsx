@@ -327,19 +327,23 @@ export function GlobalAnimatedBackdrop() {
       };
     });
 
-    // Restored subtle small background shooting stars (clean, non-distracting across text sections)
+    // Enhanced small realistic shooting stars:
+    // original compact head size (1.9px) & slender streak, with longer, smoother, more luminous fading trails
     const meteorCount = isMobile ? 2 : 4;
     const meteors = Array.from({ length: meteorCount }, (_, idx) => {
-      const speedScale = 0.88 + (idx % 3) * 0.14;
+      const speedScale = 0.86 + (idx % 3) * 0.14;
+      const baseLen = isMobile ? 150 + (idx % 2) * 55 : 230 + (idx % 3) * 58;
+      const baseVx = (3.85 + (idx % 2) * 0.75) * speedScale;
+      const baseVy = (1.05 + (idx % 3) * 0.28) * speedScale;
       return {
-        x: width * (0.12 + ((idx * 0.24) % 0.62)),
-        y: height * (0.1 + ((idx * 0.22) % 0.62)),
-        len: 118 + (idx % 3) * 38,
-        vx: (4.1 + (idx % 2) * 0.9) * speedScale,
-        vy: (1.15 + (idx % 3) * 0.3) * speedScale,
+        x: width * (0.06 + ((idx * 0.24) % 0.62)),
+        y: height * (0.08 + ((idx * 0.21) % 0.58)),
+        len: baseLen,
+        vx: baseVx,
+        vy: baseVy,
         progress: 0,
-        rate: 0.0085 + (idx % 3) * 0.0014,
-        cooldown: idx === 0 ? 24 : idx * 115 + 48,
+        rate: 0.0068 + (idx % 3) * 0.001,
+        cooldown: idx === 0 ? 16 : idx * 95 + 36,
         warmYellow: idx % 2 === 0,
       };
     });
@@ -453,7 +457,7 @@ export function GlobalAnimatedBackdrop() {
         ctx.drawImage(starSprites[s.spriteIdx], sx - half, sy - half, s.size, s.size);
       }
 
-      // 5. Restored subtle small background shooting stars
+      // 5. Small realistic shooting stars with longer, smoother, more luminous glowing trails
       ctx.globalAlpha = 1;
       if (!prefersReduced) {
         for (let m = 0; m < meteors.length; m++) {
@@ -463,43 +467,96 @@ export function GlobalAnimatedBackdrop() {
             continue;
           }
 
-          st.x += st.vx;
-          st.y += st.vy - scrollVelocity * 0.12;
+          // Subtle natural deceleration as the small meteor travels through the upper atmosphere
+          const velFactor = 1.0 - st.progress * 0.22;
+          st.x += st.vx * velFactor;
+          st.y += st.vy * velFactor - scrollVelocity * 0.1;
           st.progress += st.rate;
 
-          if (st.progress >= 1 || st.x > width + st.len || st.y > height + 120) {
-            st.x = Math.random() * width * 0.64;
-            st.y = Math.random() * height * 0.68;
+          if (st.progress >= 1 || st.x > width + st.len || st.y > height + 140) {
+            st.x = width * (0.04 + Math.random() * 0.58);
+            st.y = height * (0.05 + Math.random() * 0.62);
             st.progress = 0;
-            st.cooldown = 165 + Math.floor(Math.random() * 240);
+            st.cooldown = 120 + Math.floor(Math.random() * 190);
             continue;
           }
 
-          const fade = Math.pow(Math.sin(st.progress * Math.PI), 0.78);
-          const mag = Math.hypot(st.vx, st.vy);
-          const tailLen = st.len * (0.55 + 0.45 * fade);
-          const tx = st.x - (st.vx / mag) * tailLen;
-          const ty = st.y - (st.vy / mag) * tailLen;
+          // Elegant fade-in, smooth bright cruise, long delicate fade-out
+          const fade = Math.pow(Math.sin(st.progress * Math.PI), 0.68);
+          const mag = Math.hypot(st.vx, st.vy) || 1;
+          const ux = st.vx / mag;
+          const uy = st.vy / mag;
+          // Trail lengthens gracefully along trajectory while staying slender & realistic
+          const tailLen = st.len * (0.48 + 0.52 * Math.pow(st.progress, 0.45));
+          const tx = st.x - ux * tailLen;
+          const ty = st.y - uy * tailLen;
 
+          // Layer 1: delicate feathered atmospheric glow sheath (slender 2.8px — keeps small size)
+          const auraGrad = ctx.createLinearGradient(tx, ty, st.x, st.y);
+          auraGrad.addColorStop(0, 'rgba(255, 255, 255, 0)');
+          auraGrad.addColorStop(
+            0.35,
+            st.warmYellow
+              ? `rgba(245, 237, 0, ${0.06 * fade})`
+              : `rgba(226, 232, 240, ${0.055 * fade})`
+          );
+          auraGrad.addColorStop(
+            0.78,
+            st.warmYellow
+              ? `rgba(245, 237, 0, ${0.19 * fade})`
+              : `rgba(226, 232, 240, ${0.17 * fade})`
+          );
+          auraGrad.addColorStop(1, `rgba(255, 255, 255, ${0.36 * fade})`);
+          ctx.beginPath();
+          ctx.moveTo(tx, ty);
+          ctx.lineTo(st.x, st.y);
+          ctx.strokeStyle = auraGrad;
+          ctx.lineWidth = 2.8;
+          ctx.lineCap = 'round';
+          ctx.stroke();
+
+          // Layer 2: crisp slender glowing core streak (original 1.1px width, multi-stop smooth fade)
           const coreGrad = ctx.createLinearGradient(tx, ty, st.x, st.y);
           coreGrad.addColorStop(0, 'rgba(255, 255, 255, 0)');
           coreGrad.addColorStop(
+            0.32,
+            st.warmYellow
+              ? `rgba(251, 245, 112, ${0.14 * fade})`
+              : `rgba(226, 232, 240, ${0.12 * fade})`
+          );
+          coreGrad.addColorStop(
             0.7,
             st.warmYellow
-              ? `rgba(245, 237, 0, ${0.38 * fade})`
-              : `rgba(241, 245, 249, ${0.36 * fade})`
+              ? `rgba(251, 245, 112, ${0.52 * fade})`
+              : `rgba(241, 245, 249, ${0.48 * fade})`
           );
-          coreGrad.addColorStop(1, `rgba(255, 255, 255, ${0.92 * fade})`);
+          coreGrad.addColorStop(1, `rgba(255, 255, 255, ${0.98 * fade})`);
           ctx.beginPath();
           ctx.moveTo(tx, ty);
           ctx.lineTo(st.x, st.y);
           ctx.strokeStyle = coreGrad;
-          ctx.lineWidth = 1.15;
+          ctx.lineWidth = 1.1;
+          ctx.lineCap = 'round';
           ctx.stroke();
 
+          // Layer 3: pinpoint small luminous star head (exact 1.9px radius + subtle 4.8px halo)
+          const halo = ctx.createRadialGradient(st.x, st.y, 0, st.x, st.y, 4.8);
+          halo.addColorStop(0, `rgba(255, 255, 255, ${0.98 * fade})`);
+          halo.addColorStop(
+            0.38,
+            st.warmYellow
+              ? `rgba(251, 245, 112, ${0.42 * fade})`
+              : `rgba(226, 232, 240, ${0.38 * fade})`
+          );
+          halo.addColorStop(1, 'rgba(255, 255, 255, 0)');
+          ctx.fillStyle = halo;
+          ctx.beginPath();
+          ctx.arc(st.x, st.y, 4.8, 0, Math.PI * 2);
+          ctx.fill();
+
           ctx.fillStyle = st.warmYellow
-            ? `rgba(251, 245, 112, ${0.88 * fade})`
-            : `rgba(255, 255, 255, ${0.94 * fade})`;
+            ? `rgba(254, 248, 175, ${0.96 * fade})`
+            : `rgba(255, 255, 255, ${0.98 * fade})`;
           ctx.beginPath();
           ctx.arc(st.x, st.y, 1.9, 0, Math.PI * 2);
           ctx.fill();

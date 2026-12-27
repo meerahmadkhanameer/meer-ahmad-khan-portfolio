@@ -52,7 +52,7 @@ export function ScrollProgress() {
     <div
       ref={barRef}
       style={{ transform: 'scaleX(0)' }}
-      className="fixed left-0 right-0 top-0 z-[70] h-[2.5px] origin-left bg-gradient-brand shadow-[0_0_12px_rgba(245,237,0,0.55)] will-change-transform"
+      className="fixed left-0 right-0 top-0 z-[70] h-[3px] origin-left bg-gradient-brand will-change-transform"
       aria-hidden="true"
     />
   );

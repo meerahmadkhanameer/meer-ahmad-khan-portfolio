@@ -280,14 +280,14 @@ export function ProcessSection() {
                 <article
                   onMouseEnter={() => setActiveStage(idx)}
                   onMouseLeave={() => setActiveStage(null)}
-                  className={`card-premium group relative flex h-full min-h-[238px] flex-col justify-between overflow-hidden rounded-[20px] border p-5 transition-all duration-300 sm:min-h-[262px] sm:p-5 lg:p-6 ${
+                  className={`group relative flex h-full min-h-[238px] flex-col justify-between overflow-hidden rounded-[20px] border p-5 transition-all duration-300 sm:min-h-[262px] sm:p-5 lg:p-6 ${
                     isActive
-                      ? '-translate-y-0.5 border-yellow-400/40 border-t-yellow-300/50 shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_26px_54px_-22px_rgba(0,0,0,0.95)]'
-                      : 'border-white/[0.09] border-t-white/[0.15] shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_22px_48px_-24px_rgba(0,0,0,0.92)] hover:-translate-y-0.5 hover:border-yellow-400/35'
+                      ? '-translate-y-0.5 border-yellow-400/35 border-t-yellow-300/45 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_26px_54px_-22px_rgba(0,0,0,0.95)]'
+                      : 'border-white/[0.075] border-t-white/[0.11] shadow-[inset_0_1px_0_rgba(255,255,255,0.045),0_22px_48px_-24px_rgba(0,0,0,0.92)] hover:-translate-y-0.5 hover:border-yellow-400/30'
                   }`}
                   style={{
                     background:
-                      'linear-gradient(175deg, rgba(13, 13, 19, 0.72) 0%, rgba(7, 7, 11, 0.80) 56%, rgba(4, 4, 7, 0.88) 100%)',
+                      'linear-gradient(180deg, rgba(16, 16, 20, 0.965) 0%, rgba(9, 9, 13, 0.98) 56%, rgba(5, 5, 8, 0.99) 100%)',
                   }}
                 >
                   {/* Subtle Top-Edge Ambient Sheen */}

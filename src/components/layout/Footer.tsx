@@ -206,10 +206,10 @@ export function Footer() {
                 y="68"
                 textAnchor="middle"
                 fill="rgba(255, 255, 255, 0.05)"
-                fontFamily="'Bricolage Grotesque', 'Plus Jakarta Sans', system-ui, sans-serif"
+                fontFamily="'Inter Tight', 'Inter', system-ui, sans-serif"
                 fontWeight="800"
                 fontSize="74"
-                letterSpacing="3"
+                letterSpacing="2"
               >
                 {PROFILE.fullName.toUpperCase()}
                 <tspan fill="rgba(245, 237, 0, 0.45)">.</tspan>

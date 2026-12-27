@@ -8,13 +8,14 @@
   html {
     background-color: var(--background);
     color: var(--foreground);
-    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
     font-size: 16px;
     scroll-behavior: auto;
     overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
   }
 
   /* 2K / 4K Proportional Fluid Typography Scale */
@@ -43,9 +44,14 @@
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Bricolage Grotesque', 'Plus Jakarta Sans', system-ui, sans-serif;
-    letter-spacing: -0.032em;
+    font-family: 'Inter Tight', 'Inter', system-ui, sans-serif;
+    letter-spacing: -0.028em;
     font-optical-sizing: auto;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
   }
 
   ::selection {
@@ -86,13 +92,13 @@
   }
 }
 
-/* Higlax-Inspired Bold Grotesk + Heavy Editorial Italic Serif Accent */
+/* Higlax-Inspired Crisp Neo-Grotesk + Heavy Editorial Italic Serif Highlight */
 .text-gradient-brand {
   font-family: 'Playfair Display', Georgia, serif;
   font-style: italic;
-  font-weight: 800;
-  letter-spacing: -0.012em;
-  padding-right: 0.08em;
+  font-weight: 900;
+  letter-spacing: -0.014em;
+  padding-right: 0.09em;
   background: var(--gradient-text);
   -webkit-background-clip: text;
   background-clip: text;

@@ -304,6 +304,58 @@ const ATMOSPHERE_FRAGMENT_SHADER = /* glsl */ `
   }
 `;
 
+const EARTH_METEOR_VERTEX_SHADER = /* glsl */ `
+  varying vec2 vUv;
+
+  void main() {
+    vUv = uv;
+    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+  }
+`;
+
+/**
+ * Single Short, Large, Cinematic Shooting Star Shader (ONLY rendered around the 3D Earth).
+ * u.x = 0 (tail end) → 1 (bright head end); u.y = 0..1 across width (0.5 center axis).
+ */
+const EARTH_METEOR_FRAGMENT_SHADER = /* glsl */ `
+  uniform float uAlpha;
+  varying vec2 vUv;
+
+  void main() {
+    float x = vUv.x;
+    float y = (vUv.y - 0.5) * 2.0;
+
+    // Bright luminous meteor head positioned at x = 0.88 inside quad so glow never clips
+    float headX = 0.88;
+    float tailMask = smoothstep(0.0, headX, x) * (1.0 - smoothstep(headX, 1.0, x));
+
+    // Tapered width: razor thin at tail, wider luminous plasma cone near head
+    float beamWidth = mix(0.025, 0.34, pow(clamp(x / headX, 0.0, 1.0), 1.6));
+    float distY = abs(y);
+    float core = exp(-pow(distY / max(beamWidth * 0.34, 0.01), 2.0)) * smoothstep(0.06, headX, x);
+    float sheath = exp(-pow(distY / max(beamWidth * 1.15, 0.03), 2.0)) * smoothstep(0.0, headX, x);
+
+    // Big spherical blazing star head + subtle 4-point diffraction cross flare
+    vec2 hp = vec2((x - headX) * 4.4, y * 1.55);
+    float hDist = length(hp);
+    float headCore = exp(-hDist * hDist * 8.5);
+    float headHalo = exp(-hDist * 2.8) * 0.72;
+    float spikeH = exp(-abs(hp.y) * 14.0) * exp(-abs(hp.x) * 2.1) * 0.52;
+    float spikeV = exp(-abs(hp.x) * 14.0) * exp(-abs(hp.y) * 2.1) * 0.44;
+
+    float tailFade = tailMask * smoothstep(0.0, 0.16, x);
+    vec3 goldPlasma = vec3(0.98, 0.91, 0.24);
+    vec3 platinumCore = vec3(1.0, 0.99, 0.95);
+
+    vec3 col = mix(goldPlasma, platinumCore, clamp(core * 0.75 + headCore, 0.0, 1.0));
+    float intensity = (core * 1.15 + sheath * 0.48) * tailFade + headCore * 1.45 + headHalo + spikeH + spikeV;
+
+    // Gentle fade past head tip so quad border is completely invisible
+    float alpha = clamp(intensity * uAlpha, 0.0, 1.0);
+    gl_FragColor = vec4(col * alpha, alpha);
+  }
+`;
+
 function createFallbackTexture(): THREE.DataTexture {
   const data = new Uint8Array([10, 12, 18, 255]);
   const tex = new THREE.DataTexture(data, 1, 1, THREE.RGBAFormat);
@@ -545,7 +597,31 @@ export function EarthNetworkWebGLBackground({
     shellPivotB.add(outerFiligree.lines);
     shellPivotB.add(outerFiligree.nodes);
 
-    // 6. Shooting stars are rendered cleanly by GlobalAnimatedBackdrop's single rAF pass
+    // 6. ONE Single Short, Big, Cinematic Shooting Star Orbiting ONLY Around the 3D Earth
+    //    (Previous small ambient shooting stars stay gracefully inside GlobalAnimatedBackdrop.)
+    const earthMeteorGeo = new THREE.PlaneGeometry(1.65, 0.46);
+    const earthMeteorMat = new THREE.ShaderMaterial({
+      uniforms: {
+        uAlpha: { value: 0 },
+      },
+      vertexShader: EARTH_METEOR_VERTEX_SHADER,
+      fragmentShader: EARTH_METEOR_FRAGMENT_SHADER,
+      transparent: true,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+    });
+    const earthMeteorMesh = new THREE.Mesh(earthMeteorGeo, earthMeteorMat);
+    earthMeteorMesh.renderOrder = 6;
+    earthMeteorMesh.visible = false;
+    globeGroup.add(earthMeteorMesh);
+
+    const meteorStart = new THREE.Vector3();
+    const meteorEnd = new THREE.Vector3();
+    let earthMeteorActive = false;
+    let earthMeteorStartAt = 0;
+    const earthMeteorDuration = 1280; // crisp short sweep (~1.28s)
+    let nextEarthMeteorAt = performance.now() + 1400; // appears quickly after Earth mounts
+    let meteorAltSide = false;
 
     // Responsive positioning inside Hero Secure Box (#hero-earth-frame)
     const targetPos = new THREE.Vector3(1.4, 0, 0);
@@ -708,6 +784,40 @@ export function EarthNetworkWebGLBackground({
 
         globeGroup.rotation.y += (pointerX - globeGroup.rotation.y) * 0.035;
         globeGroup.rotation.x += (0.24 - pointerY - globeGroup.rotation.x) * 0.035;
+
+        // ONE short, bold, cinematic shooting star skimming past the Earth every ~5 seconds
+        if (!earthMeteorActive && now >= nextEarthMeteorAt) {
+          earthMeteorActive = true;
+          earthMeteorStartAt = now;
+          nextEarthMeteorAt = now + 5000 + Math.random() * 650;
+          meteorAltSide = !meteorAltSide;
+
+          if (meteorAltSide) {
+            meteorStart.set(-2.95, 2.38, 2.95);
+            meteorEnd.set(1.35, 1.05, 2.95);
+          } else {
+            meteorStart.set(-1.25, 2.68, 2.95);
+            meteorEnd.set(2.95, 1.25, 2.95);
+          }
+          const angle = Math.atan2(meteorEnd.y - meteorStart.y, meteorEnd.x - meteorStart.x);
+          earthMeteorMesh.rotation.set(0, 0, angle);
+          earthMeteorMesh.visible = true;
+        }
+
+        if (earthMeteorActive) {
+          const mt = (now - earthMeteorStartAt) / earthMeteorDuration;
+          if (mt >= 1) {
+            earthMeteorActive = false;
+            earthMeteorMesh.visible = false;
+            earthMeteorMat.uniforms.uAlpha.value = 0;
+          } else {
+            const eased = 1 - Math.pow(1 - mt, 1.3);
+            earthMeteorMesh.position.lerpVectors(meteorStart, meteorEnd, eased);
+            // Smooth parabolic flash envelope peaking cleanly near mid-arc
+            const env = Math.pow(Math.sin(mt * Math.PI), 0.7);
+            earthMeteorMat.uniforms.uAlpha.value = env * 0.95;
+          }
+        }
       }
 
       renderer.render(scene, camera);
@@ -818,6 +928,8 @@ export function EarthNetworkWebGLBackground({
       outerFiligree.lineMat.dispose();
       outerFiligree.nodeGeo.dispose();
       outerFiligree.nodeMat.dispose();
+      earthMeteorGeo.dispose();
+      earthMeteorMat.dispose();
       renderer.dispose();
 
       if (renderer.domElement.parentNode === container) {

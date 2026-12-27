@@ -327,175 +327,22 @@ export function GlobalAnimatedBackdrop() {
       };
     });
 
-    // Time-based cinematic shooting star scheduler (~once every 5.0 seconds, independent of frame rate)
-    interface ShootingStarState {
-      active: boolean;
-      startTime: number;
-      duration: number;
-      startX: number;
-      startY: number;
-      dx: number;
-      dy: number;
-      tailLen: number;
-      warmGold: boolean;
-      scale: number;
-    }
-
-    const createShootingStar = (nowMs: number, deepScrollBoost: boolean, isSecondary = false): ShootingStarState => {
-      // Natural diagonal sweep across the upper-to-lower sky (varied left-to-right & right-to-left arcs)
-      const leftToRight = Math.random() > 0.25;
-      const startX = leftToRight
-        ? width * (0.04 + Math.random() * 0.56)
-        : width * (0.42 + Math.random() * 0.54);
-      const startY = height * (0.05 + Math.random() * (deepScrollBoost ? 0.52 : 0.34));
-      const travelDist = Math.min(width * (isSecondary ? 0.34 : 0.44), isMobile ? 340 : 620) * (0.85 + Math.random() * 0.3);
-      const angleDeg = leftToRight ? 18 + Math.random() * 14 : 148 + Math.random() * 14;
-      const rad = (angleDeg * Math.PI) / 180;
-
+    // Restored subtle small background shooting stars (clean, non-distracting across text sections)
+    const meteorCount = isMobile ? 2 : 4;
+    const meteors = Array.from({ length: meteorCount }, (_, idx) => {
+      const speedScale = 0.88 + (idx % 3) * 0.14;
       return {
-        active: true,
-        startTime: nowMs,
-        duration: isSecondary ? 1350 + Math.random() * 250 : 1550 + Math.random() * 350,
-        startX,
-        startY,
-        dx: Math.cos(rad) * travelDist,
-        dy: Math.sin(rad) * travelDist,
-        tailLen: (isMobile ? 145 : 225) * (isSecondary ? 0.72 : 1.0 + (deepScrollBoost ? 0.16 : 0)),
-        warmGold: isSecondary ? Math.random() > 0.5 : Math.random() > 0.38,
-        scale: isSecondary ? 0.65 : 1.0,
+        x: width * (0.12 + ((idx * 0.24) % 0.62)),
+        y: height * (0.1 + ((idx * 0.22) % 0.62)),
+        len: 118 + (idx % 3) * 38,
+        vx: (4.1 + (idx % 2) * 0.9) * speedScale,
+        vy: (1.15 + (idx % 3) * 0.3) * speedScale,
+        progress: 0,
+        rate: 0.0085 + (idx % 3) * 0.0014,
+        cooldown: idx === 0 ? 24 : idx * 115 + 48,
+        warmYellow: idx % 2 === 0,
       };
-    };
-
-    const primaryMeteor: ShootingStarState = {
-      active: false,
-      startTime: 0,
-      duration: 1650,
-      startX: 0,
-      startY: 0,
-      dx: 0,
-      dy: 0,
-      tailLen: 220,
-      warmGold: true,
-      scale: 1,
-    };
-    const secondaryMeteor: ShootingStarState = {
-      active: false,
-      startTime: 0,
-      duration: 1400,
-      startX: 0,
-      startY: 0,
-      dx: 0,
-      dy: 0,
-      tailLen: 160,
-      warmGold: false,
-      scale: 0.65,
-    };
-
-    let nextMeteorAt = performance.now() + 1800; // First graceful appearance ~1.8s after backdrop mounts
-    let nextSecondaryAt = 0;
-
-    const drawShootingStar = (st: ShootingStarState, nowMs: number, scrollBoost: number) => {
-      if (!st.active) return;
-      const t = (nowMs - st.startTime) / st.duration;
-      if (t >= 1) {
-        st.active = false;
-        return;
-      }
-
-      // Smooth natural ease-out trajectory & atmospheric ablation fade envelope
-      const eased = 1 - Math.pow(1 - t, 1.35);
-      const x = st.startX + st.dx * eased;
-      const y = st.startY + st.dy * eased - scrollVelocity * 0.25;
-      const mag = Math.hypot(st.dx, st.dy) || 1;
-      const ux = st.dx / mag;
-      const uy = st.dy / mag;
-
-      const fade = Math.pow(Math.sin(t * Math.PI), 0.72) * scrollBoost * st.scale;
-      const tailLen = st.tailLen * (0.42 + 0.58 * Math.min(t * 2.2, 1));
-      const tx = x - ux * tailLen;
-      const ty = y - uy * tailLen;
-
-      // 1. Wide soft plasma ionization glow sheath
-      const auraGrad = ctx.createLinearGradient(tx, ty, x, y);
-      auraGrad.addColorStop(0, 'rgba(255, 255, 255, 0)');
-      auraGrad.addColorStop(
-        0.58,
-        st.warmGold
-          ? `rgba(245, 237, 0, ${0.09 * fade})`
-          : `rgba(220, 230, 245, ${0.08 * fade})`
-      );
-      auraGrad.addColorStop(
-        0.88,
-        st.warmGold
-          ? `rgba(251, 245, 112, ${0.24 * fade})`
-          : `rgba(235, 242, 252, ${0.22 * fade})`
-      );
-      auraGrad.addColorStop(1, `rgba(255, 255, 255, ${0.46 * fade})`);
-      ctx.beginPath();
-      ctx.moveTo(tx, ty);
-      ctx.lineTo(x, y);
-      ctx.strokeStyle = auraGrad;
-      ctx.lineWidth = isMobile ? 4.2 : 5.6;
-      ctx.lineCap = 'round';
-      ctx.stroke();
-
-      // 2. Crisp razor incandescent core streak
-      const coreGrad = ctx.createLinearGradient(tx + ux * tailLen * 0.14, ty + uy * tailLen * 0.14, x, y);
-      coreGrad.addColorStop(0, 'rgba(255, 255, 255, 0)');
-      coreGrad.addColorStop(
-        0.65,
-        st.warmGold
-          ? `rgba(254, 246, 150, ${0.48 * fade})`
-          : `rgba(241, 245, 249, ${0.45 * fade})`
-      );
-      coreGrad.addColorStop(1, `rgba(255, 255, 255, ${0.98 * fade})`);
-      ctx.beginPath();
-      ctx.moveTo(tx + ux * tailLen * 0.14, ty + uy * tailLen * 0.14);
-      ctx.lineTo(x, y);
-      ctx.strokeStyle = coreGrad;
-      ctx.lineWidth = isMobile ? 1.45 : 1.85;
-      ctx.stroke();
-
-      // 3. Tiny shedding micro-spark embers trailing behind head
-      for (let k = 1; k <= 4; k++) {
-        const lag = k * (isMobile ? 12 : 16);
-        const jitter = Math.sin(t * 24 + k * 2.1) * (2.2 + k * 0.7);
-        const sx = x - ux * lag - uy * jitter;
-        const sy = y - uy * lag + ux * jitter;
-        ctx.fillStyle = st.warmGold
-          ? `rgba(251, 245, 112, ${(0.55 - k * 0.1) * fade})`
-          : `rgba(244, 244, 245, ${(0.5 - k * 0.1) * fade})`;
-        ctx.beginPath();
-        ctx.arc(sx, sy, Math.max(0.6, 1.35 - k * 0.2), 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      // 4. Pinpoint luminous meteor head flare + subtle horizontal diffraction spike
-      const headRad = isMobile ? 7.5 : 10.5;
-      const headGlow = ctx.createRadialGradient(x, y, 0, x, y, headRad);
-      headGlow.addColorStop(0, `rgba(255, 255, 255, ${0.98 * fade})`);
-      headGlow.addColorStop(
-        0.28,
-        st.warmGold
-          ? `rgba(251, 245, 112, ${0.65 * fade})`
-          : `rgba(226, 232, 240, ${0.58 * fade})`
-      );
-      headGlow.addColorStop(1, 'rgba(255, 255, 255, 0)');
-      ctx.fillStyle = headGlow;
-      ctx.beginPath();
-      ctx.arc(x, y, headRad, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Subtle delicate diffraction glint at meteor head
-      ctx.strokeStyle = `rgba(255, 255, 255, ${0.42 * fade})`;
-      ctx.lineWidth = 0.85;
-      ctx.beginPath();
-      ctx.moveTo(x - headRad * 0.9, y);
-      ctx.lineTo(x + headRad * 0.9, y);
-      ctx.moveTo(x, y - headRad * 0.55);
-      ctx.lineTo(x, y + headRad * 0.55);
-      ctx.stroke();
-    };
+    });
 
     let pointerX = 0;
     let pointerY = 0;
@@ -606,27 +453,57 @@ export function GlobalAnimatedBackdrop() {
         ctx.drawImage(starSprites[s.spriteIdx], sx - half, sy - half, s.size, s.size);
       }
 
-      // 5. Realistic Cinematic Shooting Star (~once every 5 seconds, heightened when scrolled down)
+      // 5. Restored subtle small background shooting stars
       ctx.globalAlpha = 1;
       if (!prefersReduced) {
-        const scrollRatio = Math.min(Math.max(cachedScrollY / 680, 0), 1);
-        const scrollBoost = 0.68 + scrollRatio * 0.44; // Tasteful in Hero, richer & brighter while scrolling down
-        const deepScroll = scrollRatio > 0.35;
-
-        if (!primaryMeteor.active && now >= nextMeteorAt) {
-          Object.assign(primaryMeteor, createShootingStar(now, deepScroll, false));
-          nextMeteorAt = now + 4700 + Math.random() * 750; // ~5 seconds cadence
-          if (deepScroll && !isMobile && Math.random() > 0.42) {
-            nextSecondaryAt = now + 620 + Math.random() * 680;
+        for (let m = 0; m < meteors.length; m++) {
+          const st = meteors[m];
+          if (st.cooldown > 0) {
+            st.cooldown -= 1;
+            continue;
           }
-        }
-        if (nextSecondaryAt > 0 && now >= nextSecondaryAt && !secondaryMeteor.active) {
-          Object.assign(secondaryMeteor, createShootingStar(now, true, true));
-          nextSecondaryAt = 0;
-        }
 
-        drawShootingStar(secondaryMeteor, now, scrollBoost);
-        drawShootingStar(primaryMeteor, now, scrollBoost);
+          st.x += st.vx;
+          st.y += st.vy - scrollVelocity * 0.12;
+          st.progress += st.rate;
+
+          if (st.progress >= 1 || st.x > width + st.len || st.y > height + 120) {
+            st.x = Math.random() * width * 0.64;
+            st.y = Math.random() * height * 0.68;
+            st.progress = 0;
+            st.cooldown = 165 + Math.floor(Math.random() * 240);
+            continue;
+          }
+
+          const fade = Math.pow(Math.sin(st.progress * Math.PI), 0.78);
+          const mag = Math.hypot(st.vx, st.vy);
+          const tailLen = st.len * (0.55 + 0.45 * fade);
+          const tx = st.x - (st.vx / mag) * tailLen;
+          const ty = st.y - (st.vy / mag) * tailLen;
+
+          const coreGrad = ctx.createLinearGradient(tx, ty, st.x, st.y);
+          coreGrad.addColorStop(0, 'rgba(255, 255, 255, 0)');
+          coreGrad.addColorStop(
+            0.7,
+            st.warmYellow
+              ? `rgba(245, 237, 0, ${0.38 * fade})`
+              : `rgba(241, 245, 249, ${0.36 * fade})`
+          );
+          coreGrad.addColorStop(1, `rgba(255, 255, 255, ${0.92 * fade})`);
+          ctx.beginPath();
+          ctx.moveTo(tx, ty);
+          ctx.lineTo(st.x, st.y);
+          ctx.strokeStyle = coreGrad;
+          ctx.lineWidth = 1.15;
+          ctx.stroke();
+
+          ctx.fillStyle = st.warmYellow
+            ? `rgba(251, 245, 112, ${0.88 * fade})`
+            : `rgba(255, 255, 255, ${0.94 * fade})`;
+          ctx.beginPath();
+          ctx.arc(st.x, st.y, 1.9, 0, Math.PI * 2);
+          ctx.fill();
+        }
       }
 
       if (!prefersReduced && isTabVisible) {

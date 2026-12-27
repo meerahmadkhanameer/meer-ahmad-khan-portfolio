@@ -12,6 +12,7 @@ export function ScrollProgress() {
       1
     );
     let rafId = 0;
+    let resizeRaf = 0;
 
     const updateMax = () => {
       maxScroll = Math.max(
@@ -30,21 +31,28 @@ export function ScrollProgress() {
       if (!rafId) rafId = requestAnimationFrame(syncBar);
     };
 
-    const ro = new ResizeObserver(() => {
-      updateMax();
-      onScroll();
-    });
+    const onResizeMeasure = () => {
+      if (resizeRaf) return;
+      resizeRaf = requestAnimationFrame(() => {
+        resizeRaf = 0;
+        updateMax();
+        onScroll();
+      });
+    };
+
+    const ro = new ResizeObserver(onResizeMeasure);
     ro.observe(document.documentElement);
 
     window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', updateMax, { passive: true });
+    window.addEventListener('resize', onResizeMeasure, { passive: true });
     syncBar();
 
     return () => {
       if (rafId) cancelAnimationFrame(rafId);
+      if (resizeRaf) cancelAnimationFrame(resizeRaf);
       ro.disconnect();
       window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', updateMax);
+      window.removeEventListener('resize', onResizeMeasure);
     };
   }, []);
 

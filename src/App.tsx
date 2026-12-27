@@ -1,4 +1,4 @@
-import { ComponentType, LazyExoticComponent, Suspense, lazy, useEffect, useRef, useState } from 'react';
+import { ComponentType, LazyExoticComponent, Suspense, lazy, startTransition, useEffect, useRef, useState } from 'react';
 import { useLenisScroll } from '@/hooks/useLenisScroll';
 import { Preloader } from '@/components/animations/Preloader';
 import { ScrollProgress } from '@/components/animations/ScrollProgress';
@@ -87,15 +87,21 @@ function DeferredSection({
     const io = new IntersectionObserver(
       (entries) => {
         if (entries.some((entry) => entry.isIntersecting)) {
-          setMounted(true);
+          startTransition(() => {
+            setMounted(true);
+          });
           io.disconnect();
         }
       },
-      { rootMargin: '420px 0px', threshold: 0 }
+      { rootMargin: '650px 0px', threshold: 0 }
     );
     io.observe(el);
 
-    const onWake = () => setMounted(true);
+    const onWake = () => {
+      startTransition(() => {
+        setMounted(true);
+      });
+    };
     window.addEventListener('portfolio:anchor-navigate', onWake, { once: true });
 
     return () => {
@@ -130,45 +136,40 @@ export function App() {
   useLenisScroll();
   const [mountBackdrop, setMountBackdrop] = useState(false);
   const [mountCursor, setMountCursor] = useState(false);
+  const [mountFooter, setMountFooter] = useState(false);
+  const [mountTelemetry, setMountTelemetry] = useState(false);
 
   useEffect(() => {
-    let activated = false;
-    const activate = () => {
-      if (activated) return;
-      activated = true;
-      setMountBackdrop(true);
-      if (window.matchMedia('(pointer: fine)').matches && window.innerWidth >= 1024) {
-        setMountCursor(true);
-      }
-    };
-
+    // Stagger non-critical chunks across separate idle windows so scrolling never freezes
+    // from parsing Backdrop + Earth + Cursor + Footer + Analytics in one simultaneous burst.
     type IdleWindow = Window & {
       requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
       cancelIdleCallback?: (id: number) => void;
     };
     const w = window as IdleWindow;
-    let idleId = 0;
-    let fallbackId = 0;
+    const timers: number[] = [];
+    const idleIds: number[] = [];
 
-    if (w.requestIdleCallback) {
-      idleId = w.requestIdleCallback(activate, { timeout: 2200 });
-    } else {
-      fallbackId = window.setTimeout(activate, 1200);
+    const scheduleIdle = (cb: () => void, timeout: number, fallbackMs: number) => {
+      if (w.requestIdleCallback) {
+        idleIds.push(w.requestIdleCallback(cb, { timeout }));
+      } else {
+        timers.push(window.setTimeout(cb, fallbackMs));
+      }
+    };
+
+    scheduleIdle(() => startTransition(() => setMountBackdrop(true)), 700, 320);
+    scheduleIdle(() => startTransition(() => setMountFooter(true)), 1200, 750);
+    if (window.matchMedia('(pointer: fine)').matches && window.innerWidth >= 1024) {
+      scheduleIdle(() => startTransition(() => setMountCursor(true)), 1500, 1000);
+    }
+    if (isProductionHost) {
+      scheduleIdle(() => startTransition(() => setMountTelemetry(true)), 2400, 1800);
     }
 
-    const wakeNow = () => activate();
-    window.addEventListener('pointerdown', wakeNow, { once: true, passive: true });
-    window.addEventListener('wheel', wakeNow, { once: true, passive: true });
-    window.addEventListener('touchstart', wakeNow, { once: true, passive: true });
-    window.addEventListener('keydown', wakeNow, { once: true, passive: true });
-
     return () => {
-      if (idleId && w.cancelIdleCallback) w.cancelIdleCallback(idleId);
-      if (fallbackId) window.clearTimeout(fallbackId);
-      window.removeEventListener('pointerdown', wakeNow);
-      window.removeEventListener('wheel', wakeNow);
-      window.removeEventListener('touchstart', wakeNow);
-      window.removeEventListener('keydown', wakeNow);
+      idleIds.forEach((id) => w.cancelIdleCallback?.(id));
+      timers.forEach((id) => window.clearTimeout(id));
     };
   }, []);
 
@@ -202,14 +203,14 @@ export function App() {
       </main>
 
       <div className="relative z-10">
-        {mountBackdrop && (
+        {mountFooter && (
           <Suspense fallback={null}>
             <Footer />
           </Suspense>
         )}
       </div>
 
-      {isProductionHost && mountBackdrop && (
+      {mountTelemetry && (
         <Suspense fallback={null}>
           <VercelAnalytics />
           <VercelSpeedInsights />

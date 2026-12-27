@@ -365,7 +365,7 @@ export function EarthNetworkWebGLBackground({
     let height = container.clientHeight || window.innerHeight;
     let isMobile = width < 768;
     const computeDpr = (w: number) =>
-      w < 768 ? 1 : w >= 2560 ? Math.min(window.devicePixelRatio || 1, 1.3) : Math.min(window.devicePixelRatio || 1, 1.55);
+      w < 768 ? 1 : w >= 2560 ? Math.min(window.devicePixelRatio || 1, 1.25) : Math.min(window.devicePixelRatio || 1, 1.4);
     const initialDpr = computeDpr(width);
 
     renderer.setPixelRatio(initialDpr);
@@ -672,8 +672,8 @@ export function EarthNetworkWebGLBackground({
       rafId = 0;
       if (disposed || !isHeroVisible || !isTabVisible) return;
 
-      const minInterval = isMobile ? 33 : width >= 2560 ? 22 : 16;
-      if (lastDrawTime !== 0 && now - lastDrawTime < minInterval) {
+      // Lock desktop to display rAF cadence (no beat-frequency judder against 60/120Hz Lenis scroll)
+      if (isMobile && lastDrawTime !== 0 && now - lastDrawTime < 32) {
         rafId = requestAnimationFrame(animate);
         return;
       }
@@ -738,17 +738,6 @@ export function EarthNetworkWebGLBackground({
       rafId = requestAnimationFrame(animate);
     };
 
-    const checkHeroInView = () => {
-      const rect = container.getBoundingClientRect();
-      const vh = window.innerHeight || 900;
-      const visible = rect.bottom > -120 && rect.top < vh + 120;
-      if (visible && !isHeroVisible) {
-        isHeroVisible = true;
-        scheduleAnimate();
-      }
-      return visible;
-    };
-
     const handleResize = () => {
       syncCanvasAndLayout();
       if (focusTransitionFrames === 0) {
@@ -756,7 +745,6 @@ export function EarthNetworkWebGLBackground({
         globeGroup.scale.setScalar(targetScale);
       }
       renderer.render(scene, camera);
-      checkHeroInView();
     };
 
     const layoutRO = new ResizeObserver(handleResize);
@@ -764,8 +752,7 @@ export function EarthNetworkWebGLBackground({
     if (frameRef?.current) {
       layoutRO.observe(frameRef.current);
     }
-    window.addEventListener('resize', handleResize);
-    window.addEventListener('scroll', checkHeroInView, { passive: true });
+    window.addEventListener('resize', handleResize, { passive: true });
 
     const visibilityObserver = new IntersectionObserver(
       (entries) => {
@@ -802,7 +789,6 @@ export function EarthNetworkWebGLBackground({
       visibilityObserver.disconnect();
       document.removeEventListener('visibilitychange', handleVisibilityChange);
       window.removeEventListener('resize', handleResize);
-      window.removeEventListener('scroll', checkHeroInView);
       if (interactive) {
         window.removeEventListener('pointermove', handlePointerMove);
       }

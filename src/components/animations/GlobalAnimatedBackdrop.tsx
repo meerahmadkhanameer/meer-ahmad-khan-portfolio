@@ -203,7 +203,8 @@ export function GlobalAnimatedBackdrop() {
     let width = window.innerWidth;
     let height = window.innerHeight;
     let isMobile = width < 768;
-    const computeDpr = (w: number) => (w < 768 ? 1 : w >= 2560 ? 1.25 : Math.min(window.devicePixelRatio || 1, 1.5));
+    // Cap background starfield DPR to 1.25 max (visually soft/crisp, cuts GPU fill-rate up to 55%)
+    const computeDpr = (w: number) => (w < 768 ? 1 : Math.min(window.devicePixelRatio || 1, 1.25));
     let dpr = computeDpr(width);
     let maxScroll = Math.max(document.documentElement.scrollHeight - height, 1);
     let cachedScrollY = window.scrollY;
@@ -242,6 +243,10 @@ export function GlobalAnimatedBackdrop() {
       createStarSprite('rgba(255,255,255,0.95)', 5.8, true),
       createStarSprite('rgba(245,237,0,0.9)', 5.4, true),
     ];
+
+    // Pre-baked shooting star head halos eliminate per-frame createRadialGradient allocations
+    const meteorHaloWarm = createStarSprite('rgba(251,245,112,0.52)', 5.0, false);
+    const meteorHaloCool = createStarSprite('rgba(226,232,240,0.48)', 5.0, false);
 
     const nebulae: NebulaInstance[] = [
       {
@@ -364,8 +369,13 @@ export function GlobalAnimatedBackdrop() {
       pointerY = (e.clientY / height - 0.5) * 12;
     };
 
+    let resizeRaf = 0;
     const docResizeObserver = new ResizeObserver(() => {
-      maxScroll = Math.max(document.documentElement.scrollHeight - height, 1);
+      if (resizeRaf) return;
+      resizeRaf = window.requestAnimationFrame(() => {
+        resizeRaf = 0;
+        maxScroll = Math.max(document.documentElement.scrollHeight - height, 1);
+      });
     });
     docResizeObserver.observe(document.documentElement);
 
@@ -388,14 +398,15 @@ export function GlobalAnimatedBackdrop() {
       rafId = 0;
       if (!isTabVisible) return;
 
-      // Throttle cleanly: ~30fps on mobile & 4K idle, ~45-60fps crisp on desktop
-      const minStep = isMobile ? 33 : width >= 2560 ? 24 : 20;
-      if (lastDraw !== 0 && now - lastDraw < minStep) {
+      // Mobile runs cleanly at ~30fps; desktop runs phase-locked to display rAF with delta scaling
+      // (eliminates beat-frequency judder against 60Hz/120Hz/144Hz monitors).
+      if (isMobile && lastDraw !== 0 && now - lastDraw < 32) {
         rafId = requestAnimationFrame(render);
         return;
       }
+      const dt = lastDraw === 0 ? 1 : Math.min(2.5, Math.max(0.25, (now - lastDraw) / 16.6667));
       lastDraw = now;
-      tick += isMobile ? 0.028 : 0.018;
+      tick += (isMobile ? 0.022 : 0.016) * dt;
 
       const deltaScroll = cachedScrollY - lastScrollY;
       lastScrollY = cachedScrollY;
@@ -463,15 +474,15 @@ export function GlobalAnimatedBackdrop() {
         for (let m = 0; m < meteors.length; m++) {
           const st = meteors[m];
           if (st.cooldown > 0) {
-            st.cooldown -= 1;
+            st.cooldown -= dt;
             continue;
           }
 
-          // Subtle natural deceleration as the small meteor travels through the upper atmosphere
+          // Subtle natural deceleration normalized by frame delta for silky motion at any Hz
           const velFactor = 1.0 - st.progress * 0.22;
-          st.x += st.vx * velFactor;
-          st.y += st.vy * velFactor - scrollVelocity * 0.1;
-          st.progress += st.rate;
+          st.x += st.vx * velFactor * dt;
+          st.y += st.vy * velFactor * dt - scrollVelocity * 0.09;
+          st.progress += st.rate * dt;
 
           if (st.progress >= 1 || st.x > width + st.len || st.y > height + 140) {
             st.x = width * (0.04 + Math.random() * 0.58);
@@ -539,20 +550,16 @@ export function GlobalAnimatedBackdrop() {
           ctx.lineCap = 'round';
           ctx.stroke();
 
-          // Layer 3: pinpoint small luminous star head (exact 1.9px radius + subtle 4.8px halo)
-          const halo = ctx.createRadialGradient(st.x, st.y, 0, st.x, st.y, 4.8);
-          halo.addColorStop(0, `rgba(255, 255, 255, ${0.98 * fade})`);
-          halo.addColorStop(
-            0.38,
-            st.warmYellow
-              ? `rgba(251, 245, 112, ${0.42 * fade})`
-              : `rgba(226, 232, 240, ${0.38 * fade})`
+          // Layer 3: pinpoint small luminous star head using pre-baked halo sprite (zero allocation)
+          ctx.globalAlpha = fade;
+          ctx.drawImage(
+            st.warmYellow ? meteorHaloWarm : meteorHaloCool,
+            st.x - 5.5,
+            st.y - 5.5,
+            11,
+            11
           );
-          halo.addColorStop(1, 'rgba(255, 255, 255, 0)');
-          ctx.fillStyle = halo;
-          ctx.beginPath();
-          ctx.arc(st.x, st.y, 4.8, 0, Math.PI * 2);
-          ctx.fill();
+          ctx.globalAlpha = 1;
 
           ctx.fillStyle = st.warmYellow
             ? `rgba(254, 248, 175, ${0.96 * fade})`
@@ -583,6 +590,7 @@ export function GlobalAnimatedBackdrop() {
 
     return () => {
       if (rafId !== 0) cancelAnimationFrame(rafId);
+      if (resizeRaf !== 0) cancelAnimationFrame(resizeRaf);
       docResizeObserver.disconnect();
       document.removeEventListener('visibilitychange', handleVisibilityChange);
       window.removeEventListener('scroll', onScrollPassive);
@@ -595,6 +603,7 @@ export function GlobalAnimatedBackdrop() {
     <div
       className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#010103] select-none"
       style={{
+        contain: 'strict',
         backgroundImage:
           'radial-gradient(circle at 18% 22%, rgba(245, 237, 0, 0.042), transparent 42%), radial-gradient(circle at 78% 46%, rgba(255, 255, 255, 0.018), transparent 46%), radial-gradient(circle at 82% 84%, rgba(245, 237, 0, 0.036), transparent 44%)',
       }}

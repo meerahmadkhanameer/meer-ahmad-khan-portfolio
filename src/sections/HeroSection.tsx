@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect, useRef, useState } from 'react';
+import { Suspense, lazy, startTransition, useEffect, useRef, useState } from 'react';
 import {
   ArrowUpRight,
   Code2,
@@ -38,13 +38,7 @@ export function HeroSection() {
   const earthFrameRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    let activated = false;
-    const activate = () => {
-      if (activated) return;
-      activated = true;
-      setMountWebGL(true);
-    };
-
+    let cancelled = false;
     type IdleWindow = Window & {
       requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
       cancelIdleCallback?: (id: number) => void;
@@ -53,25 +47,24 @@ export function HeroSection() {
     let idleId = 0;
     let timerId = 0;
 
+    // Schedule Earth WebGL on its own idle slice (avoids competing with backdrop/scroll on frame 1)
+    const activate = () => {
+      if (cancelled) return;
+      startTransition(() => {
+        setMountWebGL(true);
+      });
+    };
+
     if (w.requestIdleCallback) {
-      idleId = w.requestIdleCallback(activate, { timeout: 1400 });
+      idleId = w.requestIdleCallback(activate, { timeout: 950 });
     } else {
-      timerId = window.setTimeout(activate, 950);
+      timerId = window.setTimeout(activate, 520);
     }
 
-    const wakeNow = () => activate();
-    window.addEventListener('pointerdown', wakeNow, { once: true, passive: true });
-    window.addEventListener('wheel', wakeNow, { once: true, passive: true });
-    window.addEventListener('touchstart', wakeNow, { once: true, passive: true });
-    window.addEventListener('keydown', wakeNow, { once: true, passive: true });
-
     return () => {
+      cancelled = true;
       if (idleId && w.cancelIdleCallback) w.cancelIdleCallback(idleId);
       if (timerId) window.clearTimeout(timerId);
-      window.removeEventListener('pointerdown', wakeNow);
-      window.removeEventListener('wheel', wakeNow);
-      window.removeEventListener('touchstart', wakeNow);
-      window.removeEventListener('keydown', wakeNow);
     };
   }, []);
 

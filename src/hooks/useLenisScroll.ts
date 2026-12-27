@@ -32,21 +32,24 @@ export function useLenisScroll() {
 
     let cancelled = false;
     let lenisInstance: Lenis | null = null;
+    let rafId = 0;
 
-    const timer = window.setTimeout(async () => {
+    // Start immediately on next frame so smooth scrolling is active from the very first wheel notch
+    rafId = window.requestAnimationFrame(async () => {
       if (cancelled) return;
       const { default: LenisCtor } = await import('lenis');
       if (cancelled) return;
 
       const lenis = new LenisCtor({
-        lerp: 0.088,
+        lerp: 0.092,
         orientation: 'vertical',
         gestureOrientation: 'vertical',
         smoothWheel: true,
         syncTouch: false,
-        wheelMultiplier: 0.94,
-        touchMultiplier: 1.2,
+        wheelMultiplier: 1.0,
+        touchMultiplier: 1.15,
         autoRaf: true,
+        autoResize: true,
       });
 
       lenis.on('scroll', () => {
@@ -55,11 +58,11 @@ export function useLenisScroll() {
 
       lenisInstance = lenis;
       (window as Window & { __lenis?: Lenis }).__lenis = lenis;
-    }, 180);
+    });
 
     return () => {
       cancelled = true;
-      window.clearTimeout(timer);
+      if (rafId) window.cancelAnimationFrame(rafId);
       lenisInstance?.destroy();
       delete (window as Window & { __lenis?: Lenis }).__lenis;
     };
@@ -82,7 +85,7 @@ export function scrollToSection(id: string) {
         lenis.scrollTo(current, {
           offset,
           duration: dur,
-          easing: (t) => 1 - Math.pow(1 - t, 3.2),
+          easing: (t) => 1 - Math.pow(1 - t, 3.5),
           onComplete: () => {
             window.dispatchEvent(new CustomEvent('portfolio:anchor-navigate', { detail: id }));
           },
@@ -93,7 +96,7 @@ export function scrollToSection(id: string) {
       }
     };
 
-    performJump(0.95);
+    performJump(0.9);
 
     // Track target gently while lazy below-the-fold sections finish mounting on cold jump
     let userInterrupted = false;

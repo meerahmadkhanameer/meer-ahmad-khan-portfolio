@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, Download, Menu, X } from 'lucide-react';
 import { PROFILE } from '@/data/profile';
@@ -22,35 +22,59 @@ const NAV_IDS = NAV_ITEMS.map((item) => item.id);
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
-  const [scrollProgress, setScrollProgress] = useState(0);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const progressBarRef = useRef<HTMLDivElement | null>(null);
   const activeId = useActiveSection(NAV_IDS);
 
   useEffect(() => {
     let rafId = 0;
-    const updateScrollState = () => {
+    let resizeRaf = 0;
+    let maxScroll = Math.max(
+      document.documentElement.scrollHeight - window.innerHeight,
+      1
+    );
+
+    const updateBar = () => {
       rafId = 0;
       const y = window.scrollY || 0;
       const nextScrolled = y > 32;
       setScrolled((prev) => (prev === nextScrolled ? prev : nextScrolled));
-      const maxScroll = Math.max(
-        document.documentElement.scrollHeight - window.innerHeight,
-        1
-      );
-      const nextProgress = Math.min(1, Math.max(0, y / maxScroll));
-      setScrollProgress(nextProgress);
+      if (progressBarRef.current) {
+        const ratio = Math.min(1, Math.max(0, y / maxScroll));
+        progressBarRef.current.style.transform = `scaleX(${ratio.toFixed(4)})`;
+        progressBarRef.current.style.opacity = nextScrolled ? '0.9' : '0';
+      }
     };
+
+    const scheduleMaxScroll = () => {
+      if (resizeRaf) return;
+      resizeRaf = window.requestAnimationFrame(() => {
+        resizeRaf = 0;
+        maxScroll = Math.max(
+          document.documentElement.scrollHeight - window.innerHeight,
+          1
+        );
+        if (!rafId) rafId = window.requestAnimationFrame(updateBar);
+      });
+    };
+
     const onScroll = () => {
       if (rafId) return;
-      rafId = window.requestAnimationFrame(updateScrollState);
+      rafId = window.requestAnimationFrame(updateBar);
     };
-    updateScrollState();
+
+    const ro = new ResizeObserver(scheduleMaxScroll);
+    ro.observe(document.documentElement);
+
+    updateBar();
     window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll, { passive: true });
+    window.addEventListener('resize', scheduleMaxScroll, { passive: true });
     return () => {
       if (rafId) window.cancelAnimationFrame(rafId);
+      if (resizeRaf) window.cancelAnimationFrame(resizeRaf);
+      ro.disconnect();
       window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
+      window.removeEventListener('resize', scheduleMaxScroll);
     };
   }, []);
 
@@ -70,20 +94,18 @@ export function Navbar() {
 
   return (
     <header
-      className={`fixed left-0 right-0 top-0 z-50 backdrop-blur-md transition-all duration-300 ${
+      className={`fixed left-0 right-0 top-0 z-50 transform-gpu backdrop-blur-[4px] transition-colors duration-300 ${
         scrolled || mobileOpen
-          ? 'border-b border-white/[0.12] bg-[#060609]/[0.96] py-2 text-white shadow-[0_18px_48px_-20px_rgba(0,0,0,0.98)] sm:py-2.5'
-          : 'border-b border-white/[0.08] bg-[#060609]/[0.90] py-2.5 text-white shadow-[0_12px_36px_-22px_rgba(0,0,0,0.92)] sm:py-3.5'
+          ? 'border-b border-white/[0.12] bg-[#060609]/[0.96] py-2 text-white shadow-[0_14px_36px_-18px_rgba(0,0,0,0.96)] sm:py-2.5'
+          : 'border-b border-white/[0.08] bg-[#060609]/[0.91] py-2.5 text-white shadow-[0_10px_28px_-20px_rgba(0,0,0,0.9)] sm:py-3'
       }`}
     >
-      {/* Subtle GPU-composited scroll progress hairline along navbar bottom edge */}
+      {/* Zero-rerender GPU-composited scroll progress hairline along navbar bottom edge */}
       <div
+        ref={progressBarRef}
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-[1.5px] origin-left bg-gradient-to-r from-yellow-400/70 via-yellow-300 to-white/85 transition-opacity duration-300"
-        style={{
-          transform: `scaleX(${scrollProgress})`,
-          opacity: scrolled ? 0.9 : 0,
-        }}
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[1.5px] origin-left bg-gradient-to-r from-yellow-400/70 via-yellow-300 to-white/85 transition-opacity duration-200 will-change-transform"
+        style={{ transform: 'scaleX(0)', opacity: 0 }}
       />
 
       <div className="container-studio flex items-center justify-between gap-2">
@@ -168,7 +190,7 @@ export function Navbar() {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="max-h-[calc(100dvh-3.75rem)] overflow-y-auto overflow-x-hidden border-t border-white/12 bg-[#050609]/[0.98] text-white shadow-elevated backdrop-blur-md xl:hidden"
+            className="max-h-[calc(100dvh-3.75rem)] overflow-y-auto overflow-x-hidden border-t border-white/12 bg-[#050609]/[0.98] text-white shadow-elevated backdrop-blur-[4px] xl:hidden"
           >
             <nav
               aria-label="Mobile Navigation"

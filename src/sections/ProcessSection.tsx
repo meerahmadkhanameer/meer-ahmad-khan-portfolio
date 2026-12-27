@@ -67,7 +67,7 @@ function OrbitalPlanetBackdrop() {
 
     const width = 500;
     const height = 240;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     canvas.width = width * dpr;
     canvas.height = height * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -116,44 +116,32 @@ function OrbitalPlanetBackdrop() {
       const cosA = Math.cos(angle);
       const sinA = Math.sin(angle);
 
-      const drawList: { x: number; y: number; z: number; r: number; alpha: number; gold: boolean }[] = [];
-
-      for (const p of spherePoints) {
+      // Direct zero-allocation draw (eliminates 2,260-item array GC churn every frame)
+      for (let i = 0; i < spherePoints.length; i++) {
+        const p = spherePoints[i];
         const rx = p.x * cosA - p.z * sinA;
         const rz = p.x * sinA + p.z * cosA;
         if (rz < -radius * 0.28) continue;
         const depth = (rz + radius) / (radius * 2);
-        drawList.push({
-          x: cx + rx,
-          y: cy + p.y,
-          z: rz,
-          r: p.r,
-          alpha: Math.max(0.14, Math.min(0.88, 0.24 + depth * 0.64)),
-          gold: p.gold,
-        });
+        const alpha = Math.max(0.14, Math.min(0.88, 0.24 + depth * 0.64));
+        ctx.fillStyle = p.gold
+          ? `rgba(253, 224, 71, ${alpha.toFixed(2)})`
+          : `rgba(244, 244, 245, ${alpha.toFixed(2)})`;
+        ctx.fillRect(cx + rx - p.r * 0.5, cy + p.y - p.r * 0.5, p.r, p.r);
       }
 
-      for (const p of ringPoints) {
+      for (let i = 0; i < ringPoints.length; i++) {
+        const p = ringPoints[i];
         const rx = p.x * cosA - p.z * sinA;
         const rz = p.x * sinA + p.z * cosA;
         // Occlude ring dots passing directly behind the planetary core
         if (rz < 0 && Math.hypot(rx, p.y) < radius * 0.94) continue;
         const depth = (rz + 180) / 360;
-        drawList.push({
-          x: cx + rx,
-          y: cy + p.y,
-          z: rz,
-          r: p.r,
-          alpha: Math.max(0.18, Math.min(0.92, 0.28 + depth * 0.64)),
-          gold: p.gold,
-        });
-      }
-
-      for (const dot of drawList) {
-        ctx.fillStyle = dot.gold
-          ? `rgba(253, 224, 71, ${dot.alpha.toFixed(2)})`
-          : `rgba(244, 244, 245, ${dot.alpha.toFixed(2)})`;
-        ctx.fillRect(dot.x - dot.r * 0.5, dot.y - dot.r * 0.5, dot.r, dot.r);
+        const alpha = Math.max(0.18, Math.min(0.92, 0.28 + depth * 0.64));
+        ctx.fillStyle = p.gold
+          ? `rgba(253, 224, 71, ${alpha.toFixed(2)})`
+          : `rgba(244, 244, 245, ${alpha.toFixed(2)})`;
+        ctx.fillRect(cx + rx - p.r * 0.5, cy + p.y - p.r * 0.5, p.r, p.r);
       }
     };
 

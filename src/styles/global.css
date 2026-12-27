@@ -170,16 +170,16 @@
 }
 
 /* High-Opacity Matte Obsidian Studio Card — Pure Lift, Scale & Border Trace Interactions */
+/* NOTE: No permanent will-change on 90+ cards to prevent VRAM/compositor layer bloat and scroll hangs */
 .card-premium {
   position: relative;
   background: linear-gradient(174deg, rgba(16, 16, 20, 0.955), rgba(7, 7, 10, 0.985));
   border: 1px solid rgba(255, 255, 255, 0.085);
   border-top-color: rgba(255, 255, 255, 0.15);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 28px 64px -26px rgba(0, 0, 0, 0.98);
-  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.32s ease;
-  will-change: transform;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 18px 40px -22px rgba(0, 0, 0, 0.96);
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s ease;
 }
 
 .card-premium::before {
@@ -203,8 +203,9 @@
 }
 
 .card-premium:hover {
-  transform: translateY(-5px) scale(1.006);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.095), 0 36px 76px -22px rgba(0, 0, 0, 0.99);
+  transform: translateY(-4px) scale(1.005);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.095), 0 26px 52px -20px rgba(0, 0, 0, 0.98);
+  will-change: transform;
 }
 
 .card-premium:active {
@@ -540,7 +541,7 @@
 
 .cv-section {
   content-visibility: auto;
-  contain-intrinsic-size: 1px 700px;
+  contain-intrinsic-size: 1px 860px;
 }
 
 /* Sleek Dark Scrollbar */
